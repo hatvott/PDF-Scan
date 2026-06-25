@@ -1,0 +1,54 @@
+name: free_pdf_scanner
+description: Free PDF Scanner
+version: 1.0.0+1
+publish_to: none
+# Bundle ID: com.evotek.freepdfscanner
+# Set applicationId in android/app/build.gradle and PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+  riverpod: ^2.5.1
+  flutter_riverpod: ^2.5.1
+  riverpod_annotation: ^2.3.5
+  go_router: ^14.2.0
+  permission_handler: ^11.3.1
+  intl: ^0.19.0
+  shared_preferences: ^2.3.1
+  # flutter_ads block
+  google_mobile_ads: ^5.1.0
+  # flutter_iap block
+  purchases_flutter: ^7.2.0
+  # flutter_local_db block
+  drift: ^2.18.0
+  sqlite3_flutter_libs: ^0.5.0
+  path_provider: ^2.1.3
+  path: ^1.9.0
+  # flutter_terms block
+  url_launcher: ^6.3.0
+  # domain features
+  pdf: ^3.11.1
+  printing: ^5.13.1
+  image: ^4.2.0
+  share_plus: ^10.0.2
+  image_picker: ^1.1.2
+  firebase_core: ^3.4.0
+  firebase_crashlytics: ^4.1.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  build_runner: ^2.4.11
+  riverpod_generator: ^2.4.3
+  # flutter_local_db dev block
+  drift_dev: ^2.18.0
+
+flutter:
+  uses-material-design: true
+  generate: true

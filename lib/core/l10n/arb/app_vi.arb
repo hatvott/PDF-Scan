@@ -1,0 +1,51 @@
+{
+  "@@locale": "vi",
+  "appName": "Free PDF Scanner",
+  "scanFirst": "Quét tài liệu đầu tiên của bạn",
+  "noSignIn": "Không đăng nhập. Không watermark.",
+  "scanAction": "Quét",
+  "importPhotos": "Nhập ảnh",
+  "settings": "Cài đặt",
+  "pdfSaved": "Đã lưu PDF",
+  "noWatermarkAdded": "Không thêm watermark",
+  "shareNow": "Chia sẻ ngay",
+  "cameraPermissionRationale": "Cần quyền truy cập camera để quét tài liệu.",
+  "permissionDeniedTitle": "Cần quyền camera",
+  "permissionDeniedMessage": "Vui lòng bật quyền truy cập camera trong Cài đặt để quét tài liệu.",
+  "openSettings": "Mở Cài đặt",
+  "documents": "Tài liệu",
+  "removeAds": "Xóa quảng cáo",
+  "restorePurchase": "Khôi phục mua hàng",
+  "privacyPolicy": "Chính sách bảo mật",
+  "sortByDate": "Sắp xếp theo ngày",
+  "sortByName": "Sắp xếp theo tên",
+  "deleteDocument": "Xóa tài liệu",
+  "renameDocument": "Đổi tên",
+  "pages": "{count, plural, =1{1 trang} other{{count} trang}}",
+  "@pages": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "exportPdf": "Xuất PDF",
+  "bestQuality": "Chất lượng tốt nhất",
+  "balanced": "Cân bằng",
+  "smallFile": "File nhỏ",
+  "emailSize": "Kích thước email",
+  "estimatedSize": "~{size}",
+  "@estimatedSize": {
+    "placeholders": {
+      "size": {"type": "String"}
+    }
+  },
+  "filterOriginal": "Gốc",
+  "filterClean": "Sạch",
+  "filterBW": "Đen trắng",
+  "filterGrayscale": "Xám",
+  "retake": "Chụp lại",
+  "done": "Xong",
+  "cancel": "Hủy",
+  "delete": "Xóa",
+  "share": "Chia sẻ",
+  "save": "Lưu"
+}

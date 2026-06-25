@@ -1,0 +1,51 @@
+{
+  "@@locale": "en",
+  "appName": "Free PDF Scanner",
+  "scanFirst": "Scan your first document",
+  "noSignIn": "No sign-in. No watermark.",
+  "scanAction": "Scan",
+  "importPhotos": "Import Photos",
+  "settings": "Settings",
+  "pdfSaved": "PDF saved",
+  "noWatermarkAdded": "No watermark added",
+  "shareNow": "Share now",
+  "cameraPermissionRationale": "Camera access is needed to scan documents.",
+  "permissionDeniedTitle": "Camera permission required",
+  "permissionDeniedMessage": "Please enable camera access in Settings to scan documents.",
+  "openSettings": "Open Settings",
+  "documents": "Documents",
+  "removeAds": "Remove Ads",
+  "restorePurchase": "Restore Purchase",
+  "privacyPolicy": "Privacy Policy",
+  "sortByDate": "Sort by date",
+  "sortByName": "Sort by name",
+  "deleteDocument": "Delete document",
+  "renameDocument": "Rename",
+  "pages": "{count, plural, =1{1 page} other{{count} pages}}",
+  "@pages": {
+    "placeholders": {
+      "count": {"type": "int"}
+    }
+  },
+  "exportPdf": "Export PDF",
+  "bestQuality": "Best Quality",
+  "balanced": "Balanced",
+  "smallFile": "Small File",
+  "emailSize": "Email Size",
+  "estimatedSize": "~{size}",
+  "@estimatedSize": {
+    "placeholders": {
+      "size": {"type": "String"}
+    }
+  },
+  "filterOriginal": "Original",
+  "filterClean": "Clean",
+  "filterBW": "B&W",
+  "filterGrayscale": "Grayscale",
+  "retake": "Retake",
+  "done": "Done",
+  "cancel": "Cancel",
+  "delete": "Delete",
+  "share": "Share",
+  "save": "Save"
+}
