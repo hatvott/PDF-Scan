@@ -22,7 +22,7 @@ class OnboardingScreen extends ConsumerWidget {
                 color: AppColors.primary,
               ),
               const SizedBox(height: 32),
-              Text(
+              const Text(
                 'Free scans. No watermark.',
                 style: AppTextStyles.screenTitle,
                 textAlign: TextAlign.center,

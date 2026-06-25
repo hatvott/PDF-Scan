@@ -37,7 +37,7 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () {},
           ),
           const SizedBox(height: 32),
-          Center(
+          const Center(
             child: Text(
               'Free PDF Scanner\nVersion 1.0.0',
               textAlign: TextAlign.center,

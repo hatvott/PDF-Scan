@@ -130,14 +130,14 @@ class _PreviewPane extends ConsumerWidget {
 
     return previewAsync.when(
       loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, __) => Center(
+      error: (_, __) => const Center(
         child: Icon(Icons.broken_image_outlined,
             color: AppColors.textSecondary, size: 64),
       ),
       data: (path) => Image.file(
         File(path),
         fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) => Center(
+        errorBuilder: (context, error, stackTrace) => const Center(
           child: Icon(Icons.broken_image_outlined,
               color: AppColors.textSecondary, size: 64),
         ),

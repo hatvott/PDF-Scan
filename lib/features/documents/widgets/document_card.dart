@@ -1,8 +1,6 @@
-import 'dart:io';
-
 import 'package:flutter/material.dart';
 
-import '../../../core/storage/repositories/document_repository.dart';
+import '../../../core/storage/database.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/date_formatter.dart';
@@ -34,7 +32,7 @@ class DocumentCard extends StatelessWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.drive_file_rename_outline),
-                title: Text('Rename', style: AppTextStyles.body),
+                title: const Text('Rename', style: AppTextStyles.body),
                 onTap: () {
                   Navigator.of(ctx).pop();
                   // TODO: implement rename
@@ -42,7 +40,7 @@ class DocumentCard extends StatelessWidget {
               ),
               ListTile(
                 leading: const Icon(Icons.share_outlined),
-                title: Text('Share', style: AppTextStyles.body),
+                title: const Text('Share', style: AppTextStyles.body),
                 onTap: () {
                   Navigator.of(ctx).pop();
                   // TODO: implement share
@@ -88,14 +86,14 @@ class DocumentCard extends StatelessWidget {
               child: Container(
                 color: const Color(0xFFF0F0F0),
                 child: hasPdf
-                    ? Center(
+                    ? const Center(
                         child: Icon(
                           Icons.picture_as_pdf_outlined,
                           size: 48,
                           color: AppColors.primary,
                         ),
                       )
-                    : Center(
+                    : const Center(
                         child: Icon(
                           Icons.insert_drive_file_outlined,
                           size: 48,

@@ -17,7 +17,6 @@ class ReviewSession extends _$ReviewSession {
 
   void reorder(int oldIndex, int newIndex) {
     final updated = List<String>.from(state);
-    if (oldIndex < newIndex) newIndex -= 1;
     final item = updated.removeAt(oldIndex);
     updated.insert(newIndex, item);
     state = updated;

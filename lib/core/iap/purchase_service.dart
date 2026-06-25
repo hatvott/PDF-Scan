@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 class PurchaseService {
@@ -23,9 +24,13 @@ class PurchaseService {
         orElse: () => offerings.current!.availablePackages.first,
       );
       if (package == null) return false;
-      final info = await Purchases.purchasePackage(package);
-      return info.entitlements.active.containsKey(_entitlementId);
-    } on PurchasesErrorCode catch (_) {
+      final result = await Purchases.purchase(PurchaseParams.package(package));
+      return result.customerInfo.entitlements.active.containsKey(_entitlementId);
+    } on PlatformException catch (e) {
+      final code = PurchasesErrorHelper.getErrorCode(e);
+      if (code == PurchasesErrorCode.purchaseCancelledError) return false;
+      return false;
+    } catch (_) {
       return false;
     }
   }

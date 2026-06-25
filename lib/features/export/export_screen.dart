@@ -334,7 +334,7 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
             Container(
               padding: const EdgeInsets.all(16),
               decoration: BoxDecoration(
-                color: AppColors.success.withOpacity(0.12),
+                color: AppColors.success.withValues(alpha: 0.12),
                 shape: BoxShape.circle,
               ),
               child: const Icon(
@@ -350,9 +350,9 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
             const SizedBox(height: 8),
 
             // No watermark line
-            Row(
+            const Row(
               mainAxisAlignment: MainAxisAlignment.center,
-              children: const [
+              children: [
                 Icon(Icons.verified_outlined,
                     size: 16, color: AppColors.success),
                 SizedBox(width: 4),

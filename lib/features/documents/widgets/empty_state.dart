@@ -14,13 +14,13 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
+            const Icon(
               Icons.document_scanner_outlined,
               size: 72,
               color: AppColors.primary,
             ),
             const SizedBox(height: 20),
-            Text(
+            const Text(
               'Scan your first document',
               style: AppTextStyles.screenTitle,
               textAlign: TextAlign.center,

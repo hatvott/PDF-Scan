@@ -44,7 +44,7 @@ class _RemoveAdsScreenState extends ConsumerState<RemoveAdsScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Remove Ads Forever', style: AppTextStyles.screenTitle),
+              const Text('Remove Ads Forever', style: AppTextStyles.screenTitle),
               const SizedBox(height: 32),
               const _FeatureRow(icon: Icons.block, label: 'Remove all ads'),
               const _FeatureRow(

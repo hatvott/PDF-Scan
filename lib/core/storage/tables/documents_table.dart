@@ -1,5 +1,6 @@
 import 'package:drift/drift.dart';
 
+@DataClassName('Document')
 class DocumentsTable extends Table {
   IntColumn get id => integer().autoIncrement()();
   TextColumn get name => text().withLength(max: 255)();
