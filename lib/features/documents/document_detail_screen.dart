@@ -1,10 +1,11 @@
-// lib/features/documents/document_detail_screen.dart
+﻿// lib/features/documents/document_detail_screen.dart
 import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 import 'documents_provider.dart';
+import '../../core/providers/core_providers.dart';
 import 'widgets/document_card.dart';
 
 class DocumentDetailScreen extends ConsumerWidget {
@@ -97,11 +98,17 @@ class DocumentDetailScreen extends ConsumerWidget {
       ),
     );
     if (confirmed == true) {
-      // Delete PDF file if it exists
+      // Remove from Hive store so the document list stays consistent
+      await ref.read(documentStoreProvider).delete(doc.id);
+      // Delete PDF file from disk if it exists
       if (doc.pdfPath != null) {
         await File(doc.pdfPath!).delete().catchError((Object _) => File(doc.pdfPath!));
       }
-      if (context.mounted) context.pop();
+      if (context.mounted) {
+        // Force documentsProvider to re-read from Hive
+        ref.invalidate(documentsProvider);
+        context.pop();
+      }
     }
   }
 }
