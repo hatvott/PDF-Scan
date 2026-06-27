@@ -2,9 +2,15 @@
 import 'package:firebase_remote_config/firebase_remote_config.dart';
 
 class RemoteConfigService {
-  final FirebaseRemoteConfig _rc;
+  final FirebaseRemoteConfig? _rc;
 
-  RemoteConfigService(this._rc);
+  /// Live instance backed by [FirebaseRemoteConfig]. Requires Firebase to be
+  /// initialised before calling.
+  RemoteConfigService(FirebaseRemoteConfig rc) : _rc = rc;
+
+  /// Fallback instance used when Firebase is unavailable (e.g. placeholder
+  /// credentials in dev builds). All getters return the compile-time defaults.
+  RemoteConfigService.defaults() : _rc = null;
 
   static const _defaults = <String, dynamic>{
     'points_install_bonus': 100,
@@ -38,25 +44,33 @@ class RemoteConfigService {
     return RemoteConfigService(rc);
   }
 
+  // Helpers: fall back to compile-time defaults when Firebase is unavailable.
+  int _int(String key) =>
+      _rc?.getInt(key) ?? (_defaults[key] as int);
+  String _str(String key) =>
+      _rc?.getString(key) ?? (_defaults[key] as String);
+  bool _bool(String key) =>
+      _rc?.getBool(key) ?? (_defaults[key] as bool);
+
   // Points
-  int get installBonus => _rc.getInt('points_install_bonus');
-  int get pageCost => _rc.getInt('points_per_page_cost');
-  int get shortAdReward => _rc.getInt('points_short_ad_reward');
-  int get clipAdReward => _rc.getInt('points_clip_ad_reward');
-  int get lowThreshold => _rc.getInt('points_low_threshold');
+  int get installBonus => _int('points_install_bonus');
+  int get pageCost => _int('points_per_page_cost');
+  int get shortAdReward => _int('points_short_ad_reward');
+  int get clipAdReward => _int('points_clip_ad_reward');
+  int get lowThreshold => _int('points_low_threshold');
 
   // Settings defaults
-  int get defaultAutoApproveDelay => _rc.getInt('default_auto_approve_delay');
-  String get defaultOutputQuality => _rc.getString('default_output_quality');
+  int get defaultAutoApproveDelay => _int('default_auto_approve_delay');
+  String get defaultOutputQuality => _str('default_output_quality');
 
   // Feature flags
-  bool get showEarnStripInCamera => _rc.getBool('show_earn_strip_camera');
-  bool get enableBatchScan => _rc.getBool('enable_batch_scan');
-  bool get enableAiClean => _rc.getBool('enable_ai_clean');
+  bool get showEarnStripInCamera => _bool('show_earn_strip_camera');
+  bool get enableBatchScan => _bool('enable_batch_scan');
+  bool get enableAiClean => _bool('enable_ai_clean');
 
   // Ad unit IDs
-  String get rewardedAdUnitAndroid => _rc.getString('admob_rewarded_android');
-  String get clipAdUnitAndroid => _rc.getString('admob_clip_android');
-  String get rewardedAdUnitIos => _rc.getString('admob_rewarded_ios');
-  String get clipAdUnitIos => _rc.getString('admob_clip_ios');
+  String get rewardedAdUnitAndroid => _str('admob_rewarded_android');
+  String get clipAdUnitAndroid => _str('admob_clip_android');
+  String get rewardedAdUnitIos => _str('admob_rewarded_ios');
+  String get clipAdUnitIos => _str('admob_clip_ios');
 }
