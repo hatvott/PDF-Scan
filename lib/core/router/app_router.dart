@@ -2,7 +2,7 @@ import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/documents/documents_screen.dart';
-import '../../features/scan/scan_screen.dart';
+import '../../features/scan/camera_screen.dart';
 import '../../features/scan/batch_scan_screen.dart';
 import '../../features/crop/crop_screen.dart';
 import '../../features/enhance/enhance_screen.dart';
@@ -34,7 +34,6 @@ abstract final class Routes {
   static const batchReview = '/batch-review';
   // ignore: constant_identifier_names
   static const export_ = '/export';
-  static const exportSuccess = '/export/success';
   static const earnPoints = '/earn-points';
   static const pro = '/pro';
   static const premium = '/premium';
@@ -74,7 +73,7 @@ GoRouter router(RouterRef ref) {
       GoRoute(
         path: Routes.scan,
         name: 'scan',
-        builder: (context, state) => const ScanScreen(),
+        builder: (context, state) => const CameraScreen(),
       ),
       GoRoute(
         path: Routes.batchScan,
