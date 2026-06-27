@@ -15,7 +15,7 @@ import '../../features/premium/pro_screen.dart';
 import '../../features/earn/earn_points_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/onboarding/language_select_screen.dart';
-import '../../features/legal/privacy_screen.dart';
+import '../../features/settings/privacy_screen.dart';
 import '../../features/scan/ai_clean_screen.dart';
 import '../../features/documents/document_detail_screen.dart';
 
