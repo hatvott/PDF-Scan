@@ -1,6 +1,11 @@
+import 'dart:io';
+
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import 'package:path/path.dart' as p;
 import '../../core/pdf/pdf_builder.dart';
 import '../../core/providers/core_providers.dart';
+import '../../core/storage/models/scanned_document.dart';
+import '../documents/documents_provider.dart';
 
 part 'export_provider.g.dart';
 
@@ -91,7 +96,24 @@ class ExportSession extends _$ExportSession {
         await ref.read(pointsProvider.notifier).deductForScan(state.imagePaths.length);
       }
 
-      // TODO: persist to DocumentStore (documentStoreProvider) in Task 7
+      // Persist the generated PDF to the Hive DocumentStore so it appears
+      // on the HomeScreen document list immediately after export.
+      final fileSizeBytes = await File(path).length();
+      final now = DateTime.now();
+      final docName = p.basenameWithoutExtension(path);
+      final doc = ScannedDocument(
+        id: now.millisecondsSinceEpoch.toString(),
+        name: docName,
+        pdfPath: path,
+        thumbPaths: List<String>.from(state.imagePaths),
+        pageCount: state.imagePaths.length,
+        createdAt: now,
+        fileSizeBytes: fileSizeBytes,
+      );
+      await ref.read(documentStoreProvider).save(doc);
+      // Invalidate the documents list so HomeScreen rebuilds with the new entry.
+      ref.invalidate(documentsProvider);
+
       state = state.copyWith(status: ExportStatus.done, pdfPath: path);
       return path;
     } catch (e) {
