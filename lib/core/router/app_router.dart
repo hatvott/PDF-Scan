@@ -7,7 +7,7 @@ import '../../features/scan/scan_screen.dart';
 import '../../features/scan/batch_scan_screen.dart';
 import '../../features/crop/crop_screen.dart';
 import '../../features/enhance/enhance_screen.dart';
-import '../../features/review/review_screen.dart';
+import '../../features/review/review_pages_screen.dart';
 import '../../features/review/batch_review_screen.dart';
 import '../../features/export/export_screen.dart';
 import '../../features/settings/settings_screen.dart';
@@ -109,7 +109,7 @@ GoRouter router(RouterRef ref) {
         name: 'review',
         builder: (context, state) {
           final imagePaths = state.extra as List<String>;
-          return ReviewScreen(imagePaths: imagePaths);
+          return ReviewPagesScreen(imagePaths: imagePaths);
         },
       ),
       GoRoute(
