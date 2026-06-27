@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
+import '../../core/storage/models/app_settings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 
@@ -45,8 +46,14 @@ class SettingsScreen extends ConsumerWidget {
                 ],
                 selected: {settings.autoApproveDelaySeconds},
                 onSelectionChanged: (s) async {
-                  settings.autoApproveDelaySeconds = s.first;
-                  await settings.save();
+                  final box = ref.read(settingsBoxProvider);
+                  final updated = AppSettings(
+                    autoApproveDelaySeconds: s.first,
+                    showEarnStripInCamera: settings.showEarnStripInCamera,
+                    outputQuality: settings.outputQuality,
+                  );
+                  await box.put('settings', updated);
+                  ref.invalidate(settingsProvider);
                 },
               ),
             );
@@ -68,8 +75,14 @@ class SettingsScreen extends ConsumerWidget {
                 ],
                 onChanged: (v) async {
                   if (v == null) return;
-                  settings.outputQuality = v;
-                  await settings.save();
+                  final box = ref.read(settingsBoxProvider);
+                  final updated = AppSettings(
+                    autoApproveDelaySeconds: settings.autoApproveDelaySeconds,
+                    showEarnStripInCamera: settings.showEarnStripInCamera,
+                    outputQuality: v,
+                  );
+                  await box.put('settings', updated);
+                  ref.invalidate(settingsProvider);
                 },
               ),
             );
