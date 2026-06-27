@@ -1,1 +1,1 @@
-export 'arb/app_localizations.dart';
+export 'generated/app_localizations.dart';
