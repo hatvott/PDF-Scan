@@ -1,53 +1,157 @@
+// lib/features/onboarding/onboarding_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_styles.dart';
-import 'onboarding_provider.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/providers/core_providers.dart';
+import '../../core/router/app_router.dart';
 
-class OnboardingScreen extends ConsumerWidget {
+class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
+  @override ConsumerState<OnboardingScreen> createState() => _OnboardingScreenState();
+}
+
+class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
+  final _pageCtrl = PageController();
+  int _page = 0;
+
+  final _slides = const [
+    _SlideData(
+      title: 'Scan siêu nhanh',
+      body: 'Camera tự nhận dạng tài liệu, chụp 1 chạm là xong.',
+      icon: Icons.document_scanner_rounded,
+      dark: false,
+    ),
+    _SlideData(
+      title: 'Làm đẹp ngay lập tức',
+      body: 'AI tự động làm sắc nét, lọc màu, cho ra PDF hoàn hảo.',
+      icon: Icons.auto_fix_high_rounded,
+      dark: false,
+    ),
+    _SlideData(
+      title: 'Miễn phí vĩnh viễn',
+      body: 'Không subscription. Không watermark. Tài liệu luôn trên máy bạn.',
+      icon: Icons.verified_rounded,
+      dark: true,
+    ),
+  ];
+
+  Future<void> _finish() async {
+    final prefs = ref.read(sharedPrefsProvider);
+    await prefs.setBool('first_launch', false);
+    if (!mounted) return;
+    context.go(Routes.home);
+  }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     return Scaffold(
-      body: SafeArea(
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 48),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              const Icon(
-                Icons.document_scanner_outlined,
-                size: 72,
-                color: AppColors.primary,
-              ),
-              const SizedBox(height: 32),
-              const Text(
-                'Free scans. No watermark.',
-                style: AppTextStyles.screenTitle,
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 16),
-              Text(
-                'Documents stay on your device.',
-                style: AppTextStyles.body
-                    .copyWith(color: AppColors.textSecondary),
-                textAlign: TextAlign.center,
-              ),
-              const SizedBox(height: 48),
-              ElevatedButton(
-                onPressed: () async {
-                  await ref
-                      .read(onboardingSeenProvider.notifier)
-                      .markSeen();
-                  if (context.mounted) Navigator.of(context).pop();
-                },
-                child: const Text('Got it'),
-              ),
-            ],
+      body: Stack(children: [
+        PageView.builder(
+          controller: _pageCtrl,
+          itemCount: _slides.length,
+          onPageChanged: (i) => setState(() => _page = i),
+          itemBuilder: (_, i) => _SlidePage(
+            data: _slides[i],
+            onWatchClip: i == 2 ? () async {
+              final ads = ref.read(adsServiceProvider);
+              final points = ref.read(pointsProvider.notifier);
+              await ads.showClipAd(onEarned: (p) => points.addPoints(p));
+            } : null,
           ),
         ),
-      ),
+        // Skip button
+        if (_page < 2)
+          Positioned(
+            top: MediaQuery.of(context).padding.top + 8,
+            right: 16,
+            child: TextButton(
+              onPressed: _finish,
+              child: const Text('Bỏ qua', style: TextStyle(color: Colors.grey)),
+            ),
+          ),
+        // Dots + CTA
+        Positioned(
+          bottom: MediaQuery.of(context).padding.bottom + 24,
+          left: 0, right: 0,
+          child: Column(children: [
+            Row(mainAxisAlignment: MainAxisAlignment.center, children: List.generate(3, (i) =>
+              AnimatedContainer(
+                duration: const Duration(milliseconds: 250),
+                margin: const EdgeInsets.symmetric(horizontal: 4),
+                width: i == _page ? 28 : 8, height: 8,
+                decoration: BoxDecoration(
+                  color: i == _page ? const Color(0xFF14B8A6) : Colors.grey.shade300,
+                  borderRadius: BorderRadius.circular(4),
+                ),
+              ),
+            )),
+            if (_page == 2) ...[
+              const SizedBox(height: 24),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 32),
+                child: SizedBox(
+                  width: double.infinity, height: 52,
+                  child: FilledButton(
+                    style: FilledButton.styleFrom(
+                      backgroundColor: const Color(0xFF14B8A6),
+                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+                    ),
+                    onPressed: _finish,
+                    child: const Text('Bắt đầu', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                  ),
+                ),
+              ),
+            ],
+          ]),
+        ),
+      ]),
+    );
+  }
+}
+
+class _SlideData {
+  final String title, body;
+  final IconData icon;
+  final bool dark;
+  const _SlideData({required this.title, required this.body, required this.icon, required this.dark});
+}
+
+class _SlidePage extends StatelessWidget {
+  final _SlideData data;
+  final VoidCallback? onWatchClip;
+  const _SlidePage({required this.data, this.onWatchClip});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      color: data.dark ? const Color(0xFF0F1117) : Colors.white,
+      padding: const EdgeInsets.symmetric(horizontal: 32),
+      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+        Icon(data.icon, size: 80, color: const Color(0xFF14B8A6)),
+        const SizedBox(height: 32),
+        Text(data.title,
+          style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800,
+            color: data.dark ? Colors.white : const Color(0xFF111827)),
+          textAlign: TextAlign.center),
+        const SizedBox(height: 16),
+        Text(data.body,
+          style: TextStyle(fontSize: 16, color: data.dark ? Colors.white70 : const Color(0xFF6B7280)),
+          textAlign: TextAlign.center),
+        if (onWatchClip != null) ...[
+          const SizedBox(height: 32),
+          OutlinedButton.icon(
+            style: OutlinedButton.styleFrom(
+              side: const BorderSide(color: Color(0xFF14B8A6)),
+              foregroundColor: const Color(0xFF14B8A6),
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+            ),
+            onPressed: onWatchClip,
+            icon: const Icon(Icons.play_circle_outline),
+            label: const Text('Xem clip nhận +30 điểm', style: TextStyle(fontWeight: FontWeight.w700)),
+          ),
+        ],
+      ]),
     );
   }
 }
