@@ -92,7 +92,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
           child: ReorderableListView.builder(
             padding: const EdgeInsets.all(16),
             itemCount: _pages.length,
-            onReorderItem: _onReorderItem,
+            onReorder: _onReorderItem,
             buildDefaultDragHandles: false,
             itemBuilder: (_, i) => Padding(
               key: ValueKey(_pages[i]),
