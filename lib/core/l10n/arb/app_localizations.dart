@@ -5,8 +5,23 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:intl/intl.dart' as intl;
 
+import 'app_localizations_ar.dart';
+import 'app_localizations_de.dart';
 import 'app_localizations_en.dart';
+import 'app_localizations_es.dart';
+import 'app_localizations_fr.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_id.dart';
+import 'app_localizations_it.dart';
+import 'app_localizations_ja.dart';
+import 'app_localizations_ko.dart';
+import 'app_localizations_nl.dart';
+import 'app_localizations_pt.dart';
+import 'app_localizations_ru.dart';
+import 'app_localizations_th.dart';
+import 'app_localizations_tr.dart';
 import 'app_localizations_vi.dart';
+import 'app_localizations_zh.dart';
 
 // ignore_for_file: type=lint
 
@@ -94,207 +109,150 @@ abstract class AppLocalizations {
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
+    Locale('ar'),
+    Locale('de'),
     Locale('en'),
-    Locale('vi')
+    Locale('es'),
+    Locale('fr'),
+    Locale('hi'),
+    Locale('id'),
+    Locale('it'),
+    Locale('ja'),
+    Locale('ko'),
+    Locale('nl'),
+    Locale('pt'),
+    Locale('ru'),
+    Locale('th'),
+    Locale('tr'),
+    Locale('vi'),
+    Locale('zh')
   ];
 
   /// No description provided for @appName.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner'**
+  /// **'PDF Scanner'**
   String get appName;
 
-  /// No description provided for @scanFirst.
-  ///
-  /// In en, this message translates to:
-  /// **'Scan your first document'**
-  String get scanFirst;
-
-  /// No description provided for @noSignIn.
-  ///
-  /// In en, this message translates to:
-  /// **'No sign-in. No watermark.'**
-  String get noSignIn;
-
-  /// No description provided for @scanAction.
+  /// No description provided for @scan.
   ///
   /// In en, this message translates to:
   /// **'Scan'**
-  String get scanAction;
+  String get scan;
 
-  /// No description provided for @importPhotos.
+  /// No description provided for @scanSingle.
   ///
   /// In en, this message translates to:
-  /// **'Import Photos'**
-  String get importPhotos;
+  /// **'Single Scan'**
+  String get scanSingle;
 
-  /// No description provided for @settings.
+  /// No description provided for @scanBatch.
   ///
   /// In en, this message translates to:
-  /// **'Settings'**
-  String get settings;
+  /// **'Batch Scan'**
+  String get scanBatch;
 
-  /// No description provided for @pdfSaved.
+  /// No description provided for @recentDocs.
   ///
   /// In en, this message translates to:
-  /// **'PDF saved'**
-  String get pdfSaved;
+  /// **'Recent Documents'**
+  String get recentDocs;
 
-  /// No description provided for @noWatermarkAdded.
+  /// No description provided for @noDocuments.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan your first document'**
+  String get noDocuments;
+
+  /// No description provided for @earnPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn Points'**
+  String get earnPoints;
+
+  /// No description provided for @earnFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Earn free points'**
+  String get earnFree;
+
+  /// No description provided for @watchAd.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad'**
+  String get watchAd;
+
+  /// No description provided for @watchAdPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch ad · Get +{points}pts'**
+  String watchAdPoints(int points);
+
+  /// No description provided for @watchClip.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch video clip'**
+  String get watchClip;
+
+  /// No description provided for @watchClipPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch clip · Get +{points}pts'**
+  String watchClipPoints(int points);
+
+  /// No description provided for @yourPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'{points} pts'**
+  String yourPoints(int points);
+
+  /// No description provided for @pointsLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Points low — earn more'**
+  String get pointsLow;
+
+  /// No description provided for @insufficientPoints.
+  ///
+  /// In en, this message translates to:
+  /// **'Insufficient points'**
+  String get insufficientPoints;
+
+  /// No description provided for @deductPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'{pages} pages · −{cost}pts · {remaining}pts left'**
+  String deductPreview(int pages, int cost, int remaining);
+
+  /// No description provided for @exportSuccess.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF exported successfully!'**
+  String get exportSuccess;
+
+  /// No description provided for @noWatermark.
   ///
   /// In en, this message translates to:
   /// **'No watermark added'**
-  String get noWatermarkAdded;
+  String get noWatermark;
 
-  /// No description provided for @shareNow.
+  /// No description provided for @pointsSpent.
   ///
   /// In en, this message translates to:
-  /// **'Share now'**
-  String get shareNow;
+  /// **'Spent: −{cost}pts'**
+  String pointsSpent(int cost);
 
-  /// No description provided for @cameraPermissionRationale.
+  /// No description provided for @pointsRemaining.
   ///
   /// In en, this message translates to:
-  /// **'Camera access is needed to scan documents.'**
-  String get cameraPermissionRationale;
+  /// **'Remaining: {points}pts'**
+  String pointsRemaining(int points);
 
-  /// No description provided for @permissionDeniedTitle.
+  /// No description provided for @cropImage.
   ///
   /// In en, this message translates to:
-  /// **'Camera permission required'**
-  String get permissionDeniedTitle;
-
-  /// No description provided for @permissionDeniedMessage.
-  ///
-  /// In en, this message translates to:
-  /// **'Please enable camera access in Settings to scan documents.'**
-  String get permissionDeniedMessage;
-
-  /// No description provided for @openSettings.
-  ///
-  /// In en, this message translates to:
-  /// **'Open Settings'**
-  String get openSettings;
-
-  /// No description provided for @documents.
-  ///
-  /// In en, this message translates to:
-  /// **'Documents'**
-  String get documents;
-
-  /// No description provided for @removeAds.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove Ads'**
-  String get removeAds;
-
-  /// No description provided for @restorePurchase.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore Purchase'**
-  String get restorePurchase;
-
-  /// No description provided for @privacyPolicy.
-  ///
-  /// In en, this message translates to:
-  /// **'Privacy Policy'**
-  String get privacyPolicy;
-
-  /// No description provided for @sortByDate.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by date'**
-  String get sortByDate;
-
-  /// No description provided for @sortByName.
-  ///
-  /// In en, this message translates to:
-  /// **'Sort by name'**
-  String get sortByName;
-
-  /// No description provided for @deleteDocument.
-  ///
-  /// In en, this message translates to:
-  /// **'Delete document'**
-  String get deleteDocument;
-
-  /// No description provided for @renameDocument.
-  ///
-  /// In en, this message translates to:
-  /// **'Rename'**
-  String get renameDocument;
-
-  /// No description provided for @pages.
-  ///
-  /// In en, this message translates to:
-  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
-  String pages(int count);
-
-  /// No description provided for @exportPdf.
-  ///
-  /// In en, this message translates to:
-  /// **'Export PDF'**
-  String get exportPdf;
-
-  /// No description provided for @bestQuality.
-  ///
-  /// In en, this message translates to:
-  /// **'Best Quality'**
-  String get bestQuality;
-
-  /// No description provided for @balanced.
-  ///
-  /// In en, this message translates to:
-  /// **'Balanced'**
-  String get balanced;
-
-  /// No description provided for @smallFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Small File'**
-  String get smallFile;
-
-  /// No description provided for @emailSize.
-  ///
-  /// In en, this message translates to:
-  /// **'Email Size'**
-  String get emailSize;
-
-  /// No description provided for @estimatedSize.
-  ///
-  /// In en, this message translates to:
-  /// **'~{size}'**
-  String estimatedSize(String size);
-
-  /// No description provided for @filterOriginal.
-  ///
-  /// In en, this message translates to:
-  /// **'Original'**
-  String get filterOriginal;
-
-  /// No description provided for @filterClean.
-  ///
-  /// In en, this message translates to:
-  /// **'Clean'**
-  String get filterClean;
-
-  /// No description provided for @filterBW.
-  ///
-  /// In en, this message translates to:
-  /// **'B&W'**
-  String get filterBW;
-
-  /// No description provided for @filterGrayscale.
-  ///
-  /// In en, this message translates to:
-  /// **'Grayscale'**
-  String get filterGrayscale;
-
-  /// No description provided for @retake.
-  ///
-  /// In en, this message translates to:
-  /// **'Retake'**
-  String get retake;
+  /// **'Adjust image'**
+  String get cropImage;
 
   /// No description provided for @done.
   ///
@@ -302,29 +260,329 @@ abstract class AppLocalizations {
   /// **'Done'**
   String get done;
 
-  /// No description provided for @cancel.
+  /// No description provided for @cropRotateLeft.
   ///
   /// In en, this message translates to:
-  /// **'Cancel'**
-  String get cancel;
+  /// **'Rotate left'**
+  String get cropRotateLeft;
 
-  /// No description provided for @delete.
+  /// No description provided for @cropRotateRight.
   ///
   /// In en, this message translates to:
-  /// **'Delete'**
-  String get delete;
+  /// **'Rotate right'**
+  String get cropRotateRight;
 
-  /// No description provided for @share.
+  /// No description provided for @onboardingSlide1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Super fast scanning'**
+  String get onboardingSlide1Title;
+
+  /// No description provided for @onboardingSlide1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera auto-detects documents, one tap and done.'**
+  String get onboardingSlide1Body;
+
+  /// No description provided for @onboardingSlide2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Instant enhancement'**
+  String get onboardingSlide2Title;
+
+  /// No description provided for @onboardingSlide2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'AI auto-sharpens, filters colors, produces the perfect PDF.'**
+  String get onboardingSlide2Body;
+
+  /// No description provided for @onboardingSlide3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Free forever'**
+  String get onboardingSlide3Title;
+
+  /// No description provided for @onboardingSlide3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'No subscription. No watermark. Documents always stay on your device.'**
+  String get onboardingSlide3Body;
+
+  /// No description provided for @getStarted.
+  ///
+  /// In en, this message translates to:
+  /// **'Get Started'**
+  String get getStarted;
+
+  /// No description provided for @skip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get skip;
+
+  /// No description provided for @selectLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Select Language'**
+  String get selectLanguage;
+
+  /// No description provided for @searchLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Search language...'**
+  String get searchLanguage;
+
+  /// No description provided for @continueButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue'**
+  String get continueButton;
+
+  /// No description provided for @settingsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settingsTitle;
+
+  /// No description provided for @settingsLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get settingsLanguage;
+
+  /// No description provided for @settingsAutoApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-approve images'**
+  String get settingsAutoApprove;
+
+  /// No description provided for @settingsAutoApproveDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Wait time before auto-approving'**
+  String get settingsAutoApproveDesc;
+
+  /// No description provided for @settingsQuality.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF Quality'**
+  String get settingsQuality;
+
+  /// No description provided for @settingsQualityCompact.
+  ///
+  /// In en, this message translates to:
+  /// **'Compact'**
+  String get settingsQualityCompact;
+
+  /// No description provided for @settingsQualityBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get settingsQualityBalanced;
+
+  /// No description provided for @settingsQualityBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best'**
+  String get settingsQualityBest;
+
+  /// No description provided for @proTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get proTitle;
+
+  /// No description provided for @proSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase, use forever.'**
+  String get proSubtitle;
+
+  /// No description provided for @proFeatureAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove all ads'**
+  String get proFeatureAds;
+
+  /// No description provided for @proFeatureCoins.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited points — scan without limits'**
+  String get proFeatureCoins;
+
+  /// No description provided for @proFeatureAll.
+  ///
+  /// In en, this message translates to:
+  /// **'All current and future features'**
+  String get proFeatureAll;
+
+  /// No description provided for @proUpgradeButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro — \$2.99'**
+  String get proUpgradeButton;
+
+  /// No description provided for @proRestorePurchases.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get proRestorePurchases;
+
+  /// No description provided for @proAlreadyPro.
+  ///
+  /// In en, this message translates to:
+  /// **'You are already Pro!'**
+  String get proAlreadyPro;
+
+  /// No description provided for @proNoHiddenTrial.
+  ///
+  /// In en, this message translates to:
+  /// **'No hidden trial. No auto-renewal.'**
+  String get proNoHiddenTrial;
+
+  /// No description provided for @batchScanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch Scan'**
+  String get batchScanTitle;
+
+  /// No description provided for @batchScanPages.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} pages'**
+  String batchScanPages(int count);
+
+  /// No description provided for @batchAutoApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-approving in a moment...'**
+  String get batchAutoApprove;
+
+  /// No description provided for @batchApprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Approve'**
+  String get batchApprove;
+
+  /// No description provided for @batchFinish.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish'**
+  String get batchFinish;
+
+  /// No description provided for @batchReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Review pages'**
+  String get batchReviewTitle;
+
+  /// No description provided for @batchExportButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF ({count} pages)'**
+  String batchExportButton(int count);
+
+  /// No description provided for @aiCleanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Clean'**
+  String get aiCleanTitle;
+
+  /// No description provided for @aiCleanProcessing.
+  ///
+  /// In en, this message translates to:
+  /// **'Processing...'**
+  String get aiCleanProcessing;
+
+  /// No description provided for @aiCleanUseButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Use'**
+  String get aiCleanUseButton;
+
+  /// No description provided for @aiCleanHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold to see original · Release to see result'**
+  String get aiCleanHint;
+
+  /// No description provided for @earnBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Current balance'**
+  String get earnBalance;
+
+  /// No description provided for @earnShortAdTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch short ad (~30 sec)'**
+  String get earnShortAdTitle;
+
+  /// No description provided for @earnShortAdSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points}pts per view'**
+  String earnShortAdSubtitle(int points);
+
+  /// No description provided for @earnClipTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch video clip (~60 sec)'**
+  String get earnClipTitle;
+
+  /// No description provided for @earnClipSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'+{points}pts per view'**
+  String earnClipSubtitle(int points);
+
+  /// No description provided for @earnWatchNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch now'**
+  String get earnWatchNow;
+
+  /// No description provided for @earnWatchClip.
+  ///
+  /// In en, this message translates to:
+  /// **'Watch clip'**
+  String get earnWatchClip;
+
+  /// No description provided for @earnProUpsellTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Upgrade to Pro'**
+  String get earnProUpsellTitle;
+
+  /// No description provided for @earnProUpsellSubtitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited points + remove ads'**
+  String get earnProUpsellSubtitle;
+
+  /// No description provided for @exportPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF'**
+  String get exportPdf;
+
+  /// No description provided for @exportShare.
   ///
   /// In en, this message translates to:
   /// **'Share'**
-  String get share;
+  String get exportShare;
 
-  /// No description provided for @save.
+  /// No description provided for @exportSave.
   ///
   /// In en, this message translates to:
-  /// **'Save'**
-  String get save;
+  /// **'Save to device'**
+  String get exportSave;
+
+  /// No description provided for @minOnePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Must have at least 1 page'**
+  String get minOnePage;
 }
 
 class _AppLocalizationsDelegate
@@ -337,8 +595,25 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'vi'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>[
+        'ar',
+        'de',
+        'en',
+        'es',
+        'fr',
+        'hi',
+        'id',
+        'it',
+        'ja',
+        'ko',
+        'nl',
+        'pt',
+        'ru',
+        'th',
+        'tr',
+        'vi',
+        'zh'
+      ].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
@@ -347,10 +622,40 @@ class _AppLocalizationsDelegate
 AppLocalizations lookupAppLocalizations(Locale locale) {
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
+    case 'ar':
+      return AppLocalizationsAr();
+    case 'de':
+      return AppLocalizationsDe();
     case 'en':
       return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'id':
+      return AppLocalizationsId();
+    case 'it':
+      return AppLocalizationsIt();
+    case 'ja':
+      return AppLocalizationsJa();
+    case 'ko':
+      return AppLocalizationsKo();
+    case 'nl':
+      return AppLocalizationsNl();
+    case 'pt':
+      return AppLocalizationsPt();
+    case 'ru':
+      return AppLocalizationsRu();
+    case 'th':
+      return AppLocalizationsTh();
+    case 'tr':
+      return AppLocalizationsTr();
     case 'vi':
       return AppLocalizationsVi();
+    case 'zh':
+      return AppLocalizationsZh();
   }
 
   throw FlutterError(

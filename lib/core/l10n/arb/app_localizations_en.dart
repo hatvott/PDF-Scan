@@ -9,128 +9,253 @@ class AppLocalizationsEn extends AppLocalizations {
   AppLocalizationsEn([String locale = 'en']) : super(locale);
 
   @override
-  String get appName => 'Free PDF Scanner';
+  String get appName => 'PDF Scanner';
 
   @override
-  String get scanFirst => 'Scan your first document';
+  String get scan => 'Scan';
 
   @override
-  String get noSignIn => 'No sign-in. No watermark.';
+  String get scanSingle => 'Single Scan';
 
   @override
-  String get scanAction => 'Scan';
+  String get scanBatch => 'Batch Scan';
 
   @override
-  String get importPhotos => 'Import Photos';
+  String get recentDocs => 'Recent Documents';
 
   @override
-  String get settings => 'Settings';
+  String get noDocuments => 'Scan your first document';
 
   @override
-  String get pdfSaved => 'PDF saved';
+  String get earnPoints => 'Earn Points';
 
   @override
-  String get noWatermarkAdded => 'No watermark added';
+  String get earnFree => 'Earn free points';
 
   @override
-  String get shareNow => 'Share now';
+  String get watchAd => 'Watch ad';
 
   @override
-  String get cameraPermissionRationale =>
-      'Camera access is needed to scan documents.';
-
-  @override
-  String get permissionDeniedTitle => 'Camera permission required';
-
-  @override
-  String get permissionDeniedMessage =>
-      'Please enable camera access in Settings to scan documents.';
-
-  @override
-  String get openSettings => 'Open Settings';
-
-  @override
-  String get documents => 'Documents';
-
-  @override
-  String get removeAds => 'Remove Ads';
-
-  @override
-  String get restorePurchase => 'Restore Purchase';
-
-  @override
-  String get privacyPolicy => 'Privacy Policy';
-
-  @override
-  String get sortByDate => 'Sort by date';
-
-  @override
-  String get sortByName => 'Sort by name';
-
-  @override
-  String get deleteDocument => 'Delete document';
-
-  @override
-  String get renameDocument => 'Rename';
-
-  @override
-  String pages(int count) {
-    String _temp0 = intl.Intl.pluralLogic(
-      count,
-      locale: localeName,
-      other: '$count pages',
-      one: '1 page',
-    );
-    return '$_temp0';
+  String watchAdPoints(int points) {
+    return 'Watch ad · Get +${points}pts';
   }
 
   @override
-  String get exportPdf => 'Export PDF';
+  String get watchClip => 'Watch video clip';
 
   @override
-  String get bestQuality => 'Best Quality';
-
-  @override
-  String get balanced => 'Balanced';
-
-  @override
-  String get smallFile => 'Small File';
-
-  @override
-  String get emailSize => 'Email Size';
-
-  @override
-  String estimatedSize(String size) {
-    return '~$size';
+  String watchClipPoints(int points) {
+    return 'Watch clip · Get +${points}pts';
   }
 
   @override
-  String get filterOriginal => 'Original';
+  String yourPoints(int points) {
+    return '$points pts';
+  }
 
   @override
-  String get filterClean => 'Clean';
+  String get pointsLow => 'Points low — earn more';
 
   @override
-  String get filterBW => 'B&W';
+  String get insufficientPoints => 'Insufficient points';
 
   @override
-  String get filterGrayscale => 'Grayscale';
+  String deductPreview(int pages, int cost, int remaining) {
+    return '$pages pages · −${cost}pts · ${remaining}pts left';
+  }
 
   @override
-  String get retake => 'Retake';
+  String get exportSuccess => 'PDF exported successfully!';
+
+  @override
+  String get noWatermark => 'No watermark added';
+
+  @override
+  String pointsSpent(int cost) {
+    return 'Spent: −${cost}pts';
+  }
+
+  @override
+  String pointsRemaining(int points) {
+    return 'Remaining: ${points}pts';
+  }
+
+  @override
+  String get cropImage => 'Adjust image';
 
   @override
   String get done => 'Done';
 
   @override
-  String get cancel => 'Cancel';
+  String get cropRotateLeft => 'Rotate left';
 
   @override
-  String get delete => 'Delete';
+  String get cropRotateRight => 'Rotate right';
 
   @override
-  String get share => 'Share';
+  String get onboardingSlide1Title => 'Super fast scanning';
 
   @override
-  String get save => 'Save';
+  String get onboardingSlide1Body =>
+      'Camera auto-detects documents, one tap and done.';
+
+  @override
+  String get onboardingSlide2Title => 'Instant enhancement';
+
+  @override
+  String get onboardingSlide2Body =>
+      'AI auto-sharpens, filters colors, produces the perfect PDF.';
+
+  @override
+  String get onboardingSlide3Title => 'Free forever';
+
+  @override
+  String get onboardingSlide3Body =>
+      'No subscription. No watermark. Documents always stay on your device.';
+
+  @override
+  String get getStarted => 'Get Started';
+
+  @override
+  String get skip => 'Skip';
+
+  @override
+  String get selectLanguage => 'Select Language';
+
+  @override
+  String get searchLanguage => 'Search language...';
+
+  @override
+  String get continueButton => 'Continue';
+
+  @override
+  String get settingsTitle => 'Settings';
+
+  @override
+  String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsAutoApprove => 'Auto-approve images';
+
+  @override
+  String get settingsAutoApproveDesc => 'Wait time before auto-approving';
+
+  @override
+  String get settingsQuality => 'PDF Quality';
+
+  @override
+  String get settingsQualityCompact => 'Compact';
+
+  @override
+  String get settingsQualityBalanced => 'Balanced';
+
+  @override
+  String get settingsQualityBest => 'Best';
+
+  @override
+  String get proTitle => 'Upgrade to Pro';
+
+  @override
+  String get proSubtitle => 'One-time purchase, use forever.';
+
+  @override
+  String get proFeatureAds => 'Remove all ads';
+
+  @override
+  String get proFeatureCoins => 'Unlimited points — scan without limits';
+
+  @override
+  String get proFeatureAll => 'All current and future features';
+
+  @override
+  String get proUpgradeButton => 'Upgrade to Pro — \$2.99';
+
+  @override
+  String get proRestorePurchases => 'Restore purchases';
+
+  @override
+  String get proAlreadyPro => 'You are already Pro!';
+
+  @override
+  String get proNoHiddenTrial => 'No hidden trial. No auto-renewal.';
+
+  @override
+  String get batchScanTitle => 'Batch Scan';
+
+  @override
+  String batchScanPages(int count) {
+    return '$count pages';
+  }
+
+  @override
+  String get batchAutoApprove => 'Auto-approving in a moment...';
+
+  @override
+  String get batchApprove => 'Approve';
+
+  @override
+  String get batchFinish => 'Finish';
+
+  @override
+  String get batchReviewTitle => 'Review pages';
+
+  @override
+  String batchExportButton(int count) {
+    return 'Export PDF ($count pages)';
+  }
+
+  @override
+  String get aiCleanTitle => 'AI Clean';
+
+  @override
+  String get aiCleanProcessing => 'Processing...';
+
+  @override
+  String get aiCleanUseButton => 'Use';
+
+  @override
+  String get aiCleanHint => 'Hold to see original · Release to see result';
+
+  @override
+  String get earnBalance => 'Current balance';
+
+  @override
+  String get earnShortAdTitle => 'Watch short ad (~30 sec)';
+
+  @override
+  String earnShortAdSubtitle(int points) {
+    return '+${points}pts per view';
+  }
+
+  @override
+  String get earnClipTitle => 'Watch video clip (~60 sec)';
+
+  @override
+  String earnClipSubtitle(int points) {
+    return '+${points}pts per view';
+  }
+
+  @override
+  String get earnWatchNow => 'Watch now';
+
+  @override
+  String get earnWatchClip => 'Watch clip';
+
+  @override
+  String get earnProUpsellTitle => 'Upgrade to Pro';
+
+  @override
+  String get earnProUpsellSubtitle => 'Unlimited points + remove ads';
+
+  @override
+  String get exportPdf => 'Export PDF';
+
+  @override
+  String get exportShare => 'Share';
+
+  @override
+  String get exportSave => 'Save to device';
+
+  @override
+  String get minOnePage => 'Must have at least 1 page';
 }
