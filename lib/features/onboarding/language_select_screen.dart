@@ -95,7 +95,11 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
               onPressed: () async {
                 await ref.read(localeProvider.notifier).setLocale(Locale(_selected));
                 if (!context.mounted) return;
-                context.go(Routes.onboarding);
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  context.go(Routes.onboarding);
+                }
               },
               child: const Text('Tiếp tục', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             ),
