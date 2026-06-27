@@ -1232,3 +1232,641 @@ git add lib/core/router/app_router.dart
 git commit -m "feat(router): add all new routes — language-select, earn-points, ai-clean, pro, batch-*"
 git push origin main
 ```
+
+---
+
+## Task 11: ReviewPagesScreen (Screen 06)
+
+**Files:**
+- Create: `lib/features/review/review_pages_screen.dart`
+
+Per SCREENS_SPEC.md Screen 06: 2-column page grid, reorder via long-press drag, add-page card (+ trang), points info row, "Xuất PDF" button.
+
+- [ ] **Step 1: Create ReviewPagesScreen**
+
+```dart
+// lib/features/review/review_pages_screen.dart
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import '../../core/providers/core_providers.dart';
+import '../../core/router/app_router.dart';
+
+class ReviewPagesScreen extends ConsumerStatefulWidget {
+  const ReviewPagesScreen({super.key, required this.imagePaths});
+  final List<String> imagePaths;
+  @override ConsumerState<ReviewPagesScreen> createState() => _ReviewPagesScreenState();
+}
+
+class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
+  late List<String> _pages;
+
+  @override
+  void initState() {
+    super.initState();
+    _pages = List.from(widget.imagePaths);
+  }
+
+  void _onReorder(int oldIndex, int newIndex) {
+    setState(() {
+      if (newIndex > oldIndex) newIndex--;
+      final item = _pages.removeAt(oldIndex);
+      _pages.insert(newIndex, item);
+    });
+  }
+
+  void _deletePage(int index) {
+    if (_pages.length <= 1) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Phải có ít nhất 1 trang')));
+      return;
+    }
+    setState(() => _pages.removeAt(index));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final rc = ref.watch(remoteConfigProvider);
+    final points = ref.watch(pointsProvider);
+    final isPro = ref.watch(isProProvider);
+    final cost = _pages.length * rc.pageCost;
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F8FA),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
+        title: Text('${_pages.length} trang', style: const TextStyle(fontWeight: FontWeight.w700)),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+        actions: [
+          TextButton(
+            onPressed: () => context.push(Routes.scan),
+            child: const Text('+ Trang', style: TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
+          ),
+        ],
+      ),
+      body: Column(children: [
+        // Points info row
+        if (!isPro)
+          Container(
+            margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+            decoration: BoxDecoration(
+              color: points >= cost ? const Color(0xFFECFDF5) : const Color(0xFFFEF2F2),
+              borderRadius: BorderRadius.circular(10),
+            ),
+            child: Row(children: [
+              const Icon(Icons.info_outline, size: 16),
+              const SizedBox(width: 8),
+              Text(
+                '${_pages.length} trang · −${cost}đ · Còn ${(points - cost).clamp(0, 99999)}đ',
+                style: TextStyle(
+                  color: points >= cost ? const Color(0xFF065F46) : const Color(0xFFDC2626),
+                  fontWeight: FontWeight.w600, fontSize: 13,
+                ),
+              ),
+              if (points < cost) ...[
+                const Spacer(),
+                GestureDetector(
+                  onTap: () => context.push(Routes.earnPoints),
+                  child: const Text('Nạp điểm →', style: TextStyle(color: Color(0xFFDC2626), fontWeight: FontWeight.w700, fontSize: 12)),
+                ),
+              ],
+            ]),
+          ),
+
+        // Reorderable page grid
+        Expanded(
+          child: ReorderableListView.builder(
+            padding: const EdgeInsets.all(16),
+            gridDelegate: null, // ReorderableListView is list-based; use column layout
+            itemCount: _pages.length,
+            onReorder: _onReorder,
+            buildDefaultDragHandles: false,
+            itemBuilder: (_, i) => Padding(
+              key: ValueKey(_pages[i]),
+              padding: const EdgeInsets.only(bottom: 8),
+              child: Material(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                child: Row(children: [
+                  ReorderableDragStartListener(
+                    index: i,
+                    child: const Padding(
+                      padding: EdgeInsets.all(16),
+                      child: Icon(Icons.drag_handle, color: Color(0xFF9CA3AF)),
+                    ),
+                  ),
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.file(File(_pages[i]), width: 60, height: 80, fit: BoxFit.cover),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text('Trang ${i + 1}',
+                      style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+                    onPressed: () => _deletePage(i),
+                  ),
+                ]),
+              ),
+            ),
+          ),
+        ),
+
+        // Export button
+        Padding(
+          padding: EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.of(context).padding.bottom + 16),
+          child: SizedBox(
+            width: double.infinity, height: 52,
+            child: FilledButton(
+              style: FilledButton.styleFrom(
+                backgroundColor: (points < cost && !isPro) ? Colors.grey : const Color(0xFF14B8A6),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
+              ),
+              onPressed: (points < cost && !isPro) ? null : () =>
+                context.push(Routes.export_, extra: _pages),
+              child: Text('Xuất PDF (${_pages.length} trang)',
+                style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+            ),
+          ),
+        ),
+      ]),
+    );
+  }
+}
+```
+
+- [ ] **Step 2: Add route**
+
+In `lib/core/router/app_router.dart`, add:
+```dart
+GoRoute(
+  path: '/review',
+  name: 'review',
+  builder: (_, state) => ReviewPagesScreen(imagePaths: state.extra as List<String>),
+),
+```
+
+Also add to Routes class:
+```dart
+static const review = '/review';
+```
+
+- [ ] **Step 3: Commit**
+
+```bash
+git add lib/features/review/review_pages_screen.dart lib/core/router/app_router.dart
+git commit -m "feat(review): add ReviewPagesScreen (Screen 06) — reorder, delete, points info, export"
+```
+
+---
+
+## Task 12: DocumentDetailScreen (Screen 09)
+
+**Files:**
+- Create: `lib/features/documents/document_detail_screen.dart`
+
+Per SCREENS_SPEC.md Screen 09: PDF preview (full page), metadata row (date, pages, size), page thumbnail strip, share + delete action buttons.
+
+- [ ] **Step 1: Create DocumentDetailScreen**
+
+```dart
+// lib/features/documents/document_detail_screen.dart
+import 'dart:io';
+import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:share_plus/share_plus.dart';
+import '../../core/storage/models/scanned_document.dart';
+import 'documents_provider.dart';
+
+class DocumentDetailScreen extends ConsumerWidget {
+  const DocumentDetailScreen({super.key, required this.documentId});
+  final String documentId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final docs = ref.watch(documentsProvider);
+    final doc = docs.where((d) => d.id == documentId).firstOrNull;
+
+    if (doc == null) {
+      return Scaffold(
+        appBar: AppBar(title: const Text('Tài liệu')),
+        body: const Center(child: Text('Không tìm thấy tài liệu')),
+      );
+    }
+
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F8FA),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
+        title: Text(doc.name, style: const TextStyle(fontWeight: FontWeight.w700),
+          maxLines: 1, overflow: TextOverflow.ellipsis),
+        actions: [
+          // Share
+          IconButton(
+            icon: const Icon(Icons.share_outlined),
+            onPressed: () async {
+              if (doc.pdfPath != null) {
+                await Share.shareXFiles([XFile(doc.pdfPath!)]);
+              }
+            },
+          ),
+          // Delete
+          IconButton(
+            icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+            onPressed: () => _confirmDelete(context, ref, doc),
+          ),
+        ],
+      ),
+      body: Column(children: [
+        // Metadata row
+        Container(
+          margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+          child: Row(children: [
+            const Icon(Icons.calendar_today_outlined, size: 16, color: Color(0xFF6B7280)),
+            const SizedBox(width: 6),
+            Text(doc.createdAtFormatted, style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+            const SizedBox(width: 16),
+            const Icon(Icons.insert_drive_file_outlined, size: 16, color: Color(0xFF6B7280)),
+            const SizedBox(width: 6),
+            Text('${doc.pageCount} trang', style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+            if (doc.fileSizeBytes != null) ...[
+              const SizedBox(width: 16),
+              const Icon(Icons.data_usage_outlined, size: 16, color: Color(0xFF6B7280)),
+              const SizedBox(width: 6),
+              Text(_formatSize(doc.fileSizeBytes!), style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+            ],
+          ]),
+        ),
+
+        // PDF preview (first page thumbnail or placeholder)
+        Expanded(
+          child: doc.pdfPath != null && File(doc.pdfPath!).existsSync()
+            ? _PdfPreview(pdfPath: doc.pdfPath!)
+            : const Center(child: Icon(Icons.picture_as_pdf, size: 80, color: Color(0xFF14B8A6))),
+        ),
+
+        // Page thumbnail strip (if multiple pages)
+        if (doc.pagePaths.length > 1)
+          SizedBox(
+            height: 80,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              itemCount: doc.pagePaths.length,
+              separatorBuilder: (_, __) => const SizedBox(width: 8),
+              itemBuilder: (_, i) => ClipRRect(
+                borderRadius: BorderRadius.circular(6),
+                child: Image.file(File(doc.pagePaths[i]),
+                  width: 56, height: 72, fit: BoxFit.cover),
+              ),
+            ),
+          ),
+        const SizedBox(height: 16),
+      ]),
+    );
+  }
+
+  String _formatSize(int bytes) {
+    if (bytes < 1024) return '${bytes}B';
+    if (bytes < 1024 * 1024) return '${(bytes / 1024).toStringAsFixed(1)}KB';
+    return '${(bytes / (1024 * 1024)).toStringAsFixed(1)}MB';
+  }
+
+  Future<void> _confirmDelete(BuildContext context, WidgetRef ref, ScannedDocument doc) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (_) => AlertDialog(
+        title: const Text('Xóa tài liệu?'),
+        content: Text('Xóa "${doc.name}" vĩnh viễn.'),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Hủy')),
+          FilledButton(
+            style: FilledButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
+            onPressed: () => Navigator.pop(context, true),
+            child: const Text('Xóa'),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      await ref.read(documentsProvider.notifier).deleteDocument(doc.id);
+      if (context.mounted) context.pop();
+    }
+  }
+}
+
+// Simple PDF preview using Image for first-page thumbnail fallback
+class _PdfPreview extends StatelessWidget {
+  final String pdfPath;
+  const _PdfPreview({required this.pdfPath});
+
+  @override
+  Widget build(BuildContext context) => Container(
+    margin: const EdgeInsets.all(16),
+    decoration: BoxDecoration(
+      color: Colors.white, borderRadius: BorderRadius.circular(12),
+      boxShadow: [BoxShadow(color: Colors.black.withOpacity(0.08), blurRadius: 12)],
+    ),
+    child: ClipRRect(
+      borderRadius: BorderRadius.circular(12),
+      child: const Center(
+        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+          Icon(Icons.picture_as_pdf, size: 64, color: Color(0xFF14B8A6)),
+          SizedBox(height: 12),
+          Text('PDF preview', style: TextStyle(color: Color(0xFF6B7280))),
+        ]),
+      ),
+    ),
+  );
+}
+```
+
+- [ ] **Step 2: Add route**
+
+```dart
+GoRoute(
+  path: '/document/:id',
+  name: 'documentDetail',
+  builder: (_, state) => DocumentDetailScreen(documentId: state.pathParameters['id']!),
+),
+```
+
+Routes constant:
+```dart
+static const documentDetail = '/document';
+// Usage: context.push('${Routes.documentDetail}/${doc.id}')
+```
+
+- [ ] **Step 3: Commit**
+
+```bash
+git add lib/features/documents/document_detail_screen.dart lib/core/router/app_router.dart
+git commit -m "feat(docs): add DocumentDetailScreen (Screen 09) — metadata, PDF preview, share, delete"
+```
+
+---
+
+## Task 13: PrivacyScreen (Screen 12)
+
+**Files:**
+- Create: `lib/features/settings/privacy_screen.dart`
+
+Per SCREENS_SPEC.md Screen 12: 3 commitment cards + scrollable full privacy policy text.
+
+- [ ] **Step 1: Create PrivacyScreen**
+
+```dart
+// lib/features/settings/privacy_screen.dart
+import 'package:flutter/material.dart';
+import 'package:go_router/go_router.dart';
+
+class PrivacyScreen extends StatelessWidget {
+  const PrivacyScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      backgroundColor: const Color(0xFFF7F8FA),
+      appBar: AppBar(
+        backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
+        title: const Text('Chính sách bảo mật', style: TextStyle(fontWeight: FontWeight.w700)),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+      ),
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        // 3 commitment cards
+        _CommitmentCard(icon: '🔒', title: 'Dữ liệu của bạn ở trên thiết bị',
+          body: 'Tài liệu scan không bao giờ rời khỏi thiết bị của bạn. Chúng tôi không upload, không lưu trữ, không phân tích nội dung tài liệu.'),
+        const SizedBox(height: 12),
+        _CommitmentCard(icon: '📵', title: 'Không tracking cá nhân',
+          body: 'Chúng tôi chỉ thu thập dữ liệu crash ẩn danh (Firebase Crashlytics) để cải thiện ứng dụng. Không có ID người dùng, không có hành vi browsing.'),
+        const SizedBox(height: 12),
+        _CommitmentCard(icon: '🚫', title: 'Không bán dữ liệu',
+          body: 'Chúng tôi không bao giờ bán, trao đổi, hoặc chia sẻ thông tin cá nhân với bên thứ ba vì mục đích thương mại.'),
+        const SizedBox(height: 24),
+
+        // Full policy text
+        const Text('Chính sách đầy đủ', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+        const SizedBox(height: 12),
+        _PolicySection(title: 'Thông tin chúng tôi thu thập', body:
+          'Chúng tôi thu thập dữ liệu crash ẩn danh và thông tin thiết bị (loại máy, phiên bản OS) để cải thiện ứng dụng thông qua Firebase Crashlytics. '
+          'Chúng tôi không thu thập tên, email, địa chỉ, hoặc nội dung tài liệu của bạn.'),
+        _PolicySection(title: 'Dữ liệu tài liệu', body:
+          'Tất cả ảnh scan và PDF được lưu cục bộ trên thiết bị của bạn trong thư mục riêng tư của ứng dụng. '
+          'Chúng không được sync lên cloud trừ khi bạn chủ động chia sẻ qua nút Share.'),
+        _PolicySection(title: 'Quảng cáo', body:
+          'Chúng tôi sử dụng Google AdMob để hiển thị quảng cáo. AdMob có thể thu thập dữ liệu thiết bị theo chính sách của Google. '
+          'Người dùng EEA sẽ được yêu cầu đồng ý trước khi hiển thị quảng cáo được cá nhân hóa. '
+          'Nâng cấp Pro sẽ xóa toàn bộ quảng cáo.'),
+        _PolicySection(title: 'Mua hàng trong ứng dụng', body:
+          'Giao dịch mua Pro được xử lý bởi Apple App Store hoặc Google Play. '
+          'Chúng tôi không lưu trữ thông tin thẻ tín dụng. RevenueCat được sử dụng để xác minh mua hàng.'),
+        _PolicySection(title: 'Liên hệ', body:
+          'Nếu bạn có câu hỏi về chính sách bảo mật, liên hệ: privacy@freepdfscanner.app'),
+        const SizedBox(height: 32),
+        const Text('Cập nhật lần cuối: 27/06/2026',
+          style: TextStyle(fontSize: 12, color: Color(0xFF9CA3AF)), textAlign: TextAlign.center),
+      ]),
+    );
+  }
+}
+
+class _CommitmentCard extends StatelessWidget {
+  final String icon, title, body;
+  const _CommitmentCard({required this.icon, required this.title, required this.body});
+  @override Widget build(BuildContext context) => Container(
+    padding: const EdgeInsets.all(16),
+    decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+    child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(icon, style: const TextStyle(fontSize: 24)),
+      const SizedBox(width: 16),
+      Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        Text(title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14)),
+        const SizedBox(height: 4),
+        Text(body, style: const TextStyle(color: Color(0xFF6B7280), fontSize: 13, height: 1.5)),
+      ])),
+    ]),
+  );
+}
+
+class _PolicySection extends StatelessWidget {
+  final String title, body;
+  const _PolicySection({required this.title, required this.body});
+  @override Widget build(BuildContext context) => Padding(
+    padding: const EdgeInsets.only(bottom: 16),
+    child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      Text(title, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
+      const SizedBox(height: 6),
+      Text(body, style: const TextStyle(color: Color(0xFF6B7280), fontSize: 13, height: 1.6)),
+    ]),
+  );
+}
+```
+
+- [ ] **Step 2: Add route**
+
+```dart
+GoRoute(path: '/privacy', name: 'privacy', builder: (_, __) => const PrivacyScreen()),
+```
+
+- [ ] **Step 3: Commit**
+
+```bash
+git add lib/features/settings/privacy_screen.dart lib/core/router/app_router.dart
+git commit -m "feat(settings): add PrivacyScreen (Screen 12) — 3 commitment cards + full policy text"
+```
+
+---
+
+## Task 14: Onboarding Native Ad Cards (Slides 1 + 2)
+
+**Files:**
+- Modify: `lib/features/onboarding/onboarding_screen.dart`
+- Create: `lib/features/onboarding/widgets/onboarding_native_ad_card.dart`
+
+Per SCREENS_SPEC.md: slides 1 and 2 each show a 60px native promo card at the bottom with "Được tài trợ" label. This is a static styled card (no actual AdMob native ad in MVP — the real native ad loads async via `NativeAd` from `google_mobile_ads`).
+
+- [ ] **Step 1: Create OnboardingNativeAdCard**
+
+```dart
+// lib/features/onboarding/widgets/onboarding_native_ad_card.dart
+import 'package:flutter/material.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+
+class OnboardingNativeAdCard extends StatefulWidget {
+  const OnboardingNativeAdCard({super.key});
+  @override State<OnboardingNativeAdCard> createState() => _OnboardingNativeAdCardState();
+}
+
+class _OnboardingNativeAdCardState extends State<OnboardingNativeAdCard> {
+  NativeAd? _ad;
+  bool _loaded = false;
+
+  @override
+  void initState() {
+    super.initState();
+    _loadAd();
+  }
+
+  void _loadAd() {
+    _ad = NativeAd(
+      adUnitId: 'ca-app-pub-3940256099942544/2247696110', // test ID
+      listener: NativeAdListener(
+        onAdLoaded: (_) => setState(() => _loaded = true),
+        onAdFailedToLoad: (_, __) {},
+      ),
+      request: const AdRequest(),
+      nativeTemplateStyle: NativeTemplateStyle(templateType: TemplateType.small),
+    )..load();
+  }
+
+  @override void dispose() { _ad?.dispose(); super.dispose(); }
+
+  @override
+  Widget build(BuildContext context) {
+    if (!_loaded || _ad == null) {
+      // Placeholder shown while ad loads
+      return Container(
+        height: 60,
+        margin: const EdgeInsets.symmetric(horizontal: 16),
+        decoration: BoxDecoration(
+          color: const Color(0xFFF3F4F6),
+          borderRadius: BorderRadius.circular(10),
+        ),
+        child: const Row(children: [
+          SizedBox(width: 12),
+          Icon(Icons.ad_units_outlined, size: 20, color: Color(0xFF9CA3AF)),
+          SizedBox(width: 8),
+          Expanded(child: Text('Đang tải quảng cáo...', style: TextStyle(fontSize: 12, color: Color(0xFF9CA3AF)))),
+          Padding(
+            padding: EdgeInsets.only(right: 8),
+            child: Text('Được tài trợ', style: TextStyle(fontSize: 10, color: Color(0xFF9CA3AF))),
+          ),
+        ]),
+      );
+    }
+    return Container(
+      height: 60,
+      margin: const EdgeInsets.symmetric(horizontal: 16),
+      child: AdWidget(ad: _ad!),
+    );
+  }
+}
+```
+
+- [ ] **Step 2: Add OnboardingNativeAdCard to slides 1 and 2**
+
+In `lib/features/onboarding/onboarding_screen.dart`, update `_SlidePage.build()`:
+
+```dart
+// In _SlidePage build(), add before the Column's closing ]):
+if (onNativeAd) ...[
+  const SizedBox(height: 24),
+  const OnboardingNativeAdCard(),
+],
+```
+
+Update `_SlideData` to include `onNativeAd: bool` and set it `true` for slides 1 and 2:
+```dart
+const _SlideData(
+  title: 'Scan siêu nhanh',
+  ...,
+  dark: false,
+  showNativeAd: true,   // ← NEW
+),
+const _SlideData(
+  title: 'Làm đẹp ngay lập tức',
+  ...,
+  dark: false,
+  showNativeAd: true,   // ← NEW
+),
+const _SlideData(
+  title: 'Miễn phí vĩnh viễn',
+  ...,
+  dark: true,
+  showNativeAd: false,  // ← slide 3 has rewarded CTA instead
+),
+```
+
+- [ ] **Step 3: Flutter analyze**
+
+```bash
+flutter analyze lib/features/onboarding/
+```
+
+- [ ] **Step 4: Commit**
+
+```bash
+git add lib/features/onboarding/
+git commit -m "feat(onboarding): add NativeAd cards to slides 1+2 per SCREENS_SPEC"
+```
+
+---
+
+## Task 15: Final Build + Push (All Gap Fixes)
+
+- [ ] **Step 1: Flutter analyze full project**
+
+```bash
+flutter analyze
+```
+
+Expected: 0 errors.
+
+- [ ] **Step 2: Build debug APK**
+
+```bash
+flutter build apk --debug
+```
+
+- [ ] **Step 3: Push**
+
+```bash
+git push origin main
+```

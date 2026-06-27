@@ -115,6 +115,7 @@ const PLAN1_TASKS = [
   { id: 'p1t10', name: 'Core providers barrel', task: 10 },
   { id: 'p1t11', name: 'app_startup.dart wiring', task: 11 },
   { id: 'p1t12', name: 'Test suite', task: 12 },
+  { id: 'p1t13', name: 'Remove drift dependency (Hive migration)', task: 13 },
 ];
 
 const PLAN2_TASKS = [
@@ -138,6 +139,11 @@ const PLAN3_TASKS = [
   { id: 'p3t8', name: 'ProScreen', task: 8 },
   { id: 'p3t9', name: 'AiCleanScreen', task: 9 },
   { id: 'p3t10', name: 'Router + Routes constants', task: 10 },
+  { id: 'p3t11', name: 'ReviewPagesScreen (Screen 06)', task: 11 },
+  { id: 'p3t12', name: 'DocumentDetailScreen (Screen 09)', task: 12 },
+  { id: 'p3t13', name: 'PrivacyScreen (Screen 12)', task: 13 },
+  { id: 'p3t14', name: 'Onboarding native ad cards slides 1+2', task: 14 },
+  { id: 'p3t15', name: 'Final build + push gap fixes', task: 15 },
 ];
 
 const PLAN4_TASKS = [
@@ -250,6 +256,7 @@ const p3IndependentResults = await parallel([
 p3IndependentResults.filter(Boolean).forEach(r => log(`Plan3 ${r.taskId}: ${r.status}`));
 
 // Remaining tasks depend on providers/routes being set — run sequentially
+// Tasks 4,6,7,8,9,10 depend on core providers; 11-15 are new gap fills that depend on router
 const p3DependentTasks = PLAN3_TASKS.filter(t => !['p3t1', 'p3t2', 'p3t3', 'p3t5'].includes(t.id));
 for (const task of p3DependentTasks) {
   const result = await agent(

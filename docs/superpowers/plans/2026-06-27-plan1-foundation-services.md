@@ -1158,6 +1158,77 @@ Expected: app launches, no crash. Home screen shows (may be incomplete without P
 
 ---
 
+## Task 13: Remove drift Dependency (Hive Migration)
+
+**Context:** The codebase previously used `drift` (type-safe SQLite). Plan 1 replaces it with Hive per UXUI-RQ ARCHITECTURE.md. This task explicitly removes drift to prevent runtime conflicts.
+
+**Files:**
+- Modify: `pubspec.yaml` — remove drift, drift_flutter, sqlite3_flutter_libs
+- Delete: `lib/core/storage/database.dart` (or `lib/core/storage/database.g.dart`) if they exist
+- Delete: `lib/core/storage/daos/` directory if it exists
+- Modify: any file that imports `drift` → update imports to use `document_store.dart` instead
+
+- [ ] **Step 1: Check for drift files**
+
+```bash
+grep -r "import.*drift" lib/ --include="*.dart" -l
+```
+
+- [ ] **Step 2: Remove drift from pubspec.yaml**
+
+In `pubspec.yaml`, remove these lines if present:
+```yaml
+# REMOVE these:
+drift: any
+drift_flutter: any
+sqlite3_flutter_libs: any
+```
+
+Also remove from `dev_dependencies` if present:
+```yaml
+# REMOVE:
+drift_dev: any
+```
+
+- [ ] **Step 3: Delete drift source files**
+
+```bash
+# Delete drift database file if it exists:
+rm -f lib/core/storage/database.dart lib/core/storage/database.g.dart
+# Delete daos if they exist:
+rm -rf lib/core/storage/daos/
+```
+
+- [ ] **Step 4: Fix any remaining drift imports**
+
+For each file found in Step 1, replace drift imports with the Hive-based equivalent:
+```dart
+// REMOVE:
+import 'package:drift/drift.dart';
+import '../storage/database.dart';
+
+// REPLACE WITH:
+import '../storage/document_store.dart';
+```
+
+- [ ] **Step 5: flutter pub get + analyze**
+
+```bash
+flutter pub get
+flutter analyze lib/core/storage/
+```
+
+Expected: no drift-related errors.
+
+- [ ] **Step 6: Commit**
+
+```bash
+git add pubspec.yaml pubspec.lock lib/
+git commit -m "chore(storage): remove drift, migrate to Hive — resolves storage conflict"
+```
+
+---
+
 ## Notes for Next Plans
 
 **Plan 2 (Camera + Crop)** reads:
