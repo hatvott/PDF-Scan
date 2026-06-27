@@ -53,8 +53,12 @@ Future<List<Override>> initializeApp() async {
   // 5. RevenueCat — must be configured before any purchase/restore call.
   // Errors are swallowed so a missing API key (dev build) does not crash
   // launch; purchase calls will fail gracefully at the call site.
+  final purchaseService = PurchaseService();
   try {
     await PurchaseService.initialize();
+    // Sync pro status from RevenueCat so _isPro reflects the persisted
+    // entitlement on every restart (fixes R3P2-04: pro lost on relaunch).
+    await purchaseService.refresh();
   } catch (e) {
     debugPrint('[app_startup] RevenueCat init skipped: $e');
   }
@@ -67,5 +71,6 @@ Future<List<Override>> initializeApp() async {
     sharedPrefsProvider.overrideWithValue(prefs),
     documentBoxProvider.overrideWithValue(docBox),
     settingsBoxProvider.overrideWithValue(settingsBox),
+    purchaseServiceProvider.overrideWith((_) => purchaseService),
   ];
 }
