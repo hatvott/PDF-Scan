@@ -1,5 +1,4 @@
 // test/features/batch_scan/batch_scan_provider_test.dart
-import 'dart:async';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:free_pdf_scanner/features/batch_scan/batch_scan_provider.dart';
 
