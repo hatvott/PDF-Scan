@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers/core_providers.dart';
@@ -80,14 +81,14 @@ class SettingsScreen extends ConsumerWidget {
             icon: Icons.block,
             title: 'Remove Ads',
             subtitle: 'One-time purchase · No subscription',
-            onTap: () => context.go(Routes.premium),
+            onTap: () => context.push(Routes.premium),
           ),
           const Divider(height: 1),
           const _SectionHeader('Legal'),
           _SettingsTile(
             icon: Icons.privacy_tip_outlined,
             title: 'Privacy Policy',
-            onTap: () => context.go(Routes.privacy),
+            onTap: () => context.push(Routes.privacy),
           ),
           const Divider(height: 1),
           const _SectionHeader('Support'),
@@ -95,7 +96,17 @@ class SettingsScreen extends ConsumerWidget {
             icon: Icons.email_outlined,
             title: 'Contact Support',
             subtitle: 'evotek.ai@gmail.com',
-            onTap: () {},
+            onTap: () {
+              Clipboard.setData(
+                const ClipboardData(text: 'evotek.ai@gmail.com'),
+              );
+              ScaffoldMessenger.of(context).showSnackBar(
+                const SnackBar(
+                  content: Text('Email copied to clipboard'),
+                  duration: Duration(seconds: 2),
+                ),
+              );
+            },
           ),
           const SizedBox(height: 32),
           const Center(
