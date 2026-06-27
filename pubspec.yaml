@@ -38,7 +38,7 @@ dependencies:
 
   # Ads + IAP
   google_mobile_ads: ^4.0.0
-  purchases_flutter: ^6.0.0
+  purchases_flutter: ^8.0.0
 
   # State + Routing
   flutter_riverpod: ^2.4.0
