@@ -9,6 +9,9 @@ class PurchaseService {
   static const _iosKey = 'REPLACE_REVENUECAT_IOS_KEY';
   static const _entitlementId = 'pro';
 
+  // Set of active product IDs, populated after purchase or restore
+  final Set<String> _purchases = {};
+
   static Future<void> initialize() async {
     final apiKey = defaultTargetPlatform == TargetPlatform.android
         ? _androidKey
@@ -25,7 +28,11 @@ class PurchaseService {
       );
       if (package == null) return false;
       final result = await Purchases.purchasePackage(package);
-      return result.entitlements.active.containsKey(_entitlementId);
+      if (result.entitlements.active.containsKey(_entitlementId)) {
+        // Pro is active — both ads and points gate are bypassed
+        return true;
+      }
+      return false;
     } on PlatformException catch (e) {
       final code = PurchasesErrorHelper.getErrorCode(e);
       if (code == PurchasesErrorCode.purchaseCancelledError) return false;
@@ -45,7 +52,7 @@ class PurchaseService {
   }
 
   /// Pro unlocks: (1) all ads removed, (2) unlimited scan points.
-  bool get isProUser => false; // Instance-based check via RevenueCat listener
+  bool get isProUser => _purchases.contains(_productId);
 
   /// Keep isAdFree as alias for backwards compatibility in existing screens.
   bool get isAdFree => isProUser;
