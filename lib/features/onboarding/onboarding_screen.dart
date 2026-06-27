@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
+import 'widgets/onboarding_native_ad_card.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -20,18 +21,21 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
       body: 'Camera tự nhận dạng tài liệu, chụp 1 chạm là xong.',
       icon: Icons.document_scanner_rounded,
       dark: false,
+      showNativeAd: true,
     ),
     _SlideData(
       title: 'Làm đẹp ngay lập tức',
       body: 'AI tự động làm sắc nét, lọc màu, cho ra PDF hoàn hảo.',
       icon: Icons.auto_fix_high_rounded,
       dark: false,
+      showNativeAd: true,
     ),
     _SlideData(
       title: 'Miễn phí vĩnh viễn',
       body: 'Không subscription. Không watermark. Tài liệu luôn trên máy bạn.',
       icon: Icons.verified_rounded,
       dark: true,
+      showNativeAd: false,
     ),
   ];
 
@@ -113,7 +117,14 @@ class _SlideData {
   final String title, body;
   final IconData icon;
   final bool dark;
-  const _SlideData({required this.title, required this.body, required this.icon, required this.dark});
+  final bool showNativeAd;
+  const _SlideData({
+    required this.title,
+    required this.body,
+    required this.icon,
+    required this.dark,
+    required this.showNativeAd,
+  });
 }
 
 class _SlidePage extends StatelessWidget {
@@ -150,6 +161,10 @@ class _SlidePage extends StatelessWidget {
             icon: const Icon(Icons.play_circle_outline),
             label: const Text('Xem clip nhận +30 điểm', style: TextStyle(fontWeight: FontWeight.w700)),
           ),
+        ],
+        if (data.showNativeAd) ...[
+          const SizedBox(height: 24),
+          const OnboardingNativeAdCard(),
         ],
       ]),
     );
