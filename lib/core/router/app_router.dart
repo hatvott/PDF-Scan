@@ -22,6 +22,7 @@ abstract final class Routes {
   static const export = '/export';
   static const settings = '/settings';
   static const premium = '/premium';
+  static const earnPoints = '/premium'; // earn-points gate redirects to premium/remove-ads
   static const onboarding = '/onboarding';
   static const privacy = '/privacy';
 }
