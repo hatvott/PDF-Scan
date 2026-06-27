@@ -29,11 +29,20 @@ class _BatchScanScreenState extends ConsumerState<BatchScanScreen> {
   }
 
   Future<void> _init() async {
-    _ctrl = await ref.read(batchScanProvider.notifier).initCamera();
-    if (_ctrl != null && _ctrl!.value.isInitialized) {
-      _ctrl!.startImageStream(_processFrame);
+    try {
+      _ctrl = await ref.read(batchScanProvider.notifier).initCamera();
+      if (_ctrl != null && _ctrl!.value.isInitialized) {
+        _ctrl!.startImageStream(_processFrame);
+      }
+      if (mounted) setState(() => _ready = true);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Camera không khả dụng. Vui lòng cấp quyền camera trong Cài đặt.')),
+        );
+        context.pop();
+      }
     }
-    if (mounted) setState(() => _ready = true);
   }
 
   void _processFrame(CameraImage image) {

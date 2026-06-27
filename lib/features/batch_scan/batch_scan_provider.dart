@@ -76,6 +76,9 @@ class BatchScan extends _$BatchScan {
 
   Future<CameraController> initCamera() async {
     final cameras = await availableCameras();
+    if (cameras.isEmpty) {
+      throw StateError('No cameras available. Grant camera permission and try again.');
+    }
     _camera = CameraController(cameras.first, ResolutionPreset.high, enableAudio: false);
     await _camera!.initialize();
     return _camera!;

@@ -29,8 +29,17 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
   }
 
   Future<void> _initCamera() async {
-    _ctrl = await ref.read(cameraSessionProvider.notifier).initCamera();
-    if (mounted) setState(() => _cameraReady = true);
+    try {
+      _ctrl = await ref.read(cameraSessionProvider.notifier).initCamera();
+      if (mounted) setState(() => _cameraReady = true);
+    } catch (_) {
+      if (mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Camera không khả dụng. Vui lòng cấp quyền camera trong Cài đặt.')),
+        );
+        context.pop();
+      }
+    }
   }
 
   Future<void> _onShutter() async {

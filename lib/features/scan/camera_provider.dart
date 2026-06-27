@@ -39,6 +39,10 @@ class CameraSession extends _$CameraSession {
 
   Future<CameraController> initCamera() async {
     final cameras = await availableCameras();
+    if (cameras.isEmpty) {
+      state = state.copyWith(status: CaptureStatus.error);
+      throw StateError('No cameras available. Grant camera permission and try again.');
+    }
     _ctrl = CameraController(cameras.first, ResolutionPreset.high, enableAudio: false);
     await _ctrl!.initialize();
     return _ctrl!;

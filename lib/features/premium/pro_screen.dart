@@ -4,13 +4,47 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/providers/core_providers.dart';
 
-class ProScreen extends ConsumerWidget {
+class ProScreen extends ConsumerStatefulWidget {
   const ProScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final isPro = ref.watch(isProProvider);
+  ConsumerState<ProScreen> createState() => _ProScreenState();
+}
+
+class _ProScreenState extends ConsumerState<ProScreen> {
+  bool _loading = false;
+
+  Future<void> _onUpgrade() async {
+    if (_loading) return;
+    setState(() => _loading = true);
     final purchase = ref.read(purchaseServiceProvider);
+    final ok = await purchase.purchasePro();
+    if (!mounted) return;
+    setState(() => _loading = false);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(ok
+          ? 'Nâng cấp Pro thành công!'
+          : 'Mua hàng không thành công. Vui lòng thử lại.'),
+    ));
+  }
+
+  Future<void> _onRestore() async {
+    if (_loading) return;
+    setState(() => _loading = true);
+    final purchase = ref.read(purchaseServiceProvider);
+    final ok = await purchase.restorePro();
+    if (!mounted) return;
+    setState(() => _loading = false);
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      content: Text(ok
+          ? 'Khôi phục giao dịch thành công!'
+          : 'Không tìm thấy giao dịch để khôi phục.'),
+    ));
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final isPro = ref.watch(isProProvider);
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -51,13 +85,18 @@ class ProScreen extends ConsumerWidget {
                   backgroundColor: const Color(0xFF7C3AED),
                   shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
                 ),
-                onPressed: () => purchase.purchasePro(),
-                child: const Text('Nâng cấp Pro — \$2.99', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                onPressed: _loading ? null : _onUpgrade,
+                child: _loading
+                    ? const SizedBox(
+                        width: 22, height: 22,
+                        child: CircularProgressIndicator(strokeWidth: 2, color: Colors.white),
+                      )
+                    : const Text('Nâng cấp Pro — \$2.99', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
               ),
             ),
             const SizedBox(height: 12),
             TextButton(
-              onPressed: () => purchase.restorePro(),
+              onPressed: _loading ? null : _onRestore,
               child: const Text('Khôi phục giao dịch', style: TextStyle(color: Color(0xFF6B7280))),
             ),
           ],
