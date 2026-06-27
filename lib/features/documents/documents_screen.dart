@@ -76,9 +76,17 @@ class _ActionGrid extends ConsumerWidget {
           _ActionCard(label: 'Scan lô', icon: Icons.burst_mode_rounded,
             color: const Color(0xFF0F766E), onTap: () => context.push(Routes.batchScan)),
         _ActionCard(label: 'Thư viện', icon: Icons.folder_rounded,
-          color: const Color(0xFF6366F1), onTap: () {}),
+          color: const Color(0xFF6366F1), onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Thư viện ảnh sẽ ra mắt sớm')),
+            );
+          }),
         _ActionCard(label: 'Làm đẹp AI', icon: Icons.auto_fix_high_rounded,
-          color: const Color(0xFFF59E0B), onTap: () {}),
+          color: const Color(0xFFF59E0B), onTap: () {
+            ScaffoldMessenger.of(context).showSnackBar(
+              const SnackBar(content: Text('Làm đẹp AI sẽ ra mắt sớm')),
+            );
+          }),
       ],
     );
   }
