@@ -9,12 +9,14 @@ import '../../features/export/export_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/premium/remove_ads_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
+import '../../features/onboarding/language_select_screen.dart';
 import '../../features/legal/privacy_screen.dart';
 
 part 'app_router.g.dart';
 
 abstract final class Routes {
   static const home = '/';
+  static const languageSelect = '/language-select';
   static const scan = '/scan';
   static const crop = '/crop';
   static const enhance = '/enhance';
@@ -23,6 +25,7 @@ abstract final class Routes {
   static const settings = '/settings';
   static const premium = '/premium';
   static const earnPoints = '/premium'; // earn-points gate redirects to premium/remove-ads
+  static const batchScan = '/batch-scan';
   static const onboarding = '/onboarding';
   static const privacy = '/privacy';
 }
@@ -35,7 +38,12 @@ GoRouter router(RouterRef ref) {
       GoRoute(
         path: Routes.home,
         name: 'home',
-        builder: (context, state) => const DocumentsScreen(),
+        builder: (context, state) => const HomeScreen(),
+      ),
+      GoRoute(
+        path: Routes.languageSelect,
+        name: 'languageSelect',
+        builder: (context, state) => const LanguageSelectScreen(),
       ),
       GoRoute(
         path: Routes.scan,

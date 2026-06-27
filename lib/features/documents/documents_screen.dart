@@ -1,158 +1,193 @@
+// lib/features/documents/documents_screen.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
-
-import '../../core/ads/ad_manager.dart';
-import '../../core/ads/ads_provider.dart';
+import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
-import '../../core/theme/app_colors.dart';
-import '../../core/theme/app_text_styles.dart';
+import '../../core/widgets/points_badge.dart';
 import 'documents_provider.dart';
 import 'widgets/document_card.dart';
-import 'widgets/empty_state.dart';
 
-class DocumentsScreen extends ConsumerStatefulWidget {
-  const DocumentsScreen({super.key});
-
-  @override
-  ConsumerState<DocumentsScreen> createState() => _DocumentsScreenState();
-}
-
-class _DocumentsScreenState extends ConsumerState<DocumentsScreen> {
-  BannerAd? _bannerAd;
-  bool _bannerAdLoaded = false;
+class HomeScreen extends ConsumerWidget {
+  const HomeScreen({super.key});
 
   @override
-  void initState() {
-    super.initState();
-    _loadBannerAdIfNeeded();
-  }
-
-  Future<void> _loadBannerAdIfNeeded() async {
-    final isAdFree = ref.read(isAdFreeProvider);
-    if (isAdFree) return;
-
-    final ad = await AdManager().loadBannerAd(AdSize.banner);
-    if (ad != null && mounted) {
-      setState(() {
-        _bannerAd = ad;
-        _bannerAdLoaded = true;
-      });
-    }
-  }
-
-  @override
-  void dispose() {
-    _bannerAd?.dispose();
-    super.dispose();
-  }
-
-  void _onSortSelected(SortOrder order) {
-    ref.read(documentsSortProvider.notifier).set(order);
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final documentsAsync = ref.watch(documentsProvider);
-    final sortOrder = ref.watch(documentsSortProvider);
-    final isAdFree = ref.watch(isAdFreeProvider);
+  Widget build(BuildContext context, WidgetRef ref) {
+    final docsAsync = ref.watch(documentsProvider);
+    final docs = docsAsync.value ?? [];
 
     return Scaffold(
-      backgroundColor: AppColors.background,
+      backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(
-        backgroundColor: AppColors.surface,
+        backgroundColor: const Color(0xFFF7F8FA),
         elevation: 0,
-        title: Text(
-          'Free PDF Scanner',
-          style: AppTextStyles.screenTitle.copyWith(color: AppColors.textPrimary),
-        ),
-        actions: [
-          PopupMenuButton<SortOrder>(
-            icon: const Icon(Icons.sort, color: AppColors.textPrimary),
-            tooltip: 'Sort',
-            onSelected: _onSortSelected,
-            itemBuilder: (_) => [
-              PopupMenuItem(
-                value: SortOrder.dateDesc,
-                child: Row(
-                  children: [
-                    if (sortOrder == SortOrder.dateDesc)
-                      const Icon(Icons.check, size: 18, color: AppColors.primary)
-                    else
-                      const SizedBox(width: 18),
-                    const SizedBox(width: 8),
-                    const Text('Sort by date'),
-                  ],
-                ),
-              ),
-              PopupMenuItem(
-                value: SortOrder.nameAsc,
-                child: Row(
-                  children: [
-                    if (sortOrder == SortOrder.nameAsc)
-                      const Icon(Icons.check, size: 18, color: AppColors.primary)
-                    else
-                      const SizedBox(width: 18),
-                    const SizedBox(width: 8),
-                    const Text('Sort by name'),
-                  ],
-                ),
-              ),
-            ],
-          ),
-          IconButton(
-            icon: const Icon(Icons.settings_outlined, color: AppColors.textPrimary),
-            tooltip: 'Settings',
-            onPressed: () => context.go(Routes.settings),
-          ),
+        title: const Row(children: [
+          Icon(Icons.picture_as_pdf, color: Color(0xFF14B8A6)),
+          SizedBox(width: 8),
+          Text('PDF Scanner', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+        ]),
+        actions: const [
+          PointsBadge(),
+          SizedBox(width: 8),
+          Icon(Icons.search_rounded),
+          SizedBox(width: 8),
+          Icon(Icons.notifications_none_rounded),
+          SizedBox(width: 8),
         ],
       ),
-      body: Column(
-        children: [
-          Expanded(
-            child: documentsAsync.when(
-              loading: () => const Center(child: CircularProgressIndicator()),
-              error: (error, _) => Center(
-                child: Padding(
-                  padding: const EdgeInsets.all(24),
-                  child: Text(
-                    'Something went wrong. Please restart the app.',
-                    style: AppTextStyles.body.copyWith(color: AppColors.textSecondary),
-                    textAlign: TextAlign.center,
-                  ),
-                ),
-              ),
-              data: (docs) {
-                if (docs.isEmpty) return const EmptyState();
-                return GridView.builder(
-                  padding: const EdgeInsets.all(16),
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 12,
-                    crossAxisSpacing: 12,
-                    childAspectRatio: 0.72,
-                  ),
-                  itemCount: docs.length,
-                  itemBuilder: (_, index) => DocumentCard(document: docs[index]),
-                );
-              },
-            ),
-          ),
-          if (!isAdFree && _bannerAdLoaded && _bannerAd != null)
-            SizedBox(
-              height: 50,
-              child: AdWidget(ad: _bannerAd!),
-            ),
-        ],
-      ),
-      floatingActionButton: FloatingActionButton(
-        backgroundColor: AppColors.primary,
+      body: ListView(padding: const EdgeInsets.all(16), children: [
+        // Action grid
+        _ActionGrid(),
+        const SizedBox(height: 24),
+        // Earn section
+        _EarnSection(),
+        const SizedBox(height: 16),
+        // Native ad card placeholder
+        if (!ref.watch(isProProvider)) const _NativeAdCard(),
+        const SizedBox(height: 16),
+        // Recent docs
+        const Text('Tài liệu gần đây',
+          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+        const SizedBox(height: 12),
+        ...docs.map((doc) => DocumentCard(document: doc)),
+      ]),
+      floatingActionButton: FloatingActionButton.extended(
+        onPressed: () => context.push(Routes.scan),
+        backgroundColor: const Color(0xFF14B8A6),
         foregroundColor: Colors.white,
-        tooltip: 'Scan document',
-        onPressed: () => context.go(Routes.scan),
-        child: const Icon(Icons.document_scanner_outlined),
+        icon: const Icon(Icons.document_scanner_rounded),
+        label: const Text('Scan', style: TextStyle(fontWeight: FontWeight.w700)),
       ),
     );
   }
+}
+
+class _ActionGrid extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rc = ref.watch(remoteConfigProvider);
+    return GridView.count(
+      crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
+      mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.6,
+      children: [
+        _ActionCard(label: 'Scan đơn', icon: Icons.camera_alt_rounded,
+          color: const Color(0xFF14B8A6), onTap: () => context.push(Routes.scan)),
+        if (rc.enableBatchScan)
+          _ActionCard(label: 'Scan lô', icon: Icons.burst_mode_rounded,
+            color: const Color(0xFF0F766E), onTap: () => context.push(Routes.batchScan)),
+        _ActionCard(label: 'Thư viện', icon: Icons.folder_rounded,
+          color: const Color(0xFF6366F1), onTap: () {}),
+        _ActionCard(label: 'Làm đẹp AI', icon: Icons.auto_fix_high_rounded,
+          color: const Color(0xFFF59E0B), onTap: () {}),
+      ],
+    );
+  }
+}
+
+class _ActionCard extends StatelessWidget {
+  final String label;
+  final IconData icon;
+  final Color color;
+  final VoidCallback onTap;
+  const _ActionCard({required this.label, required this.icon, required this.color, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: color,
+    borderRadius: BorderRadius.circular(16),
+    child: InkWell(
+      borderRadius: BorderRadius.circular(16),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(icon, color: Colors.white, size: 28),
+          const Spacer(),
+          Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
+        ]),
+      ),
+    ),
+  );
+}
+
+class _EarnSection extends ConsumerWidget {
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rc = ref.watch(remoteConfigProvider);
+    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+      const Text('Nạp điểm miễn phí',
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+      const SizedBox(height: 12),
+      Row(children: [
+        Expanded(child: _EarnCard(
+          icon: '📺', label: 'Xem quảng cáo', points: '+${rc.shortAdReward} điểm',
+          onTap: () async {
+            final ads = ref.read(adsServiceProvider);
+            final pts = ref.read(pointsProvider.notifier);
+            await ads.showRewardedAd(onEarned: (p) => pts.addPoints(p));
+          },
+        )),
+        const SizedBox(width: 12),
+        Expanded(child: _EarnCard(
+          icon: '🎬', label: 'Xem video clip', points: '+${rc.clipAdReward} điểm',
+          onTap: () async {
+            final ads = ref.read(adsServiceProvider);
+            final pts = ref.read(pointsProvider.notifier);
+            await ads.showClipAd(onEarned: (p) => pts.addPoints(p));
+          },
+        )),
+      ]),
+    ]);
+  }
+}
+
+class _EarnCard extends StatelessWidget {
+  final String icon, label, points;
+  final VoidCallback onTap;
+  const _EarnCard({required this.icon, required this.label, required this.points, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) => Material(
+    color: Colors.white,
+    borderRadius: BorderRadius.circular(12),
+    elevation: 0,
+    child: InkWell(
+      borderRadius: BorderRadius.circular(12),
+      onTap: onTap,
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Row(children: [
+          Text(icon, style: const TextStyle(fontSize: 20)),
+          const SizedBox(width: 10),
+          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280))),
+            Text(points, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF14B8A6))),
+          ])),
+        ]),
+      ),
+    ),
+  );
+}
+
+class _NativeAdCard extends StatelessWidget {
+  const _NativeAdCard();
+
+  @override
+  Widget build(BuildContext context) => Container(
+    height: 80,
+    decoration: BoxDecoration(
+      color: Colors.white,
+      borderRadius: BorderRadius.circular(12),
+      border: Border.all(color: const Color(0xFFE5E7EB)),
+    ),
+    child: Stack(children: [
+      const Center(child: Text('Quảng cáo đang tải...', style: TextStyle(color: Color(0xFF9CA3AF)))),
+      Positioned(top: 6, right: 8,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+          decoration: BoxDecoration(color: const Color(0xFFF3F4F6), borderRadius: BorderRadius.circular(4)),
+          child: const Text('Được tài trợ', style: TextStyle(fontSize: 10, color: Color(0xFF6B7280))),
+        )),
+    ]),
+  );
 }
