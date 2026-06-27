@@ -1,21 +1,22 @@
 import 'package:flutter/material.dart';
-import '../../core/iap/purchase_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../core/providers/core_providers.dart';
 
-class RestoreButton extends StatefulWidget {
+class RestoreButton extends ConsumerStatefulWidget {
   final VoidCallback? onRestored;
   const RestoreButton({super.key, this.onRestored});
 
   @override
-  State<RestoreButton> createState() => _RestoreButtonState();
+  ConsumerState<RestoreButton> createState() => _RestoreButtonState();
 }
 
-class _RestoreButtonState extends State<RestoreButton> {
+class _RestoreButtonState extends ConsumerState<RestoreButton> {
   bool _loading = false;
 
   Future<void> _restore() async {
     setState(() => _loading = true);
     try {
-      final ok = await PurchaseService.restorePurchases();
+      final ok = await ref.read(purchaseServiceProvider).restorePro();
       if (!mounted) return;
       if (ok) {
         widget.onRestored?.call();

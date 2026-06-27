@@ -2,15 +2,14 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
-class PurchaseService {
+class PurchaseService extends ChangeNotifier {
   static const _productId = 'pro_lifetime';
   // TODO: Replace with production RevenueCat API keys
   static const _androidKey = 'REPLACE_REVENUECAT_ANDROID_KEY';
   static const _iosKey = 'REPLACE_REVENUECAT_IOS_KEY';
   static const _entitlementId = 'pro';
 
-  // Set of active product IDs, populated after purchase or restore
-  final Set<String> _purchases = {};
+  bool _isPro = false;
 
   static Future<void> initialize() async {
     final apiKey = defaultTargetPlatform == TargetPlatform.android
@@ -52,7 +51,7 @@ class PurchaseService {
   }
 
   /// Pro unlocks: (1) all ads removed, (2) unlimited scan points.
-  bool get isProUser => _purchases.contains(_productId);
+  bool get isProUser => _isPro;
 
   /// Keep isAdFree as alias for backwards compatibility in existing screens.
   bool get isAdFree => isProUser;
@@ -66,7 +65,33 @@ class PurchaseService {
     }
   }
 
-  /// Instance method — delegates to static [purchaseRemoveAds].
-  Future<bool> purchasePro() => PurchaseService.purchaseRemoveAds();
+  /// Instance method — calls RevenueCat, mutates [_isPro], and notifies
+  /// listeners so [isProProvider] re-evaluates synchronously.
+  Future<bool> purchasePro() async {
+    final ok = await PurchaseService.purchaseRemoveAds();
+    if (ok && !_isPro) {
+      _isPro = true;
+      notifyListeners();
+    }
+    return ok;
+  }
 
+  /// Restores purchases and updates local state.
+  Future<bool> restorePro() async {
+    final ok = await PurchaseService.restorePurchases();
+    if (ok && !_isPro) {
+      _isPro = true;
+      notifyListeners();
+    }
+    return ok;
+  }
+
+  /// Sync with RevenueCat on startup — call once after [initialize].
+  Future<void> refresh() async {
+    final ok = await isAdFreeStatic;
+    if (ok != _isPro) {
+      _isPro = ok;
+      notifyListeners();
+    }
+  }
 }

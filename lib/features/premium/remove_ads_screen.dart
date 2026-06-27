@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../core/iap/purchase_service.dart';
 import '../../core/iap/iap_provider.dart';
+import '../../core/providers/core_providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import 'restore_button.dart';
@@ -19,7 +19,7 @@ class _RemoveAdsScreenState extends ConsumerState<RemoveAdsScreen> {
   Future<void> _purchase() async {
     setState(() => _loading = true);
     try {
-      final ok = await PurchaseService.purchaseRemoveAds();
+      final ok = await ref.read(purchaseServiceProvider).purchasePro();
       if (!mounted) return;
       if (ok) {
         ref.invalidate(isPurchasedProvider);

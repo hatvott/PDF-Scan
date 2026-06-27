@@ -33,7 +33,8 @@ final pointsProvider = StateNotifierProvider<PointsNotifier, int>((ref) {
 });
 
 // — IAP / Pro —
-final purchaseServiceProvider = Provider<PurchaseService>((ref) => PurchaseService());
+final purchaseServiceProvider =
+    ChangeNotifierProvider<PurchaseService>((ref) => PurchaseService());
 
 final isProProvider = Provider<bool>((ref) {
   return ref.watch(purchaseServiceProvider).isProUser;

@@ -1,5 +1,5 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
+import '../../core/providers/core_providers.dart';
 import 'widgets/document_card.dart';
 
 part 'documents_provider.g.dart';
@@ -14,8 +14,21 @@ class DocumentsSort extends _$DocumentsSort {
   void set(SortOrder order) => state = order;
 }
 
-// Temporary stub — will be replaced by Hive-backed DocumentStore in Task 7.
-// Returns an empty list until the full data layer is wired.
-final documentsProvider = StateProvider<AsyncValue<List<Document>>>(
-  (_) => const AsyncData([]),
-);
+/// Reads all documents from the Hive-backed [DocumentStore] and maps them to
+/// the UI [Document] model used by [DocumentCard].
+final documentsProvider = Provider<AsyncValue<List<Document>>>((ref) {
+  final store = ref.watch(documentStoreProvider);
+  final scannedDocs = store.getAll();
+  final docs = scannedDocs
+      .map(
+        (d) => Document(
+          id: d.id,
+          name: d.name,
+          createdAt: d.createdAt,
+          pageCount: d.pageCount,
+          pdfPath: d.pdfPath,
+        ),
+      )
+      .toList();
+  return AsyncData(docs);
+});

@@ -2,7 +2,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/iap/purchase_service.dart';
 import '../../core/providers/core_providers.dart';
 
 class ProScreen extends ConsumerWidget {
@@ -58,7 +57,7 @@ class ProScreen extends ConsumerWidget {
             ),
             const SizedBox(height: 12),
             TextButton(
-              onPressed: () => PurchaseService.restorePurchases(),
+              onPressed: () => purchase.restorePro(),
               child: const Text('Khôi phục giao dịch', style: TextStyle(color: Color(0xFF6B7280))),
             ),
           ],
