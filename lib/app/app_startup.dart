@@ -58,7 +58,12 @@ Future<List<Override>> initializeApp() async {
     await PurchaseService.initialize();
     // Sync pro status from RevenueCat so _isPro reflects the persisted
     // entitlement on every restart (fixes R3P2-04: pro lost on relaunch).
-    await purchaseService.refresh();
+    // Cap the wait to 3 s: with placeholder/invalid API keys the SDK still
+    // dispatches a network request whose DNS failure takes ~10 s to propagate
+    // back through the platform channel, blocking runApp() (R4P1-01).
+    await purchaseService
+        .refresh()
+        .timeout(const Duration(seconds: 3), onTimeout: () {});
   } catch (e) {
     debugPrint('[app_startup] RevenueCat init skipped: $e');
   }
