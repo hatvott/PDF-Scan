@@ -1,4 +1,3 @@
-import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -18,6 +17,7 @@ import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/onboarding/language_select_screen.dart';
 import '../../features/legal/privacy_screen.dart';
 import '../../features/scan/ai_clean_screen.dart';
+import '../../features/documents/document_detail_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -153,14 +153,9 @@ GoRouter router(RouterRef ref) {
       GoRoute(
         path: '${Routes.documentDetail}/:id',
         name: 'documentDetail',
-        builder: (_, state) {
-          final id = state.pathParameters['id']!;
-          // DocumentDetailScreen will be added in Task 12
-          return Scaffold(
-            appBar: AppBar(title: Text('Document $id')),
-            body: const Center(child: Text('Document detail')),
-          );
-        },
+        builder: (_, state) => DocumentDetailScreen(
+          documentId: state.pathParameters['id']!,
+        ),
       ),
     ],
   );
