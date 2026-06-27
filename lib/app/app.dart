@@ -1,31 +1,37 @@
+// lib/app/app.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../core/l10n/l10n.dart';
+import '../core/l10n/generated/app_localizations.dart';
+import '../core/providers/core_providers.dart';
 import '../core/router/app_router.dart';
-import '../core/theme/app_theme.dart';
 
 class App extends ConsumerWidget {
   const App({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final locale = ref.watch(localeProvider);
     final router = ref.watch(routerProvider);
+
     return MaterialApp.router(
-      title: 'Free PDF Scanner',
-      theme: AppTheme.light,
-      darkTheme: AppTheme.dark,
-      routerConfig: router,
+      // i18n
+      locale: locale,
+      supportedLocales: AppLocalizations.supportedLocales,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      supportedLocales: const [
-        Locale('en'),
-        Locale('vi'),
-      ],
+      // Routing
+      routerConfig: router,
+      // Theme
+      theme: ThemeData(
+        colorSchemeSeed: const Color(0xFF14B8A6),
+        useMaterial3: true,
+      ),
+      debugShowCheckedModeBanner: false,
     );
   }
 }
