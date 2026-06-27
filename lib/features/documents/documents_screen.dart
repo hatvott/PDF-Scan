@@ -26,13 +26,17 @@ class HomeScreen extends ConsumerWidget {
           SizedBox(width: 8),
           Text('PDF Scanner', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
         ]),
-        actions: const [
-          PointsBadge(),
-          SizedBox(width: 8),
-          Icon(Icons.search_rounded),
-          SizedBox(width: 8),
-          Icon(Icons.notifications_none_rounded),
-          SizedBox(width: 8),
+        actions: [
+          const PointsBadge(),
+          const SizedBox(width: 8),
+          const Icon(Icons.search_rounded),
+          const SizedBox(width: 8),
+          const Icon(Icons.notifications_none_rounded),
+          const SizedBox(width: 4),
+          IconButton(
+            icon: const Icon(Icons.settings_rounded),
+            onPressed: () => context.push(Routes.settings),
+          ),
         ],
       ),
       body: ListView(padding: const EdgeInsets.all(16), children: [
