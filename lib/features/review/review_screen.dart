@@ -45,7 +45,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   }
 
   void _onExport(List<String> paths) {
-    context.go(Routes.export, extra: paths);
+    context.go(Routes.export_, extra: paths);
   }
 
   @override
