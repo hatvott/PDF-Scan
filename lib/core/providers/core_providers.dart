@@ -87,3 +87,10 @@ final localeProvider = StateNotifierProvider<LocaleNotifier, Locale>((ref) {
 
 // — Enhance —
 final enhanceServiceProvider = Provider<EnhanceService>((_) => EnhanceService());
+
+// — Review append mode —
+// Holds the existing page paths from a ReviewPagesScreen when the user taps
+// "+ Trang" to add more pages. EnhanceScreen reads this on apply: if non-null,
+// it prepends these pages to the newly processed ones before navigating to
+// /review, so the full merged list is shown instead of only the new pages.
+final reviewSessionPagesProvider = StateProvider<List<String>?>((ref) => null);

@@ -52,7 +52,13 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
         actions: [
           TextButton(
-            onPressed: () => context.push(Routes.scan),
+            onPressed: () {
+              // Store current pages so EnhanceScreen can merge them with the
+              // newly scanned pages instead of replacing the whole review session.
+              ref.read(reviewSessionPagesProvider.notifier).state =
+                  List<String>.from(_pages);
+              context.push(Routes.scan);
+            },
             child: const Text('+ Trang', style: TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
           ),
         ],

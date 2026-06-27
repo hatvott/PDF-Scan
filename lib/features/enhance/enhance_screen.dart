@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 
+import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -57,7 +58,17 @@ class _EnhanceScreenState extends ConsumerState<EnhanceScreen> {
     final processed =
         await ref.read(enhanceSessionProvider.notifier).applyAndGetPaths();
     if (!mounted) return;
-    context.go(Routes.review, extra: processed);
+
+    // If the user came from ReviewPagesScreen via "+ Trang", prepend the
+    // existing pages so the full merged list is passed to /review instead
+    // of replacing the session with only the newly scanned pages.
+    final existingPages = ref.read(reviewSessionPagesProvider);
+    if (existingPages != null) {
+      ref.read(reviewSessionPagesProvider.notifier).state = null;
+      context.go(Routes.review, extra: [...existingPages, ...processed]);
+    } else {
+      context.go(Routes.review, extra: processed);
+    }
   }
 
   @override
