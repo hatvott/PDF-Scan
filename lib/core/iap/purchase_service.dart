@@ -65,4 +65,8 @@ class PurchaseService {
       return false;
     }
   }
+
+  /// Instance method — delegates to static [purchaseRemoveAds].
+  Future<bool> purchasePro() => PurchaseService.purchaseRemoveAds();
+
 }
