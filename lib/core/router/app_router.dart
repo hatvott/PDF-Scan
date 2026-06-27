@@ -3,7 +3,7 @@ import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/documents/documents_screen.dart';
 import '../../features/scan/camera_screen.dart';
-import '../../features/scan/batch_scan_screen.dart';
+import '../../features/batch_scan/batch_scan_screen.dart';
 import '../../features/crop/crop_screen.dart';
 import '../../features/enhance/enhance_screen.dart';
 import '../../features/review/review_pages_screen.dart';
