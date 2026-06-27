@@ -73,15 +73,17 @@ class AdsService {
   }
 
   /// Shows video clip (~60s). Calls [onEarned] with points to credit.
-  Future<void> showClipAd({required void Function(int points) onEarned}) async {
+  /// Returns [true] if the ad was shown, [false] if no ad was available.
+  Future<bool> showClipAd({required void Function(int points) onEarned}) async {
     if (_interstitialAd == null) {
       await preloadClipAd();
     }
     final ad = _interstitialAd;
-    if (ad == null) return;
+    if (ad == null) return false;
     _interstitialAd = null;
     await ad.show(onUserEarnedReward: (_, __) => onEarned(_rc.clipAdReward));
     unawaited(preloadClipAd()); // pre-load next
+    return true;
   }
 
   void dispose() {

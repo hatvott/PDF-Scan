@@ -59,7 +59,12 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             onWatchClip: i == 2 ? () async {
               final ads = ref.read(adsServiceProvider);
               final points = ref.read(pointsProvider.notifier);
-              await ads.showClipAd(onEarned: (p) => points.addPoints(p));
+              final shown = await ads.showClipAd(onEarned: (p) => points.addPoints(p));
+              if (!shown && context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(content: Text('Không tải được quảng cáo. Vui lòng thử lại sau.')),
+                );
+              }
             } : null,
           ),
         ),
