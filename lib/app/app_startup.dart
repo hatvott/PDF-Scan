@@ -1,14 +1,44 @@
+// lib/app/app_startup.dart
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/widgets.dart';
-import '../core/ads/ad_consent_service.dart';
-import '../core/iap/purchase_service.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:google_mobile_ads/google_mobile_ads.dart';
+import 'package:hive_flutter/hive_flutter.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import '../core/config/remote_config_service.dart';
+import '../core/providers/core_providers.dart';
+import '../core/storage/models/scanned_document.dart';
+import '../core/storage/models/app_settings.dart';
 import '../firebase_options.dart';
 
-/// App initialization sequence.
-/// Order: Firebase → Ads consent (must run before any ad loads) → IAP
-Future<void> initializeApp() async {
+Future<List<Override>> initializeApp() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // 1. Firebase
   await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  await AdConsentService.initialize();
-  await PurchaseService.initialize();
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+
+  // 2. Remote Config (fetch + activate, falls back to defaults if offline)
+  final remoteConfig = await RemoteConfigService.create();
+
+  // 3. Hive
+  await Hive.initFlutter();
+  Hive.registerAdapter(ScannedDocumentAdapter());
+  Hive.registerAdapter(AppSettingsAdapter());
+  final docBox = await Hive.openBox<ScannedDocument>('documents');
+  final settingsBox = await Hive.openBox<AppSettings>('settings');
+
+  // 4. SharedPreferences
+  final prefs = await SharedPreferences.getInstance();
+
+  // 5. AdMob (async, non-blocking)
+  MobileAds.instance.initialize();
+
+  return [
+    remoteConfigProvider.overrideWithValue(remoteConfig),
+    sharedPrefsProvider.overrideWithValue(prefs),
+    documentBoxProvider.overrideWithValue(docBox),
+    settingsBoxProvider.overrideWithValue(settingsBox),
+  ];
 }
