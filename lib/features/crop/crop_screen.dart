@@ -17,7 +17,7 @@ class _CropScreenState extends ConsumerState<CropScreen> {
   late CropEditorController _editorCtrl;
   double _rotation = 0;
   Size _imageSize = Size.zero;
-  final int _currentIndex = 0;
+  int _currentIndex = 0;
 
   @override
   void initState() {
@@ -52,23 +52,45 @@ class _CropScreenState extends ConsumerState<CropScreen> {
       imageSize: _imageSize,
     );
     if (!mounted) return;
-    final paths = ref.read(cropSessionProvider).imagePaths;
-    context.push(Routes.enhance, extra: paths);
+
+    final total = widget.imagePaths.length;
+    if (_currentIndex < total - 1) {
+      // Advance to next page: reset editor state and load the next image.
+      setState(() {
+        _currentIndex += 1;
+        _rotation = 0;
+        _imageSize = Size.zero;
+      });
+      ref.read(cropSessionProvider.notifier).setRotation(0);
+      _loadImageSize(widget.imagePaths[_currentIndex]);
+    } else {
+      // All pages have been cropped — navigate to enhance.
+      final paths = ref.read(cropSessionProvider).imagePaths;
+      context.push(Routes.enhance, extra: paths);
+    }
   }
 
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(cropSessionProvider);
+    final total = widget.imagePaths.length;
+    final isLastPage = _currentIndex >= total - 1;
     return Scaffold(
       backgroundColor: Colors.black,
       appBar: AppBar(
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
-        title: const Text('Chỉnh ảnh', style: TextStyle(color: Colors.white)),
+        title: Text(
+          total > 1 ? 'Chỉnh ảnh (${_currentIndex + 1}/$total)' : 'Chỉnh ảnh',
+          style: const TextStyle(color: Colors.white),
+        ),
         actions: [
           TextButton(
             onPressed: session.isProcessing ? null : _confirm,
-            child: const Text('Xong', style: TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
+            child: Text(
+              isLastPage ? 'Xong' : 'Tiếp',
+              style: const TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700),
+            ),
           ),
         ],
       ),
