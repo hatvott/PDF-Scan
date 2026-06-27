@@ -23,6 +23,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
 
   void _onReorderItem(int oldIndex, int newIndex) {
     setState(() {
+      if (newIndex > oldIndex) newIndex--;
       final item = _pages.removeAt(oldIndex);
       _pages.insert(newIndex, item);
     });
