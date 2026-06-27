@@ -28,6 +28,7 @@ class CameraState {
 class CameraSession extends _$CameraSession {
   CameraController? _ctrl;
   final _detector = DocumentDetector();
+  int _cameraIndex = 0;
 
   @override CameraState build() {
     ref.onDispose(() {
@@ -43,7 +44,18 @@ class CameraSession extends _$CameraSession {
       state = state.copyWith(status: CaptureStatus.error);
       throw StateError('No cameras available. Grant camera permission and try again.');
     }
-    _ctrl = CameraController(cameras.first, ResolutionPreset.high, enableAudio: false);
+    _cameraIndex = 0;
+    _ctrl = CameraController(cameras[_cameraIndex], ResolutionPreset.high, enableAudio: false);
+    await _ctrl!.initialize();
+    return _ctrl!;
+  }
+
+  Future<CameraController?> flipCamera() async {
+    final cameras = await availableCameras();
+    if (cameras.length < 2) return _ctrl;
+    await _ctrl?.dispose();
+    _cameraIndex = (_cameraIndex + 1) % cameras.length;
+    _ctrl = CameraController(cameras[_cameraIndex], ResolutionPreset.high, enableAudio: false);
     await _ctrl!.initialize();
     return _ctrl!;
   }

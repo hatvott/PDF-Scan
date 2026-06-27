@@ -42,6 +42,11 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
     }
   }
 
+  Future<void> _flipCamera() async {
+    final newCtrl = await ref.read(cameraSessionProvider.notifier).flipCamera();
+    if (mounted && newCtrl != null) setState(() => _ctrl = newCtrl);
+  }
+
   Future<void> _onShutter() async {
     if (_isCapturing) return;
     // Check points gate
@@ -95,7 +100,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
             _BottomToolbar(
               isCapturing: _isCapturing,
               onShutter: _onShutter,
-              onFlipCamera: () {},
+              onFlipCamera: _flipCamera,
             ),
           ]),
         ),
