@@ -15,9 +15,20 @@ import '../firebase_options.dart';
 Future<List<Override>> initializeApp() async {
   WidgetsFlutterBinding.ensureInitialized();
 
-  // 1. Firebase
-  await Firebase.initializeApp(options: DefaultFirebaseOptions.currentPlatform);
-  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  // 1. Firebase — guard against placeholder credentials (dev builds without
+  // flutterfire configure). A PlatformException from an invalid App ID must
+  // not crash the isolate before runApp() is called.
+  try {
+    await Firebase.initializeApp(
+        options: DefaultFirebaseOptions.currentPlatform);
+    FlutterError.onError =
+        FirebaseCrashlytics.instance.recordFlutterFatalError;
+  } catch (e) {
+    // Firebase is not configured (placeholder credentials or missing
+    // google-services.json). Crashlytics will be unavailable, but the app
+    // continues to launch so all screens remain reachable.
+    debugPrint('[app_startup] Firebase init skipped: $e');
+  }
 
   // 2. Remote Config (fetch + activate, falls back to defaults if offline)
   final remoteConfig = await RemoteConfigService.create();
