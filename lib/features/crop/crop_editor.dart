@@ -68,7 +68,8 @@ class CropEditorOverlay extends StatelessWidget {
             top: displayPos.dy - 16,
             child: GestureDetector(
               onPanUpdate: (d) {
-                final newDisplay = displayPos + d.delta;
+                final currentDisplay = _toDisplay(controller.corners[i]);
+                final newDisplay = currentDisplay + d.delta;
                 controller.moveCorner(i, _toImage(newDisplay));
               },
               child: Container(
