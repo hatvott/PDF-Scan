@@ -1,76 +1,156 @@
+import 'dart:io';
 import 'package:flutter/material.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:share_plus/share_plus.dart';
 
-import '../../../core/storage/database.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/date_formatter.dart';
 
-class DocumentCard extends StatelessWidget {
+// Temporary data class — will be replaced by ScannedDocument (Hive) in Task 2.
+class Document {
+  final String id;
+  final String name;
+  final DateTime createdAt;
+  final int pageCount;
+  final String? pdfPath;
+
+  const Document({
+    required this.id,
+    required this.name,
+    required this.createdAt,
+    required this.pageCount,
+    this.pdfPath,
+  });
+}
+
+class DocumentCard extends ConsumerWidget {
   const DocumentCard({super.key, required this.document});
 
   final Document document;
 
-  void _showOptionsSheet(BuildContext context) {
+  Future<void> _rename(BuildContext context, WidgetRef ref) async {
+    final controller = TextEditingController(text: document.name);
+    await showDialog<String>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Rename'),
+        content: TextField(
+          controller: controller,
+          autofocus: true,
+          textCapitalization: TextCapitalization.words,
+          decoration: const InputDecoration(labelText: 'Document name'),
+          onSubmitted: (v) => Navigator.of(ctx).pop(v.trim()),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(controller.text.trim()),
+            child: const Text('Save'),
+          ),
+        ],
+      ),
+    );
+    // TODO: wire rename to DocumentStore (documentStoreProvider)
+  }
+
+  Future<void> _share() async {
+    if (document.pdfPath == null) return;
+    await Share.shareXFiles([XFile(document.pdfPath!)]);
+  }
+
+  Future<void> _delete(BuildContext context, WidgetRef ref) async {
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (ctx) => AlertDialog(
+        title: const Text('Delete document?'),
+        content: Text('"${document.name}" will be permanently deleted.'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(ctx).pop(true),
+            child: Text('Delete',
+                style: TextStyle(color: Colors.red[600])),
+          ),
+        ],
+      ),
+    );
+    if (confirmed == true) {
+      // TODO: wire delete to DocumentStore (documentStoreProvider)
+      if (document.pdfPath != null) {
+        await File(document.pdfPath!).delete().catchError((Object _) => File(document.pdfPath!));
+      }
+    }
+  }
+
+  void _showOptionsSheet(BuildContext context, WidgetRef ref) {
     showModalBottomSheet<void>(
       context: context,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(16)),
       ),
-      builder: (ctx) {
-        return SafeArea(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Container(
-                width: 40,
-                height: 4,
-                margin: const EdgeInsets.symmetric(vertical: 12),
-                decoration: BoxDecoration(
-                  color: AppColors.border,
-                  borderRadius: BorderRadius.circular(2),
-                ),
+      builder: (ctx) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Container(
+              width: 40,
+              height: 4,
+              margin: const EdgeInsets.symmetric(vertical: 12),
+              decoration: BoxDecoration(
+                color: AppColors.border,
+                borderRadius: BorderRadius.circular(2),
               ),
-              ListTile(
-                leading: const Icon(Icons.drive_file_rename_outline),
-                title: const Text('Rename', style: AppTextStyles.body),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  // TODO: implement rename
-                },
+            ),
+            ListTile(
+              leading: const Icon(Icons.drive_file_rename_outline),
+              title: const Text('Rename', style: AppTextStyles.body),
+              onTap: () {
+                Navigator.of(ctx).pop();
+                _rename(context, ref);
+              },
+            ),
+            ListTile(
+              leading: const Icon(Icons.share_outlined),
+              title: const Text('Share', style: AppTextStyles.body),
+              enabled: document.pdfPath != null,
+              onTap: document.pdfPath != null
+                  ? () {
+                      Navigator.of(ctx).pop();
+                      _share();
+                    }
+                  : null,
+            ),
+            ListTile(
+              leading: Icon(Icons.delete_outline, color: Colors.red[600]),
+              title: Text(
+                'Delete',
+                style: AppTextStyles.body.copyWith(color: Colors.red[600]),
               ),
-              ListTile(
-                leading: const Icon(Icons.share_outlined),
-                title: const Text('Share', style: AppTextStyles.body),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  // TODO: implement share
-                },
-              ),
-              ListTile(
-                leading: Icon(Icons.delete_outline, color: Colors.red[600]),
-                title: Text(
-                  'Delete',
-                  style: AppTextStyles.body.copyWith(color: Colors.red[600]),
-                ),
-                onTap: () {
-                  Navigator.of(ctx).pop();
-                  // TODO: implement delete
-                },
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
-        );
-      },
+              onTap: () {
+                Navigator.of(ctx).pop();
+                _delete(context, ref);
+              },
+            ),
+            const SizedBox(height: 8),
+          ],
+        ),
+      ),
     );
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final hasPdf = document.pdfPath != null;
 
     return GestureDetector(
-      onTap: () => _showOptionsSheet(context),
+      onTap: () => _showOptionsSheet(context, ref),
       child: Card(
         elevation: 0,
         color: AppColors.surface,
@@ -119,9 +199,8 @@ class DocumentCard extends StatelessWidget {
                   const SizedBox(height: 2),
                   Text(
                     '${DateFormatter.toDisplay(document.createdAt)} · ${document.pageCount} pages',
-                    style: AppTextStyles.caption.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                    style: AppTextStyles.caption
+                        .copyWith(color: AppColors.textSecondary),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
                   ),

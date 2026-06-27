@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../core/permissions/permission_service.dart';
 import '../../core/router/app_router.dart';
@@ -18,7 +17,7 @@ class ScanScreen extends ConsumerStatefulWidget {
 }
 
 class _ScanScreenState extends ConsumerState<ScanScreen> {
-  bool _isImporting = false;
+  final bool _isImporting = false;
 
   // ---------------------------------------------------------------------------
   // Camera permission helpers
@@ -93,19 +92,11 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   // ---------------------------------------------------------------------------
 
   Future<void> _onImportTapped() async {
-    setState(() => _isImporting = true);
-    try {
-      final picker = ImagePicker();
-      final xFiles = await picker.pickMultiImage();
-      if (!mounted) return;
-
-      if (xFiles.isEmpty) return;
-
-      final paths = xFiles.map((f) => f.path).toList();
-      context.go(Routes.crop, extra: paths);
-    } finally {
-      if (mounted) setState(() => _isImporting = false);
-    }
+    // TODO: Re-add image_picker when added to pubspec (Plan 2 gallery import).
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Gallery import coming soon')),
+    );
   }
 
   // ---------------------------------------------------------------------------

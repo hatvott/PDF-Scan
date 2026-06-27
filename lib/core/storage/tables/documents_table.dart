@@ -1,10 +1,3 @@
-import 'package:drift/drift.dart';
-
-@DataClassName('Document')
-class DocumentsTable extends Table {
-  IntColumn get id => integer().autoIncrement()();
-  TextColumn get name => text().withLength(max: 255)();
-  DateTimeColumn get createdAt => dateTime()();
-  IntColumn get pageCount => integer().withDefault(const Constant(0))();
-  TextColumn get pdfPath => text().nullable()();
-}
+// This file is a stub — drift has been removed in favour of Hive.
+// The DocumentsTable schema is now represented by ScannedDocument (Hive model).
+// See lib/core/storage/models/scanned_document.dart (created in Task 2).

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:url_launcher/url_launcher.dart';
 
 class PrivacyScreen extends StatelessWidget {
   static const _url = 'https://evotek.ai/privacy';
@@ -21,14 +20,23 @@ class PrivacyScreen extends StatelessWidget {
                 'Our Privacy Policy describes how we handle your data.',
                 textAlign: TextAlign.center,
               ),
+              const SizedBox(height: 8),
+              const Text(
+                _url,
+                textAlign: TextAlign.center,
+                style: TextStyle(color: Colors.blue),
+              ),
               const SizedBox(height: 32),
+              // TODO: Re-add url_launcher once added to pubspec (Plan 3).
               ElevatedButton.icon(
                 icon: const Icon(Icons.open_in_browser),
                 label: const Text('View Privacy Policy'),
-                onPressed: () => launchUrl(
-                  Uri.parse(_url),
-                  mode: LaunchMode.externalApplication,
-                ),
+                onPressed: () {
+                  // url_launcher not yet added — placeholder
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text('Opening: $_url')),
+                  );
+                },
               ),
             ],
           ),

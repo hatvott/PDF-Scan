@@ -1,7 +1,6 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
-
-import '../../core/storage/database.dart';
-import '../../core/storage/repositories/document_repository.dart';
+import 'widgets/document_card.dart';
 
 part 'documents_provider.g.dart';
 
@@ -15,24 +14,8 @@ class DocumentsSort extends _$DocumentsSort {
   void set(SortOrder order) => state = order;
 }
 
-@riverpod
-DocumentRepository documentRepository(DocumentRepositoryRef ref) {
-  final db = ref.watch(databaseProvider);
-  return DocumentRepository(db);
-}
-
-@riverpod
-Stream<List<Document>> documents(DocumentsRef ref) {
-  final repository = ref.watch(documentRepositoryProvider);
-  final sortOrder = ref.watch(documentsSortProvider);
-
-  return repository.watchAll().map((docs) {
-    final sorted = List<Document>.from(docs);
-    if (sortOrder == SortOrder.nameAsc) {
-      sorted.sort((a, b) => a.name.compareTo(b.name));
-    } else {
-      sorted.sort((a, b) => b.createdAt.compareTo(a.createdAt));
-    }
-    return sorted;
-  });
-}
+// Temporary stub — will be replaced by Hive-backed DocumentStore in Task 7.
+// Returns an empty list until the full data layer is wired.
+final documentsProvider = StateProvider<AsyncValue<List<Document>>>(
+  (_) => const AsyncData([]),
+);

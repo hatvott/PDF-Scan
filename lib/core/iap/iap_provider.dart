@@ -11,7 +11,7 @@ class IsPurchased extends _$IsPurchased {
   @override
   Future<bool> build() async {
     try {
-      final result = await PurchaseService.isAdFree;
+      final result = await PurchaseService.isAdFreeStatic;
       final prefs = await SharedPreferences.getInstance();
       await prefs.setBool(_cacheKey, result);
       return result;

@@ -70,6 +70,7 @@ class ExportSession extends _$ExportSession {
         imagePaths: state.imagePaths,
         preset: state.preset,
       );
+      // TODO: persist to DocumentStore (documentStoreProvider) in Task 7
       state = state.copyWith(status: ExportStatus.done, pdfPath: path);
       return path;
     } catch (e) {

@@ -3,7 +3,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:image_picker/image_picker.dart';
 
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
@@ -29,11 +28,10 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
   }
 
   Future<void> _onAddPages() async {
-    final picker = ImagePicker();
-    final picked = await picker.pickMultiImage();
-    if (picked.isEmpty) return;
-    final paths = picked.map((xf) => xf.path).toList();
-    ref.read(reviewSessionProvider.notifier).addPages(paths);
+    // TODO: Re-add image_picker when added to pubspec (Plan 2 gallery import).
+    ScaffoldMessenger.of(context).showSnackBar(
+      const SnackBar(content: Text('Gallery import coming soon')),
+    );
   }
 
   void _onDelete(int index, int total) {

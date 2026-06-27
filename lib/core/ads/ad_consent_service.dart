@@ -9,10 +9,18 @@ class AdConsentService {
     ConsentInformation.instance.requestConsentInfoUpdate(
       ConsentRequestParameters(),
       () async {
-        if (await ConsentInformation.instance.isConsentFormAvailable()) {
-          await ConsentForm.loadAndShowConsentFormIfRequired((_) {});
+        final isAvailable =
+            await ConsentInformation.instance.isConsentFormAvailable();
+        if (isAvailable) {
+          ConsentForm.loadConsentForm(
+            (consentForm) {
+              consentForm.show((_) => consentReady.complete());
+            },
+            (error) => consentReady.complete(),
+          );
+        } else {
+          consentReady.complete();
         }
-        consentReady.complete();
       },
       (error) => consentReady.complete(),
     );
