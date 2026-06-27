@@ -11,6 +11,7 @@ import '../../features/premium/remove_ads_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/onboarding/language_select_screen.dart';
 import '../../features/legal/privacy_screen.dart';
+import '../../features/scan/ai_clean_screen.dart';
 
 part 'app_router.g.dart';
 
@@ -28,6 +29,7 @@ abstract final class Routes {
   static const batchScan = '/batch-scan';
   static const onboarding = '/onboarding';
   static const privacy = '/privacy';
+  static const aiClean = '/ai-clean';
 }
 
 @riverpod
@@ -101,6 +103,13 @@ GoRouter router(RouterRef ref) {
         path: Routes.privacy,
         name: 'privacy',
         builder: (context, state) => const PrivacyScreen(),
+      ),
+      GoRoute(
+        path: Routes.aiClean,
+        name: 'aiClean',
+        builder: (context, state) => AiCleanScreen(
+          imagePaths: state.extra as List<String>,
+        ),
       ),
     ],
   );

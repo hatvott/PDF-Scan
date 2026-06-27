@@ -6,11 +6,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../config/remote_config_service.dart';
 import '../services/points_service.dart';
 import '../services/ads_service.dart';
+import '../services/enhance_service.dart';
 import '../services/language_service.dart';
 import '../storage/document_store.dart';
 import '../storage/models/scanned_document.dart';
 import '../storage/models/app_settings.dart';
 import '../../core/iap/purchase_service.dart';
+
+// Re-export for convenience
+export '../services/enhance_service.dart' show EnhanceFilter;
 
 // — Injected at startup via ProviderScope.overrides —
 final remoteConfigProvider = Provider<RemoteConfigService>(
@@ -79,3 +83,6 @@ final localeProvider = StateNotifierProvider<LocaleNotifier, Locale>((ref) {
   );
   return LocaleNotifier(prefs, fallback: fallback);
 });
+
+// — Enhance —
+final enhanceServiceProvider = Provider<EnhanceService>((_) => EnhanceService());
