@@ -28,7 +28,7 @@ void main() {
         Offset(10, 10),   // TL
         Offset(300, 400), // BR
       ];
-      final sorted = DocumentDetector.normalizeCorners(raw, Size(320, 420));
+      final sorted = DocumentDetector.normalizeCorners(raw, const Size(320, 420));
       expect(sorted[0], const Offset(10, 10));   // TL
       expect(sorted[1], const Offset(300, 10));  // TR
       expect(sorted[2], const Offset(300, 400)); // BR
