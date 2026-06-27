@@ -4,6 +4,11 @@ import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'ad_frequency_controller.dart';
 
 class AdManager {
+  // Singleton — ensures _exportCount accumulates across ExportScreen pushes.
+  static final AdManager _instance = AdManager._internal();
+  factory AdManager() => _instance;
+  AdManager._internal();
+
   // TODO: Replace with production ad unit IDs from AdMob console
   static const _bannerUnitAndroid = 'ca-app-pub-3940256099942544/6300978111'; // test
   static const _bannerUnitIos = 'ca-app-pub-3940256099942544/2934735716'; // test
