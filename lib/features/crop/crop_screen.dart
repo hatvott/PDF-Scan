@@ -61,7 +61,8 @@ class _CropScreenState extends ConsumerState<CropScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final paths = ref.watch(cropSessionProvider);
+    final session = ref.watch(cropSessionProvider);
+    final paths = session.imagePaths;
 
     // While initState PostFrameCallback hasn't fired yet, paths is [].
     // Show a loading indicator in that brief window.

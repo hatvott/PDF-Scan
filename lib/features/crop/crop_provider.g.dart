@@ -6,12 +6,12 @@ part of 'crop_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$cropSessionHash() => r'd94a6b0e5ae798a921679ae6f85e7a0f92067d9e';
+String _$cropSessionHash() => r'8e0a4ee5eb702b56a785b73ddf2c74df951ebe62';
 
 /// See also [CropSession].
 @ProviderFor(CropSession)
 final cropSessionProvider =
-    AutoDisposeNotifierProvider<CropSession, List<String>>.internal(
+    AutoDisposeNotifierProvider<CropSession, CropSessionState>.internal(
   CropSession.new,
   name: r'cropSessionProvider',
   debugGetCreateSourceHash:
@@ -20,6 +20,6 @@ final cropSessionProvider =
   allTransitiveDependencies: null,
 );
 
-typedef _$CropSession = AutoDisposeNotifier<List<String>>;
+typedef _$CropSession = AutoDisposeNotifier<CropSessionState>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member
