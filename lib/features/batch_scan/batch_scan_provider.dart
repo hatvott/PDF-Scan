@@ -1,4 +1,4 @@
-// lib/features/batch_scan/batch_scan_provider.dart
+﻿// lib/features/batch_scan/batch_scan_provider.dart
 import 'dart:async';
 import 'package:camera/camera.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
@@ -9,11 +9,11 @@ part 'batch_scan_provider.g.dart';
 class BatchScanState {
   final List<String> approvedPages;
   final String? pendingPagePath;
-  final double detectionConfidence; // 0.0–1.0
+  final double detectionConfidence; // 0.0â€“1.0
   final bool isCountingDownCapture;
-  final double captureProgress;     // 0.0–1.0 (ring animation)
+  final double captureProgress;     // 0.0â€“1.0 (ring animation)
   final bool isCountingDownApproval;
-  final double approvalProgress;    // 0.0–1.0 (yellow bar)
+  final double approvalProgress;    // 0.0â€“1.0 (yellow bar)
 
   const BatchScanState({
     this.approvedPages = const [],
@@ -118,13 +118,18 @@ class BatchScan extends _$BatchScan {
       final xFile = await _camera!.takePicture();
       _startApprovalCountdown(xFile.path);
     } catch (_) {
-      // Camera error — silently return to detect loop
+      // Camera error â€” silently return to detect loop
     }
   }
 
   /// Public method for manual capture (called from UI shutter button).
   Future<String?> captureFrame() async {
     if (_camera == null) return null;
+    // Cancel any in-progress auto-capture countdown so the pending _captureTimer
+    // does not also fire _capturePhoto() after this manual capture completes,
+    // which would otherwise produce two takePicture() calls and two approval
+    // timers running concurrently.
+    _cancelCaptureCountdown();
     try {
       final xFile = await _camera!.takePicture();
       _startApprovalCountdown(xFile.path);
@@ -135,6 +140,10 @@ class BatchScan extends _$BatchScan {
   }
 
   void _startApprovalCountdown(String path) {
+    // Cancel any previous approval timers before starting a new one so that
+    // back-to-back calls cannot accumulate and fire multiple _approvePage().
+    _approveTimer?.cancel();
+    _approveProgressTimer?.cancel();
     final delaySeconds = ref.read(settingsProvider).autoApproveDelaySeconds;
     final delay = Duration(seconds: delaySeconds);
     state = state.copyWith(pendingPagePath: path, isCountingDownApproval: true, approvalProgress: 0.0);
