@@ -4,6 +4,7 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../core/ads/ad_manager.dart';
 import '../../core/pdf/pdf_builder.dart';
+import '../../core/providers/core_providers.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/file_size_formatter.dart';
@@ -52,6 +53,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       builder: (_) => _ExportSuccessSheet(
         pdfPath: pdfPath,
         adManager: _adManager,
+        pagesScanned: widget.imagePaths.length,
       ),
     );
   }
@@ -104,6 +106,37 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                     exportState.preset.estimatedBytesPerPage * pageCount,
                   ),
                 ),
+
+                const SizedBox(height: 16),
+
+                // Cost preview strip
+                Consumer(builder: (context, ref, _) {
+                  final pages = widget.imagePaths;
+                  final rc = ref.watch(remoteConfigProvider);
+                  final points = ref.watch(pointsProvider);
+                  final cost = pages.length * rc.pageCost;
+                  final remaining = points - cost;
+                  final isPro = ref.watch(isProProvider);
+
+                  if (isPro) return const SizedBox.shrink();
+
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 12),
+                    padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                    decoration: BoxDecoration(
+                      color: remaining < 0 ? const Color(0xFFFEF2F2) : const Color(0xFFECFDF5),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Text(
+                      '${pages.length} trang · −${cost}đ · Còn ${remaining < 0 ? 0 : remaining}đ', // ignore: unnecessary_brace_in_string_interps
+                      style: TextStyle(
+                        color: remaining < 0 ? const Color(0xFFDC2626) : const Color(0xFF065F46),
+                        fontWeight: FontWeight.w600,
+                        fontSize: 13,
+                      ),
+                    ),
+                  );
+                }),
               ],
             ),
           ),
@@ -286,10 +319,12 @@ class _ExportSuccessSheet extends StatefulWidget {
   const _ExportSuccessSheet({
     required this.pdfPath,
     required this.adManager,
+    required this.pagesScanned,
   });
 
   final String pdfPath;
   final AdManager adManager;
+  final int pagesScanned;
 
   @override
   State<_ExportSuccessSheet> createState() => _ExportSuccessSheetState();
@@ -366,6 +401,10 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
                 ),
               ],
             ),
+            const SizedBox(height: 16),
+
+            // Transaction card
+            _TransactionCard(pagesScanned: widget.pagesScanned),
             const SizedBox(height: 28),
 
             // Share button
@@ -404,6 +443,48 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
           ],
         ),
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Transaction card (shown in export success sheet)
+// ---------------------------------------------------------------------------
+
+class _TransactionCard extends ConsumerWidget {
+  final int pagesScanned;
+  const _TransactionCard({required this.pagesScanned});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final rc = ref.watch(remoteConfigProvider);
+    final points = ref.watch(pointsProvider);
+    final cost = pagesScanned * rc.pageCost;
+    final isPro = ref.watch(isProProvider);
+
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: const Color(0xFFECFDF5),
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: const Color(0xFF6EE7B7)),
+      ),
+      child: Column(children: [
+        const Row(children: [
+          Icon(Icons.check_circle, color: Color(0xFF10B981)),
+          SizedBox(width: 8),
+          Text('PDF xuất thành công!', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF065F46))),
+        ]),
+        const SizedBox(height: 8),
+        const Text('✅ Không có watermark', style: TextStyle(color: Color(0xFF065F46), fontSize: 13)),
+        if (!isPro) ...[
+          const Divider(color: Color(0xFF6EE7B7), height: 20),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('Đã dùng: −${cost}đ', style: const TextStyle(color: Color(0xFF6B7280), fontSize: 13)), // ignore: unnecessary_brace_in_string_interps
+            Text('Còn lại: ${points}đ', style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF065F46), fontSize: 13)), // ignore: unnecessary_brace_in_string_interps
+          ]),
+        ],
+      ]),
     );
   }
 }

@@ -1,5 +1,6 @@
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../core/pdf/pdf_builder.dart';
+import '../../core/providers/core_providers.dart';
 
 part 'export_provider.g.dart';
 
@@ -66,6 +67,20 @@ class ExportSession extends _$ExportSession {
   Future<String?> buildPdf() async {
     state = state.copyWith(status: ExportStatus.building);
     try {
+      // Points deduction before PDF generation
+      final isPro = ref.read(isProProvider);
+      if (!isPro) {
+        final canScan = ref.read(canScanProvider(state.imagePaths.length));
+        if (!canScan) {
+          state = state.copyWith(
+            status: ExportStatus.error,
+            errorMessage: 'insufficientPoints',
+          );
+          return null;
+        }
+        await ref.read(pointsProvider.notifier).deductForScan(state.imagePaths.length);
+      }
+
       final path = await PdfBuilder.build(
         imagePaths: state.imagePaths,
         preset: state.preset,
