@@ -27,6 +27,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   @override
   void initState() {
     super.initState();
+    _adManager.setAdFree(ref.read(isProProvider));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(exportSessionProvider.notifier).init(widget.imagePaths);
     });
