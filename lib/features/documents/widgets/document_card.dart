@@ -3,9 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/providers/core_providers.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/theme/app_text_styles.dart';
 import '../../../core/utils/date_formatter.dart';
+import '../documents_provider.dart';
 
 // Temporary data class — will be replaced by ScannedDocument (Hive) in Task 2.
 class Document {
@@ -31,7 +33,7 @@ class DocumentCard extends ConsumerWidget {
 
   Future<void> _rename(BuildContext context, WidgetRef ref) async {
     final controller = TextEditingController(text: document.name);
-    await showDialog<String>(
+    final newName = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
         title: const Text('Rename'),
@@ -54,7 +56,10 @@ class DocumentCard extends ConsumerWidget {
         ],
       ),
     );
-    // TODO: wire rename to DocumentStore (documentStoreProvider)
+    if (newName != null && newName.isNotEmpty && newName != document.name) {
+      await ref.read(documentStoreProvider).updateName(document.id, newName);
+      ref.invalidate(documentsProvider);
+    }
   }
 
   Future<void> _share() async {
@@ -82,7 +87,8 @@ class DocumentCard extends ConsumerWidget {
       ),
     );
     if (confirmed == true) {
-      // TODO: wire delete to DocumentStore (documentStoreProvider)
+      await ref.read(documentStoreProvider).delete(document.id);
+      ref.invalidate(documentsProvider);
       if (document.pdfPath != null) {
         await File(document.pdfPath!).delete().catchError((Object _) => File(document.pdfPath!));
       }
