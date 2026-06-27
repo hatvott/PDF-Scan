@@ -89,7 +89,7 @@ class _ReviewScreenState extends ConsumerState<ReviewScreen> {
                     padding: const EdgeInsets.symmetric(
                         vertical: 8, horizontal: 12),
                     itemCount: pages.length,
-                    onReorderItem: (oldIndex, newIndex) {
+                    onReorder: (oldIndex, newIndex) {
                       ref
                           .read(reviewSessionProvider.notifier)
                           .reorder(oldIndex, newIndex);
