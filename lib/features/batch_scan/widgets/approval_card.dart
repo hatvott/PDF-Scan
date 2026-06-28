@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 /// Slides up from the bottom after a page is captured.
 /// Shows thumbnail, yellow progress bar (auto-approve countdown), approve/reject buttons.
-class ApprovalCard extends StatelessWidget {
+class ApprovalCard extends StatefulWidget {
   final String imagePath;
   final double progress; // 0.0–1.0 yellow bar
   final VoidCallback onApprove;
@@ -19,9 +19,26 @@ class ApprovalCard extends StatelessWidget {
   });
 
   @override
+  State<ApprovalCard> createState() => _ApprovalCardState();
+}
+
+class _ApprovalCardState extends State<ApprovalCard> {
+  Offset _offset = const Offset(0, 1); // start off-screen bottom
+
+  @override
+  void initState() {
+    super.initState();
+    // Trigger slide-up after first frame
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) setState(() => _offset = Offset.zero);
+    });
+  }
+
+  @override
   Widget build(BuildContext context) => AnimatedSlide(
     duration: const Duration(milliseconds: 250),
-    offset: Offset.zero,
+    curve: Curves.easeOut,
+    offset: _offset,
     child: Container(
       margin: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -35,7 +52,7 @@ class ApprovalCard extends StatelessWidget {
           child: Row(children: [
             ClipRRect(
               borderRadius: BorderRadius.circular(8),
-              child: Image.file(File(imagePath), width: 60, height: 80, fit: BoxFit.cover),
+              child: Image.file(File(widget.imagePath), width: 60, height: 80, fit: BoxFit.cover),
             ),
             const SizedBox(width: 16),
             const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -45,12 +62,12 @@ class ApprovalCard extends StatelessWidget {
             ])),
             IconButton(
               icon: const Icon(Icons.close, color: Colors.white54),
-              onPressed: onReject,
+              onPressed: widget.onReject,
             ),
             const SizedBox(width: 4),
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: const Color(0xFF14B8A6)),
-              onPressed: onApprove,
+              onPressed: widget.onApprove,
               child: const Text('Duyệt'),
             ),
           ]),
@@ -60,7 +77,7 @@ class ApprovalCard extends StatelessWidget {
           borderRadius: const BorderRadius.only(
             bottomLeft: Radius.circular(16), bottomRight: Radius.circular(16)),
           child: LinearProgressIndicator(
-            value: progress,
+            value: widget.progress,
             backgroundColor: Colors.white12,
             valueColor: const AlwaysStoppedAnimation<Color>(Color(0xFFF59E0B)),
             minHeight: 4,

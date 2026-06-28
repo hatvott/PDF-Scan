@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import '../../core/services/language_service.dart';
@@ -44,12 +45,13 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(
         backgroundColor: const Color(0xFFF7F8FA),
         elevation: 0,
-        title: const Text('Chọn ngôn ngữ', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 20)),
+        title: Text(l10n.selectLanguage, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20)),
         automaticallyImplyLeading: false,
       ),
       body: Column(children: [
@@ -57,7 +59,7 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           child: TextField(
             decoration: InputDecoration(
-              hintText: 'Tìm ngôn ngữ...',
+              hintText: l10n.searchLanguage,
               prefixIcon: const Icon(Icons.search),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
               filled: true, fillColor: Colors.white,
@@ -101,7 +103,7 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
                   context.go(Routes.onboarding);
                 }
               },
-              child: const Text('Tiếp tục', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+              child: Text(l10n.continueButton, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             ),
           ),
         ),
