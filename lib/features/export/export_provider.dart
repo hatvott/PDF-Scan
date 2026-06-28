@@ -61,7 +61,13 @@ class ExportSession extends _$ExportSession {
       );
 
   void init(List<String> paths) {
-    state = state.copyWith(imagePaths: List<String>.from(paths));
+    state = ExportState(
+      imagePaths: List<String>.from(paths),
+      preset: state.preset,
+      status: ExportStatus.idle,
+      pdfPath: null,
+      errorMessage: null,
+    );
   }
 
   void selectPreset(CompressionPreset preset) {
