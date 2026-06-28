@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import '../../core/widgets/points_badge.dart';
@@ -29,10 +30,14 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           const PointsBadge(),
           const SizedBox(width: 8),
-          const Icon(Icons.search_rounded),
-          const SizedBox(width: 8),
-          const Icon(Icons.notifications_none_rounded),
-          const SizedBox(width: 4),
+          IconButton(
+            icon: const Icon(Icons.search_rounded),
+            onPressed: () {},  // placeholder — search not yet implemented
+          ),
+          IconButton(
+            icon: const Icon(Icons.notifications_none_rounded),
+            onPressed: () {},  // placeholder — notifications not yet implemented
+          ),
           IconButton(
             icon: const Icon(Icons.settings_rounded),
             onPressed: () => context.push(Routes.settings),
@@ -50,8 +55,8 @@ class HomeScreen extends ConsumerWidget {
         if (!ref.watch(isProProvider)) const _NativeAdCard(),
         const SizedBox(height: 16),
         // Recent docs
-        const Text('Tài liệu gần đây',
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+        Text(AppLocalizations.of(context).recentDocs,
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
         const SizedBox(height: 12),
         ...docs.map((doc) => DocumentCard(document: doc)),
       ]),
@@ -70,28 +75,31 @@ class _ActionGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rc = ref.watch(remoteConfigProvider);
+    final l10n = AppLocalizations.of(context);
+    final children = <Widget>[
+      _ActionCard(label: l10n.scanSingle, icon: Icons.camera_alt_rounded,
+        color: const Color(0xFF14B8A6), onTap: () => context.push(Routes.scan)),
+      if (rc.enableBatchScan)
+        _ActionCard(label: l10n.scanBatch, icon: Icons.burst_mode_rounded,
+          color: const Color(0xFF0F766E), onTap: () => context.push(Routes.batchScan)),
+      _ActionCard(label: 'Gallery', icon: Icons.folder_rounded,
+        color: const Color(0xFF6366F1), onTap: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('Gallery coming soon')),
+          );
+        }),
+      _ActionCard(label: 'AI Clean', icon: Icons.auto_fix_high_rounded,
+        color: const Color(0xFFF59E0B), onTap: () {
+          ScaffoldMessenger.of(context).showSnackBar(
+            const SnackBar(content: Text('AI Clean coming soon')),
+          );
+        }),
+    ];
+    if (children.length.isOdd) children.add(const SizedBox.shrink());
     return GridView.count(
       crossAxisCount: 2, shrinkWrap: true, physics: const NeverScrollableScrollPhysics(),
       mainAxisSpacing: 12, crossAxisSpacing: 12, childAspectRatio: 1.6,
-      children: [
-        _ActionCard(label: 'Scan đơn', icon: Icons.camera_alt_rounded,
-          color: const Color(0xFF14B8A6), onTap: () => context.push(Routes.scan)),
-        if (rc.enableBatchScan)
-          _ActionCard(label: 'Scan lô', icon: Icons.burst_mode_rounded,
-            color: const Color(0xFF0F766E), onTap: () => context.push(Routes.batchScan)),
-        _ActionCard(label: 'Thư viện', icon: Icons.folder_rounded,
-          color: const Color(0xFF6366F1), onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Thư viện ảnh sẽ ra mắt sớm')),
-            );
-          }),
-        _ActionCard(label: 'Làm đẹp AI', icon: Icons.auto_fix_high_rounded,
-          color: const Color(0xFFF59E0B), onTap: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(content: Text('Làm đẹp AI sẽ ra mắt sớm')),
-            );
-          }),
-      ],
+      children: children,
     );
   }
 }
@@ -126,13 +134,14 @@ class _EarnSection extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rc = ref.watch(remoteConfigProvider);
+    final l10n = AppLocalizations.of(context);
     return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      const Text('Nạp điểm miễn phí',
-        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+      Text(l10n.earnFree,
+        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
       const SizedBox(height: 12),
       Row(children: [
         Expanded(child: _EarnCard(
-          icon: '📺', label: 'Xem quảng cáo', points: '+${rc.shortAdReward} điểm',
+          icon: '📺', label: l10n.watchAd, points: l10n.earnShortAdSubtitle(rc.shortAdReward),
           onTap: () async {
             final ads = ref.read(adsServiceProvider);
             final pts = ref.read(pointsProvider.notifier);
@@ -141,7 +150,7 @@ class _EarnSection extends ConsumerWidget {
         )),
         const SizedBox(width: 12),
         Expanded(child: _EarnCard(
-          icon: '🎬', label: 'Xem video clip', points: '+${rc.clipAdReward} điểm',
+          icon: '🎬', label: l10n.watchClip, points: l10n.earnClipSubtitle(rc.clipAdReward),
           onTap: () async {
             final ads = ref.read(adsServiceProvider);
             final pts = ref.read(pointsProvider.notifier);
