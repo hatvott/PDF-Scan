@@ -150,8 +150,8 @@ class _BottomToolbar extends StatelessWidget {
           width: 64, height: 64,
           decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
           child: isCapturing
-            ? const Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator(strokeWidth: 2))
-            : const SizedBox.shrink(),
+            ? const Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(Colors.black54)))
+            : const Icon(Icons.camera_alt, color: Colors.black54, size: 32),
         ),
       ),
       IconButton(
