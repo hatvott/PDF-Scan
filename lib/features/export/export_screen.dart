@@ -80,6 +80,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
   Widget build(BuildContext context) {
     final exportState = ref.watch(exportSessionProvider);
     final isBuilding = exportState.status == ExportStatus.building;
+    final isDone = exportState.status == ExportStatus.done;
     final pageCount = widget.imagePaths.length;
 
     return Scaffold(
@@ -160,7 +161,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           ),
 
           // Bottom bar
-          _BottomBar(isBuilding: isBuilding, onTap: _onSaveAndShare),
+          _BottomBar(isBuilding: isBuilding, isDone: isDone, onTap: _onSaveAndShare),
         ],
       ),
     );
@@ -286,13 +287,15 @@ class _SummaryRow extends StatelessWidget {
 // ---------------------------------------------------------------------------
 
 class _BottomBar extends StatelessWidget {
-  const _BottomBar({required this.isBuilding, required this.onTap});
+  const _BottomBar({required this.isBuilding, required this.isDone, required this.onTap});
 
   final bool isBuilding;
+  final bool isDone;
   final VoidCallback onTap;
 
   @override
   Widget build(BuildContext context) {
+    final isDisabled = isBuilding || isDone;
     return Container(
       color: AppColors.surface,
       padding: EdgeInsets.only(
@@ -312,7 +315,7 @@ class _BottomBar extends StatelessWidget {
               borderRadius: BorderRadius.circular(12),
             ),
           ),
-          onPressed: isBuilding ? null : onTap,
+          onPressed: isDisabled ? null : onTap,
           child: isBuilding
               ? const SizedBox(
                   height: 20,

@@ -70,6 +70,8 @@ class ExportSession extends _$ExportSession {
 
   /// Builds the PDF and returns the saved file path, or null on error.
   Future<String?> buildPdf() async {
+    // Prevent re-export if already done in this session.
+    if (state.status == ExportStatus.done) return state.pdfPath;
     state = state.copyWith(status: ExportStatus.building);
     try {
       final isPro = ref.read(isProProvider);
