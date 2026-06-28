@@ -1,6 +1,7 @@
 // lib/features/scan/widgets/earn_strip.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/providers/core_providers.dart';
 
 class EarnStrip extends ConsumerStatefulWidget {
@@ -14,6 +15,7 @@ class _EarnStripState extends ConsumerState<EarnStrip> {
   @override
   Widget build(BuildContext context) {
     final rc = ref.watch(remoteConfigProvider);
+    final l10n = AppLocalizations.of(context);
     if (_dismissed || !rc.showEarnStripInCamera) return const SizedBox.shrink();
     return Container(
       height: 52,
@@ -28,9 +30,9 @@ class _EarnStripState extends ConsumerState<EarnStrip> {
                 final points = ref.read(pointsProvider.notifier);
                 await ads.showRewardedAd(onEarned: (p) => points.addPoints(p));
               },
-              child: const Text(
-                'Xem quảng cáo · Nhận +5đ',
-                style: TextStyle(color: Color(0xFF065F46), fontWeight: FontWeight.w600, fontSize: 13),
+              child: Text(
+                l10n.watchAdPoints(rc.shortAdReward),
+                style: const TextStyle(color: Color(0xFF065F46), fontWeight: FontWeight.w600, fontSize: 13),
               ),
             ),
           ),
