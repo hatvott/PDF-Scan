@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/ads/ad_manager.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/pdf/pdf_builder.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
@@ -147,7 +148,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                       borderRadius: BorderRadius.circular(10),
                     ),
                     child: Text(
-                      '${pages.length} trang · −${cost}đ · Còn ${remaining < 0 ? 0 : remaining}đ', // ignore: unnecessary_brace_in_string_interps
+                      AppLocalizations.of(context).deductPreview(pages.length, cost, remaining < 0 ? 0 : remaining),
                       style: TextStyle(
                         color: remaining < 0 ? const Color(0xFFDC2626) : const Color(0xFF065F46),
                         fontWeight: FontWeight.w600,
@@ -369,6 +370,7 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     return SafeArea(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
@@ -402,19 +404,19 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
             const SizedBox(height: 16),
 
             // Title
-            const Text('PDF saved', style: AppTextStyles.sectionTitle),
+            Text(l10n.exportSuccess, style: AppTextStyles.sectionTitle),
             const SizedBox(height: 8),
 
             // No watermark line
-            const Row(
+            Row(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.verified_outlined,
+                const Icon(Icons.verified_outlined,
                     size: 16, color: AppColors.success),
-                SizedBox(width: 4),
+                const SizedBox(width: 4),
                 Text(
-                  'No watermark added',
-                  style: TextStyle(
+                  l10n.noWatermark,
+                  style: const TextStyle(
                     fontSize: 13,
                     fontWeight: FontWeight.w500,
                     color: AppColors.success,
@@ -441,7 +443,7 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
                   ),
                 ),
                 onPressed: _onShare,
-                child: const Text('Share now', style: AppTextStyles.button),
+                child: Text(l10n.exportShare, style: AppTextStyles.button),
               ),
             ),
             const SizedBox(height: 10),
@@ -451,9 +453,9 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
               width: double.infinity,
               child: TextButton(
                 onPressed: _onDone,
-                child: const Text(
-                  'Done',
-                  style: TextStyle(
+                child: Text(
+                  l10n.done,
+                  style: const TextStyle(
                     fontSize: 15,
                     fontWeight: FontWeight.w600,
                     color: AppColors.textSecondary,
@@ -478,6 +480,7 @@ class _TransactionCard extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final rc = ref.watch(remoteConfigProvider);
     final points = ref.watch(pointsProvider);
     final cost = pagesScanned * rc.pageCost;
@@ -491,18 +494,18 @@ class _TransactionCard extends ConsumerWidget {
         border: Border.all(color: const Color(0xFF6EE7B7)),
       ),
       child: Column(children: [
-        const Row(children: [
-          Icon(Icons.check_circle, color: Color(0xFF10B981)),
-          SizedBox(width: 8),
-          Text('PDF xuất thành công!', style: TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF065F46))),
+        Row(children: [
+          const Icon(Icons.check_circle, color: Color(0xFF10B981)),
+          const SizedBox(width: 8),
+          Text(l10n.exportSuccess, style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF065F46))),
         ]),
         const SizedBox(height: 8),
-        const Text('✅ Không có watermark', style: TextStyle(color: Color(0xFF065F46), fontSize: 13)),
+        Text('✅ ${l10n.noWatermark}', style: const TextStyle(color: Color(0xFF065F46), fontSize: 13)),
         if (!isPro) ...[
           const Divider(color: Color(0xFF6EE7B7), height: 20),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-            Text('Đã dùng: −${cost}đ', style: const TextStyle(color: Color(0xFF6B7280), fontSize: 13)), // ignore: unnecessary_brace_in_string_interps
-            Text('Còn lại: ${points}đ', style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF065F46), fontSize: 13)), // ignore: unnecessary_brace_in_string_interps
+            Text(l10n.pointsSpent(cost), style: const TextStyle(color: Color(0xFF6B7280), fontSize: 13)),
+            Text(l10n.pointsRemaining(points), style: const TextStyle(fontWeight: FontWeight.w700, color: Color(0xFF065F46), fontSize: 13)),
           ]),
         ],
       ]),
