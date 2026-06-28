@@ -2,6 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import 'widgets/onboarding_native_ad_card.dart';
@@ -15,30 +16,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   final _pageCtrl = PageController();
   int _page = 0;
 
-  final _slides = const [
-    _SlideData(
-      title: 'Scan siêu nhanh',
-      body: 'Camera tự nhận dạng tài liệu, chụp 1 chạm là xong.',
-      icon: Icons.document_scanner_rounded,
-      dark: false,
-      showNativeAd: true,
-    ),
-    _SlideData(
-      title: 'Làm đẹp ngay lập tức',
-      body: 'AI tự động làm sắc nét, lọc màu, cho ra PDF hoàn hảo.',
-      icon: Icons.auto_fix_high_rounded,
-      dark: false,
-      showNativeAd: true,
-    ),
-    _SlideData(
-      title: 'Miễn phí vĩnh viễn',
-      body: 'Không subscription. Không watermark. Tài liệu luôn trên máy bạn.',
-      icon: Icons.verified_rounded,
-      dark: true,
-      showNativeAd: false,
-    ),
-  ];
-
   Future<void> _finish() async {
     final prefs = ref.read(sharedPrefsProvider);
     await prefs.setBool('first_launch', false);
@@ -48,14 +25,43 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final rc = ref.watch(remoteConfigProvider);
+
+    final slides = [
+      _SlideData(
+        title: l10n.onboardingSlide1Title,
+        body: l10n.onboardingSlide1Body,
+        icon: Icons.document_scanner_rounded,
+        dark: false,
+        showNativeAd: true,
+      ),
+      _SlideData(
+        title: l10n.onboardingSlide2Title,
+        body: l10n.onboardingSlide2Body,
+        icon: Icons.auto_fix_high_rounded,
+        dark: false,
+        showNativeAd: true,
+      ),
+      _SlideData(
+        title: l10n.onboardingSlide3Title,
+        body: l10n.onboardingSlide3Body,
+        icon: Icons.verified_rounded,
+        dark: true,
+        showNativeAd: false,
+      ),
+    ];
+
     return Scaffold(
       body: Stack(children: [
         PageView.builder(
           controller: _pageCtrl,
-          itemCount: _slides.length,
+          itemCount: slides.length,
           onPageChanged: (i) => setState(() => _page = i),
           itemBuilder: (_, i) => _SlidePage(
-            data: _slides[i],
+            data: slides[i],
+            clipAdReward: rc.clipAdReward,
+            watchClipLabel: l10n.watchClipPoints(rc.clipAdReward),
             onWatchClip: i == 2 ? () async {
               final ads = ref.read(adsServiceProvider);
               final points = ref.read(pointsProvider.notifier);
@@ -75,7 +81,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             right: 16,
             child: TextButton(
               onPressed: _finish,
-              child: const Text('Bỏ qua', style: TextStyle(color: Colors.grey)),
+              child: Text(l10n.skip, style: const TextStyle(color: Colors.grey)),
             ),
           ),
         // Dots + CTA
@@ -106,7 +112,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
                     ),
                     onPressed: _finish,
-                    child: const Text('Bắt đầu', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
+                    child: Text(l10n.getStarted, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
                   ),
                 ),
               ),
@@ -134,8 +140,15 @@ class _SlideData {
 
 class _SlidePage extends StatelessWidget {
   final _SlideData data;
+  final int clipAdReward;
+  final String watchClipLabel;
   final VoidCallback? onWatchClip;
-  const _SlidePage({required this.data, this.onWatchClip});
+  const _SlidePage({
+    required this.data,
+    required this.clipAdReward,
+    required this.watchClipLabel,
+    this.onWatchClip,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -164,7 +177,7 @@ class _SlidePage extends StatelessWidget {
             ),
             onPressed: onWatchClip,
             icon: const Icon(Icons.play_circle_outline),
-            label: const Text('Xem clip nhận +30 điểm', style: TextStyle(fontWeight: FontWeight.w700)),
+            label: Text(watchClipLabel, style: const TextStyle(fontWeight: FontWeight.w700)),
           ),
         ],
         if (data.showNativeAd) ...[
