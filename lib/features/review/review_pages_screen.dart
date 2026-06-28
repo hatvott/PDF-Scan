@@ -21,6 +21,14 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
     _pages = List.from(widget.imagePaths);
   }
 
+  @override
+  void dispose() {
+    // Clear stale page-append state so a subsequent fresh scan
+    // never inherits pages from an abandoned "+ Trang" session.
+    ref.read(reviewSessionPagesProvider.notifier).state = null;
+    super.dispose();
+  }
+
   void _onReorderItem(int oldIndex, int newIndex) {
     setState(() {
       if (newIndex > oldIndex) newIndex--;
