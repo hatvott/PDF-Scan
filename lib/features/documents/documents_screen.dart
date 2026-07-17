@@ -202,12 +202,12 @@ class _NativeAdCard extends StatelessWidget {
       border: Border.all(color: const Color(0xFFE5E7EB)),
     ),
     child: Stack(children: [
-      const Center(child: Text('Quảng cáo đang tải...', style: TextStyle(color: Color(0xFF9CA3AF)))),
+      Center(child: Text(AppLocalizations.of(context).adLoading, style: const TextStyle(color: Color(0xFF9CA3AF)))),
       Positioned(top: 6, right: 8,
         child: Container(
           padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
           decoration: BoxDecoration(color: const Color(0xFFF3F4F6), borderRadius: BorderRadius.circular(4)),
-          child: const Text('Được tài trợ', style: TextStyle(fontSize: 10, color: Color(0xFF6B7280))),
+          child: Text(AppLocalizations.of(context).sponsored, style: const TextStyle(fontSize: 10, color: Color(0xFF6B7280))),
         )),
     ]),
   );

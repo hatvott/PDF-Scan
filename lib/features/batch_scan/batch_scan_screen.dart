@@ -3,7 +3,6 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import '../scan/document_detector.dart';
 import '../scan/widgets/earn_strip.dart';
@@ -83,7 +82,6 @@ class _BatchScanScreenState extends ConsumerState<BatchScanScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(batchScanProvider);
-    final rc = ref.watch(remoteConfigProvider);
 
     return Scaffold(
       backgroundColor: const Color(0xFF0F1117),
@@ -108,7 +106,7 @@ class _BatchScanScreenState extends ConsumerState<BatchScanScreen> {
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
             ),
             const SizedBox(width: 8),
-            PointsHud(pageCost: rc.pageCost),
+            const PointsHud(),
             const SizedBox(width: 8),
           ]))),
 

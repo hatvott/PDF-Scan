@@ -61,7 +61,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String deductPreview(int pages, int cost, int remaining) {
-    return '$pages pages · −${cost}pts · ${remaining}pts left';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages pages',
+      one: '1 page',
+    );
+    return '$_temp0 · −${cost}pts · ${remaining}pts left';
   }
 
   @override
@@ -84,7 +90,29 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cropImage => 'Adjust image';
 
   @override
+  String cropImagePage(int current, int total) {
+    return 'Adjust image ($current/$total)';
+  }
+
+  @override
   String get done => 'Done';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get addPage => 'Add Page';
+
+  @override
+  String pageN(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get sponsored => 'Sponsored';
+
+  @override
+  String get adLoading => 'Ad loading...';
 
   @override
   String get cropRotateLeft => 'Rotate left';
@@ -184,7 +212,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String batchScanPages(int count) {
-    return '$count pages';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -201,7 +235,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String batchExportButton(int count) {
-    return 'Export PDF ($count pages)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count pages',
+      one: '1 page',
+    );
+    return 'Export PDF ($_temp0)';
   }
 
   @override

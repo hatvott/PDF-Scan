@@ -221,7 +221,7 @@ abstract class AppLocalizations {
   /// No description provided for @deductPreview.
   ///
   /// In en, this message translates to:
-  /// **'{pages} pages · −{cost}pts · {remaining}pts left'**
+  /// **'{pages, plural, =1{1 page} other{{pages} pages}} · −{cost}pts · {remaining}pts left'**
   String deductPreview(int pages, int cost, int remaining);
 
   /// No description provided for @exportSuccess.
@@ -254,11 +254,47 @@ abstract class AppLocalizations {
   /// **'Adjust image'**
   String get cropImage;
 
+  /// No description provided for @cropImagePage.
+  ///
+  /// In en, this message translates to:
+  /// **'Adjust image ({current}/{total})'**
+  String cropImagePage(int current, int total);
+
   /// No description provided for @done.
   ///
   /// In en, this message translates to:
   /// **'Done'**
   String get done;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @addPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Add Page'**
+  String get addPage;
+
+  /// No description provided for @pageN.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n}'**
+  String pageN(int n);
+
+  /// No description provided for @sponsored.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get sponsored;
+
+  /// No description provided for @adLoading.
+  ///
+  /// In en, this message translates to:
+  /// **'Ad loading...'**
+  String get adLoading;
 
   /// No description provided for @cropRotateLeft.
   ///
@@ -449,7 +485,7 @@ abstract class AppLocalizations {
   /// No description provided for @batchScanPages.
   ///
   /// In en, this message translates to:
-  /// **'{count} pages'**
+  /// **'{count, plural, =1{1 page} other{{count} pages}}'**
   String batchScanPages(int count);
 
   /// No description provided for @batchAutoApprove.
@@ -479,7 +515,7 @@ abstract class AppLocalizations {
   /// No description provided for @batchExportButton.
   ///
   /// In en, this message translates to:
-  /// **'Export PDF ({count} pages)'**
+  /// **'Export PDF ({count, plural, =1{1 page} other{{count} pages}})'**
   String batchExportButton(int count);
 
   /// No description provided for @aiCleanTitle.

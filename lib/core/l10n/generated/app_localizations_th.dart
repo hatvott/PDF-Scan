@@ -84,7 +84,29 @@ class AppLocalizationsTh extends AppLocalizations {
   String get cropImage => 'ปรับภาพ';
 
   @override
+  String cropImagePage(int current, int total) {
+    return 'Adjust image ($current/$total)';
+  }
+
+  @override
   String get done => 'เสร็จ';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get addPage => 'Add Page';
+
+  @override
+  String pageN(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get sponsored => 'Sponsored';
+
+  @override
+  String get adLoading => 'Ad loading...';
 
   @override
   String get cropRotateLeft => 'หมุนซ้าย';

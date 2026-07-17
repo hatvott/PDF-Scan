@@ -84,7 +84,29 @@ class AppLocalizationsJa extends AppLocalizations {
   String get cropImage => '画像調整';
 
   @override
+  String cropImagePage(int current, int total) {
+    return 'Adjust image ($current/$total)';
+  }
+
+  @override
   String get done => '完了';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get addPage => 'Add Page';
+
+  @override
+  String pageN(int n) {
+    return 'Page $n';
+  }
+
+  @override
+  String get sponsored => 'Sponsored';
+
+  @override
+  String get adLoading => 'Ad loading...';
 
   @override
   String get cropRotateLeft => '左に回転';

@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 
@@ -40,7 +41,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
   void _deletePage(int index) {
     if (_pages.length <= 1) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Phải có ít nhất 1 trang')));
+        SnackBar(content: Text(AppLocalizations.of(context).minOnePage)));
       return;
     }
     setState(() => _pages.removeAt(index));
@@ -48,6 +49,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final rc = ref.watch(remoteConfigProvider);
     final points = ref.watch(pointsProvider);
     final isPro = ref.watch(isProProvider);
@@ -57,7 +59,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
       backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(
         backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
-        title: Text('${_pages.length} trang', style: const TextStyle(fontWeight: FontWeight.w700)),
+        title: Text(l10n.batchScanPages(_pages.length), style: const TextStyle(fontWeight: FontWeight.w700)),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
         actions: [
           TextButton(
@@ -68,7 +70,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
                   List<String>.from(_pages);
               context.push(Routes.scan);
             },
-            child: const Text('+ Trang', style: TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
+            child: Text(l10n.addPage, style: const TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -86,7 +88,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
               const Icon(Icons.info_outline, size: 16),
               const SizedBox(width: 8),
               Text(
-                '${_pages.length} trang · −$costđ · Còn ${(points - cost).clamp(0, 99999)}đ',
+                l10n.deductPreview(_pages.length, cost, (points - cost).clamp(0, 99999)),
                 style: TextStyle(
                   color: points >= cost ? const Color(0xFF065F46) : const Color(0xFFDC2626),
                   fontWeight: FontWeight.w600, fontSize: 13,
@@ -96,7 +98,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
                 const Spacer(),
                 GestureDetector(
                   onTap: () => context.push(Routes.earnPoints),
-                  child: const Text('Nạp điểm →', style: TextStyle(color: Color(0xFFDC2626), fontWeight: FontWeight.w700, fontSize: 12)),
+                  child: Text('${l10n.earnPoints} →', style: const TextStyle(color: Color(0xFFDC2626), fontWeight: FontWeight.w700, fontSize: 12)),
                 ),
               ],
             ]),
@@ -129,7 +131,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
                   ),
                   const SizedBox(width: 12),
                   Expanded(
-                    child: Text('Trang ${i + 1}',
+                    child: Text(l10n.pageN(i + 1),
                       style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14)),
                   ),
                   IconButton(
@@ -154,7 +156,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
               ),
               onPressed: (points < cost && !isPro) ? null : () =>
                 context.push(Routes.export_, extra: _pages),
-              child: Text('Xuất PDF (${_pages.length} trang)',
+              child: Text(l10n.batchExportButton(_pages.length),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             ),
           ),

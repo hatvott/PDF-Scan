@@ -1,11 +1,60 @@
 // lib/features/crop/crop_provider.dart
 import 'dart:io';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:image/image.dart' as img;
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path_provider/path_provider.dart';
 
 part 'crop_provider.g.dart';
+
+// ---------------------------------------------------------------------------
+// Isolate helpers — must be top-level for compute()
+// ---------------------------------------------------------------------------
+
+class _CropArgs {
+  final String inputPath;
+  final String outputPath;
+  final List<double> cornersFlat; // [TL.dx, TL.dy, TR.dx, TR.dy, BR.dx, BR.dy, BL.dx, BL.dy]
+  final double rotation;
+  const _CropArgs({
+    required this.inputPath,
+    required this.outputPath,
+    required this.cornersFlat,
+    required this.rotation,
+  });
+}
+
+// Runs in a background isolate — no setState/Riverpod access here.
+String _cropInIsolate(_CropArgs args) {
+  final inputBytes = File(args.inputPath).readAsBytesSync();
+  img.Image? image = img.decodeImage(inputBytes);
+  if (image == null) return args.inputPath;
+
+  // copyRectify uses 0-based pixel indices: valid range is 0..(dim-1).
+  // The default corners sit at (width, height) which is 1 pixel out of range,
+  // causing a RangeError inside copyRectify. Clamp all coords to stay inside.
+  final maxX = (image.width - 1).toDouble();
+  final maxY = (image.height - 1).toDouble();
+  double cx(double v) => v.clamp(0.0, maxX);
+  double cy(double v) => v.clamp(0.0, maxY);
+
+  final c = args.cornersFlat;
+  image = img.copyRectify(
+    image,
+    topLeft:     img.Point(cx(c[0]).toInt(), cy(c[1]).toInt()),
+    topRight:    img.Point(cx(c[2]).toInt(), cy(c[3]).toInt()),
+    bottomRight: img.Point(cx(c[4]).toInt(), cy(c[5]).toInt()),
+    bottomLeft:  img.Point(cx(c[6]).toInt(), cy(c[7]).toInt()),
+  );
+
+  if (args.rotation != 0) {
+    image = img.copyRotate(image, angle: args.rotation);
+  }
+
+  File(args.outputPath).writeAsBytesSync(img.encodeJpg(image, quality: 92));
+  return args.outputPath;
+}
 
 class CropSessionState {
   final List<String> imagePaths;
@@ -50,7 +99,8 @@ class CropSession extends _$CropSession {
   }
 
   /// Applies perspective warp (4 corners) + rotation to image at [index].
-  /// Saves result as new JPEG and replaces the path in state.
+  /// Processing runs in a background isolate via compute() so the UI thread
+  /// is never blocked regardless of image size.
   Future<void> applyCrop({
     required int index,
     required List<Offset> corners, // [TL, TR, BR, BL] in image coordinates
@@ -59,30 +109,34 @@ class CropSession extends _$CropSession {
   }) async {
     state = state.copyWith(isProcessing: true);
 
-    final inputBytes = await File(state.imagePaths[index]).readAsBytes();
-    img.Image? image = img.decodeImage(inputBytes);
-    if (image == null) { state = state.copyWith(isProcessing: false); return; }
+    try {
+      final dir = await getApplicationDocumentsDirectory();
+      final outPath = '${dir.path}/crop_${DateTime.now().millisecondsSinceEpoch}.jpg';
 
-    // 1. Perspective warp via copyRectify
-    image = img.copyRectify(
-      image,
-      topLeft: img.Point(corners[0].dx.toInt(), corners[0].dy.toInt()),
-      topRight: img.Point(corners[1].dx.toInt(), corners[1].dy.toInt()),
-      bottomRight: img.Point(corners[2].dx.toInt(), corners[2].dy.toInt()),
-      bottomLeft: img.Point(corners[3].dx.toInt(), corners[3].dy.toInt()),
-    );
+      final result = await compute(
+        _cropInIsolate,
+        _CropArgs(
+          inputPath: state.imagePaths[index],
+          outputPath: outPath,
+          cornersFlat: [
+            corners[0].dx, corners[0].dy,
+            corners[1].dx, corners[1].dy,
+            corners[2].dx, corners[2].dy,
+            corners[3].dx, corners[3].dy,
+          ],
+          rotation: rotation,
+        ),
+      );
 
-    // 2. Rotation
-    if (rotation != 0) {
-      image = img.copyRotate(image, angle: rotation);
+      final updated = List<String>.from(state.imagePaths)..[index] = result;
+      state = state.copyWith(imagePaths: updated);
+    } catch (e) {
+      // Isolate failure (e.g. disk full, encode error): keep the original
+      // image path so the user can retry instead of being stuck.
+      debugPrint('applyCrop failed: $e');
+    } finally {
+      // Always clear the processing flag so the spinner never sticks.
+      state = state.copyWith(isProcessing: false);
     }
-
-    // 3. Save output
-    final dir = await getApplicationDocumentsDirectory();
-    final outPath = '${dir.path}/crop_${DateTime.now().millisecondsSinceEpoch}.jpg';
-    await File(outPath).writeAsBytes(img.encodeJpg(image, quality: 92));
-
-    final updated = List<String>.from(state.imagePaths)..[index] = outPath;
-    state = state.copyWith(imagePaths: updated, isProcessing: false);
   }
 }

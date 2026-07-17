@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/router/app_router.dart';
 import 'crop_editor.dart';
 import 'crop_provider.dart';
@@ -72,6 +73,7 @@ class _CropScreenState extends ConsumerState<CropScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
     final session = ref.watch(cropSessionProvider);
     final total = widget.imagePaths.length;
     final isLastPage = _currentIndex >= total - 1;
@@ -81,14 +83,14 @@ class _CropScreenState extends ConsumerState<CropScreen> {
         backgroundColor: Colors.black,
         foregroundColor: Colors.white,
         title: Text(
-          total > 1 ? 'Chỉnh ảnh (${_currentIndex + 1}/$total)' : 'Chỉnh ảnh',
+          total > 1 ? l10n.cropImagePage(_currentIndex + 1, total) : l10n.cropImage,
           style: const TextStyle(color: Colors.white),
         ),
         actions: [
           TextButton(
             onPressed: session.isProcessing ? null : _confirm,
             child: Text(
-              isLastPage ? 'Xong' : 'Tiếp',
+              isLastPage ? l10n.done : l10n.next,
               style: const TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700),
             ),
           ),

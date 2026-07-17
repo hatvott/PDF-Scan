@@ -61,7 +61,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String deductPreview(int pages, int cost, int remaining) {
-    return '$pages trang · −$costđ · Còn $remainingđ';
+    String _temp0 = intl.Intl.pluralLogic(
+      pages,
+      locale: localeName,
+      other: '$pages trang',
+    );
+    return '$_temp0 · −$costđ · Còn $remainingđ';
   }
 
   @override
@@ -84,7 +89,29 @@ class AppLocalizationsVi extends AppLocalizations {
   String get cropImage => 'Chỉnh ảnh';
 
   @override
+  String cropImagePage(int current, int total) {
+    return 'Chỉnh ảnh ($current/$total)';
+  }
+
+  @override
   String get done => 'Xong';
+
+  @override
+  String get next => 'Tiếp';
+
+  @override
+  String get addPage => 'Thêm trang';
+
+  @override
+  String pageN(int n) {
+    return 'Trang $n';
+  }
+
+  @override
+  String get sponsored => 'Được tài trợ';
+
+  @override
+  String get adLoading => 'Quảng cáo đang tải...';
 
   @override
   String get cropRotateLeft => 'Xoay trái';
@@ -184,7 +211,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String batchScanPages(int count) {
-    return '$count trang';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trang',
+    );
+    return '$_temp0';
   }
 
   @override
@@ -201,7 +233,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String batchExportButton(int count) {
-    return 'Xuất PDF ($count trang)';
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: '$count trang',
+    );
+    return 'Xuất PDF ($_temp0)';
   }
 
   @override

@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/providers/core_providers.dart';
 import '../../../core/router/app_router.dart';
 import '../../../core/theme/app_colors.dart';
@@ -208,7 +209,7 @@ class DocumentCard extends ConsumerWidget {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    '${DateFormatter.toDisplay(document.createdAt)} · ${document.pageCount} pages',
+                    '${DateFormatter.toDisplay(document.createdAt)} · ${AppLocalizations.of(context).batchScanPages(document.pageCount)}',
                     style: AppTextStyles.caption
                         .copyWith(color: AppColors.textSecondary),
                     maxLines: 1,

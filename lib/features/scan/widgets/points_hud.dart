@@ -1,11 +1,11 @@
 // lib/features/scan/widgets/points_hud.dart
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/providers/core_providers.dart';
 
 class PointsHud extends ConsumerWidget {
-  final int pageCost;
-  const PointsHud({super.key, this.pageCost = 1});
+  const PointsHud({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -20,8 +20,7 @@ class PointsHud extends ConsumerWidget {
         borderRadius: BorderRadius.circular(20),
       ),
       child: Text(
-        // ignore: unnecessary_brace_in_string_interps
-        '$points điểm · −${pageCost}đ/trang',
+        AppLocalizations.of(context).yourPoints(points),
         style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w600),
       ),
     );
