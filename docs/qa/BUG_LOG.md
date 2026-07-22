@@ -1618,5 +1618,12 @@ Changes:
 - `image_filters.dart` — new `previewBytes(inputPath, filter, {maxDim=1000})` + top-level `_previewInIsolate` (decode → downscale to ≤1000px → same `_cleanFilter`/`_bwFilter`/grayscale → JPEG bytes). Wrapped in try/catch (falls back to original bytes). GPU `colorFilterFor` retained but repurposed as an *instant placeholder* only.
 - `enhance_screen.dart` — `filterPreviewProvider` now returns `Uint8List` via `previewBytes` (Riverpod caches per (path, filter) → re-selecting is instant). `_PreviewPane` is a `ConsumerWidget` again: shows the instant GPU placeholder while the accurate preview computes, then swaps to `Image.memory(bytes)` (`gaplessPlayback`). Regenerated `enhance_screen.g.dart` (provider type String→Uint8List).
 
-Verification: `flutter analyze lib/features/enhance` → **No issues found!** `build_runner` OK.
-**Device verification PENDING** — the Pixel 6a was physically disconnected before the WYSIWYG preview-vs-export comparison could be captured on the real document. Not committed yet.
+Verification: `flutter analyze lib/features/enhance` → **No issues found!** `build_runner` OK. Committed `fffadc7`, pushed to origin/main.
+
+**Device-verified CONFIRMED (2026-07-18, Pixel 6a):** rebuilt and drove Single Scan → Enhance.
+- **Clean preview** (`r16_07`) now shows the real `_cleanFilter` output — percentile contrast stretch + >185 whitening (blown-out white center, darkened edges) — not the old mild linear GPU approximation.
+- **B&W preview** (`r16_08`) now renders a true Otsu hard threshold (pure black/white binary speckle), versus the old soft continuous-tone gray (`r14_07`).
+- **End-to-end match:** the Review "Page 1" thumbnail (`r16_10`), generated from the actual full-res B&W-processed file that goes into the PDF, has the same binary character as the Enhance preview → preview ≈ exported page. **R12P2-01 CLOSED.**
+- No crashes / RangeError through the crop + filter isolate pipeline; ReviewPagesScreen i18n (R13P3-01) re-confirmed English.
+
+Note: the plain-surface test frame shows the Clean filter's aggressive whitening clearly; **R12P2-04** (Clean may over-whiten faint marks) is now *visible in-preview* thanks to WYSIWYG, so a user can pick Original/Grayscale when it's too strong — but tuning the Clean whitening threshold against a faint-handwriting sample remains a separate open item.
