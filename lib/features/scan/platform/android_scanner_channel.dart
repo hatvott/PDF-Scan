@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 class AndroidScannerChannel {
-  static const _channel = MethodChannel('com.evotek.freepdfscanner/scanner');
+  static const _channel = MethodChannel('com.vhs.freepdfscanner/scanner');
 
   /// Calls the native Google ML Kit Document Scanner.
   /// Returns a list of scanned image file paths.

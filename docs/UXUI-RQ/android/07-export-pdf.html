@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=412, initial-scale=1.0">
+<title>Free PDF Scanner — Xuất PDF</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 412px; height: 892px; overflow: hidden; position: relative;
+    font-family: 'Google Sans', 'Roboto', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #F0F5F2;
+    color: #111827;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    height: 28px; background: #F0F5F2;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px; position: relative; z-index: 5;
+  }
+  .status-time { font-size: 12px; font-weight: 500; color: #111827; font-family: 'Roboto', sans-serif; }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+
+  /* Top App Bar */
+  .top-app-bar {
+    height: 56px; background: #FFFFFF;
+    display: flex; align-items: center; padding: 0 8px; gap: 4px;
+    box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+    position: relative; z-index: 5;
+  }
+  .tab-back {
+    width: 48px; height: 48px; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tab-title {
+    flex: 1;
+    font-size: 20px; font-weight: 500; color: #111827;
+    font-family: 'Google Sans', sans-serif;
+    padding-left: 4px;
+  }
+
+  /* Content scroll area */
+  .content-area {
+    position: absolute;
+    top: 84px; bottom: 240px;
+    left: 0; right: 0;
+    overflow-y: auto;
+    padding: 16px 16px 8px;
+  }
+  .content-area::-webkit-scrollbar { display: none; }
+
+  /* File info card */
+  .card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+  .file-info-row {
+    display: flex; align-items: center; gap: 14px;
+    padding: 16px;
+  }
+  .pdf-icon {
+    width: 48px; height: 56px;
+    background: linear-gradient(145deg, #FF5F57, #E53535);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    position: relative;
+  }
+  .pdf-icon::after {
+    content: '';
+    position: absolute; top: 0; right: 0;
+    width: 12px; height: 12px;
+    background: rgba(255,255,255,0.25);
+    border-bottom-left-radius: 6px;
+  }
+  .pdf-icon-text {
+    font-size: 11px; font-weight: 700; color: white;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 0.5px;
+  }
+  .file-meta { flex: 1; min-width: 0; }
+  .file-name {
+    font-size: 15px; font-weight: 500; color: #111827;
+    font-family: 'Google Sans', sans-serif;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .file-details {
+    font-size: 12px; color: #6B7280;
+    font-family: 'Roboto', sans-serif;
+    margin-top: 3px;
+    display: flex; gap: 8px; flex-wrap: wrap;
+  }
+  .file-detail-sep { color: #BFC9C2; }
+  .file-edit {
+    width: 36px; height: 36px; border-radius: 18px;
+    display: flex; align-items: center; justify-content: center;
+    background: #F0F5F2; flex-shrink: 0;
+    cursor: pointer;
+  }
+
+  /* Quality section */
+  .card-header {
+    padding: 14px 16px 10px;
+    font-size: 13px; font-weight: 500;
+    color: #404944;
+    font-family: 'Roboto', sans-serif;
+    border-bottom: 1px solid #F0F0F0;
+    letter-spacing: 0.2px;
+  }
+  .quality-chips-row {
+    display: flex; gap: 0;
+    padding: 12px 16px;
+  }
+  .quality-chip {
+    flex: 1; height: 36px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 13px; font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer; border: 1px solid #BFC9C2;
+    background: white; color: #404944;
+    position: relative;
+  }
+  .quality-chip:first-child { border-radius: 100px 0 0 100px; border-right: none; }
+  .quality-chip:last-child { border-radius: 0 100px 100px 0; border-left: none; }
+  .quality-chip.middle { border-left: none; border-right: none; }
+  .quality-chip.selected {
+    background: #002114; color: #B7EDD8;
+    border-color: #002114; z-index: 1;
+  }
+  .quality-chip.selected::before {
+    content: '✓ ';
+  }
+
+  /* Privacy badge */
+  .privacy-badge {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 16px;
+  }
+  .privacy-icon {
+    width: 36px; height: 36px; border-radius: 18px;
+    background: #F0F5F2;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .privacy-text { flex: 1; }
+  .privacy-title {
+    font-size: 14px; font-weight: 500; color: #111827;
+    font-family: 'Google Sans', sans-serif;
+  }
+  .privacy-sub {
+    font-size: 12px; color: #6B7280;
+    font-family: 'Roboto', sans-serif;
+    margin-top: 2px;
+  }
+
+  /* Points info */
+  .points-card {
+    background: white;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    margin-bottom: 12px;
+  }
+  .points-icon {
+    width: 36px; height: 36px; border-radius: 18px;
+    background: #FFF3CD;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .points-text { flex: 1; }
+  .points-title {
+    font-size: 14px; color: #111827;
+    font-family: 'Roboto', sans-serif;
+  }
+  .points-title span { color: #E53E3E; font-weight: 500; }
+  .points-sub {
+    font-size: 12px; color: #147D64; font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    margin-top: 2px;
+  }
+
+  /* Bottom actions */
+  .bottom-actions {
+    position: absolute;
+    bottom: 120px; left: 0; right: 0;
+    background: white;
+    border-top: 1px solid #BFC9C2;
+    padding: 12px 16px 16px;
+    display: flex; flex-direction: column; gap: 10px;
+  }
+  .btn-row {
+    display: flex; gap: 10px;
+  }
+  .btn-outlined {
+    flex: 1; height: 52px;
+    border: 1.5px solid #147D64; color: #147D64;
+    border-radius: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+    cursor: pointer; gap: 6px;
+  }
+  .btn-tonal {
+    flex: 1; height: 52px;
+    background: #B7EDD8; color: #002114;
+    border-radius: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+    cursor: pointer; gap: 6px;
+  }
+  .btn-filled {
+    width: 100%; height: 52px;
+    background: #147D64; color: white;
+    border-radius: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+    cursor: pointer; gap: 8px;
+  }
+
+  /* M3 Bottom Navigation Bar */
+  .bottom-nav {
+    position: absolute; bottom: 48px; left: 0; right: 0;
+    height: 72px; background: #FFFFFF;
+    border-top: 1px solid #BFC9C2;
+    display: flex; align-items: center; justify-content: space-around;
+    padding: 0 8px;
+  }
+  .nav-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    flex: 1; cursor: pointer; padding: 8px 0;
+    opacity: 0.65;
+  }
+  .nav-tab.active { opacity: 1; }
+  .nav-indicator {
+    width: 64px; height: 32px; border-radius: 100px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .nav-tab.active .nav-indicator { background: #B7EDD8; }
+  .nav-tab.active .nav-tab-label { color: #147D64; }
+  .nav-tab-label {
+    font-size: 12px; font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    color: #404944;
+  }
+
+  /* System Nav */
+  .system-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 48px; background: #F0F5F2;
+    display: flex; align-items: center; justify-content: center; gap: 72px;
+  }
+  .sys-nav-icon { opacity: 0.6; }
+</style>
+</head>
+<body>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <div class="status-icons">
+    <svg width="16" height="11" viewBox="0 0 16 11" fill="#111827"><rect x="0" y="6" width="2.5" height="5" rx=".8"/><rect x="3.8" y="4" width="2.5" height="7" rx=".8"/><rect x="7.6" y="2" width="2.5" height="9" rx=".8"/><rect x="11.4" y="0" width="2.5" height="11" rx=".8" opacity=".4"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="#111827"><circle cx="8" cy="10.5" r="1.5"/><path d="M4.2 7.2C5.3 6.1 6.6 5.5 8 5.5s2.7.6 3.8 1.7l1.4-1.4C11.6 4.2 9.9 3.5 8 3.5s-3.6.7-5.2 2.3l1.4 1.4z" fill-opacity=".8"/><path d="M1 4C3 2 5.4 1 8 1s5 1 7 3l1.4-1.4C14.1.6 11.2-.3 8-.3S1.9.6-.4 2.6L1 4z" fill-opacity=".35"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="#111827" stroke-opacity=".35"/><rect x="2" y="2" width="17" height="8" rx="2" fill="#111827"/><path d="M24 4v4c1-.3 1.5-1.1 1.5-2S25 4.3 24 4z" fill="#111827" opacity=".4"/></svg>
+  </div>
+</div>
+
+<!-- Top App Bar -->
+<div class="top-app-bar">
+  <div class="tab-back">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M15 6l-6 6 6 6" stroke="#111827" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="tab-title">Xuất PDF</div>
+</div>
+
+<!-- Scrollable Content -->
+<div class="content-area">
+
+  <!-- File Info Card -->
+  <div class="card">
+    <div class="file-info-row">
+      <div class="pdf-icon">
+        <span class="pdf-icon-text">PDF</span>
+      </div>
+      <div class="file-meta">
+        <div class="file-name">HopDong_DichVu_Thang6.pdf</div>
+        <div class="file-details">
+          <span>3 trang</span>
+          <span class="file-detail-sep">·</span>
+          <span>~1.2 MB</span>
+          <span class="file-detail-sep">·</span>
+          <span>27/06/2026</span>
+        </div>
+      </div>
+      <div class="file-edit">
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+          <path d="M11 2l3 3L5 14H2v-3L11 2z" stroke="#6B7280" stroke-width="1.4" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quality Card -->
+  <div class="card">
+    <div class="card-header">Chất lượng PDF</div>
+    <div class="quality-chips-row">
+      <div class="quality-chip" style="border-radius:100px 0 0 100px; border-right:none;">Nhỏ gọn</div>
+      <div class="quality-chip selected middle">Cân bằng</div>
+      <div class="quality-chip" style="border-radius:0 100px 100px 0; border-left:none;">Cao nhất</div>
+    </div>
+  </div>
+
+  <!-- Privacy Badge Card -->
+  <div class="card">
+    <div class="privacy-badge">
+      <div class="privacy-icon">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+          <path d="M10 2L3 5v5c0 4 3.1 7.5 7 8.5 3.9-1 7-4.5 7-8.5V5l-7-3z" fill="#147D64" fill-opacity="0.15" stroke="#147D64" stroke-width="1.5" stroke-linejoin="round"/>
+          <path d="M7 10l2 2 4-4" stroke="#147D64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="privacy-text">
+        <div class="privacy-title">Lưu trên thiết bị</div>
+        <div class="privacy-sub">Không tải lên đám mây · Bảo mật 100%</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Points deduction info -->
+  <div class="points-card">
+    <div class="points-icon">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+        <circle cx="10" cy="10" r="8" fill="#FFC107" fill-opacity="0.3"/>
+        <circle cx="10" cy="10" r="5" fill="#FFC107" fill-opacity="0.6"/>
+        <circle cx="10" cy="10" r="2.5" fill="#FFC107"/>
+      </svg>
+    </div>
+    <div class="points-text">
+      <div class="points-title"><span>−1 điểm</span> sẽ trừ khi xuất</div>
+      <div class="points-sub">Còn 87 điểm sau khi xuất</div>
+    </div>
+  </div>
+
+</div>
+
+<!-- Bottom Actions -->
+<div class="bottom-actions">
+  <div class="btn-row">
+    <div class="btn-outlined">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <path d="M3 13v2a1 1 0 001 1h10a1 1 0 001-1v-2" stroke="#147D64" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M9 2v9M5 7l4 4 4-4" stroke="#147D64" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Lưu vào thư mục
+    </div>
+    <div class="btn-tonal">
+      <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+        <circle cx="4" cy="9" r="2" stroke="#002114" stroke-width="1.4"/>
+        <circle cx="14" cy="4" r="2" stroke="#002114" stroke-width="1.4"/>
+        <circle cx="14" cy="14" r="2" stroke="#002114" stroke-width="1.4"/>
+        <path d="M6 8l6-3M6 10l6 3" stroke="#002114" stroke-width="1.4" stroke-linecap="round"/>
+      </svg>
+      Chia sẻ
+    </div>
+  </div>
+  <div class="btn-filled">
+    <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+      <path d="M4 13v3h12v-3M10 3v9M6 8l4 4 4-4" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    Lưu &amp; Xuất
+  </div>
+</div>
+
+<!-- M3 Bottom Nav Bar -->
+<div class="bottom-nav">
+  <!-- Home -->
+  <div class="nav-tab">
+    <div class="nav-indicator">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <path d="M3 9.5L11 3l8 6.5V19a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z" stroke="#404944" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M8 20v-8h6v8" stroke="#404944" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="nav-tab-label">Home</span>
+  </div>
+  <!-- Library -->
+  <div class="nav-tab">
+    <div class="nav-indicator">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <rect x="2" y="3" width="8" height="10" rx="2" stroke="#404944" stroke-width="1.5"/>
+        <rect x="12" y="3" width="8" height="10" rx="2" stroke="#404944" stroke-width="1.5"/>
+        <rect x="2" y="16" width="8" height="3" rx="1.5" stroke="#404944" stroke-width="1.5"/>
+        <rect x="12" y="16" width="8" height="3" rx="1.5" stroke="#404944" stroke-width="1.5"/>
+      </svg>
+    </div>
+    <span class="nav-tab-label">Thư viện</span>
+  </div>
+  <!-- Points (active) -->
+  <div class="nav-tab active">
+    <div class="nav-indicator">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="5" fill="#002114" stroke="#002114" stroke-width="1.5"/>
+        <circle cx="11" cy="11" r="2" fill="#B7EDD8"/>
+      </svg>
+    </div>
+    <span class="nav-tab-label">Điểm</span>
+  </div>
+  <!-- Settings -->
+  <div class="nav-tab">
+    <div class="nav-indicator">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="2.5" stroke="#404944" stroke-width="1.5"/>
+        <path d="M11 2v2M11 18v2M2 11h2M18 11h2M4.22 4.22l1.41 1.41M16.37 16.37l1.41 1.41M4.22 17.78l1.41-1.41M16.37 5.63l1.41-1.41" stroke="#404944" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="nav-tab-label">Cài đặt</span>
+  </div>
+</div>
+
+<!-- System Nav Bar -->
+<div class="system-nav">
+  <svg class="sys-nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M13 4l-6 6 6 6" stroke="#111827" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <svg class="sys-nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <circle cx="10" cy="10" r="8" stroke="#111827" stroke-width="1.8"/>
+  </svg>
+  <svg class="sys-nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <rect x="1" y="1" width="16" height="16" rx="3" stroke="#111827" stroke-width="1.8"/>
+  </svg>
+</div>
+
+</body>
+</html>

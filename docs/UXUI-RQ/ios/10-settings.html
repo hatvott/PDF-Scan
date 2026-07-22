@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Cài đặt</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    width: 390px;
+    height: 844px;
+    position: relative;
+    overflow: hidden;
+    background: #F2F2F7;
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  /* ── Dynamic Island ── */
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 37px;
+    background: #000;
+    border-radius: 50px;
+    z-index: 100;
+  }
+
+  /* ── Status Bar ── */
+  .status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 59px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 10px;
+    padding-left: 20px;
+    padding-right: 20px;
+    z-index: 90;
+  }
+
+  .status-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    letter-spacing: -0.3px;
+    flex: 1;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── Large Title Header ── */
+  .large-title-header {
+    position: absolute;
+    top: 59px;
+    left: 0;
+    right: 0;
+    height: 52px;
+    background: #F2F2F7;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 20px 10px 20px;
+    z-index: 80;
+  }
+
+  .large-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: 0.37px;
+    line-height: 1;
+  }
+
+  /* ── Scrollable Content ── */
+  .scroll-content {
+    position: absolute;
+    top: 111px;
+    left: 0;
+    right: 0;
+    bottom: 83px;
+    overflow-y: auto;
+    background: #F2F2F7;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroll-content::-webkit-scrollbar {
+    display: none;
+  }
+
+  .scroll-inner {
+    padding: 8px 0 28px 0;
+  }
+
+  /* ── Section Header ── */
+  .section-header {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(60, 60, 67, 0.60);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 16px 32px 6px 32px;
+  }
+
+  /* ── Section Card ── */
+  .section-card {
+    background: #fff;
+    border-radius: 13px;
+    overflow: hidden;
+    margin: 0 16px;
+  }
+
+  /* ── Row ── */
+  .row {
+    height: 56px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    gap: 12px;
+    position: relative;
+  }
+
+  .row:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 0;
+    height: 0.5px;
+    background: rgba(60, 60, 67, 0.29);
+  }
+
+  .row-icon-wrap {
+    width: 29px;
+    height: 29px;
+    border-radius: 7px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+
+  .row-icon-wrap.teal {
+    background: #E8F5F0;
+  }
+
+  .row-label {
+    flex: 1;
+    font-size: 17px;
+    font-weight: 400;
+    color: #000;
+    letter-spacing: -0.41px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row-label.teal {
+    color: #147D64;
+  }
+
+  .row-value {
+    font-size: 17px;
+    font-weight: 400;
+    color: rgba(60, 60, 67, 0.60);
+    letter-spacing: -0.41px;
+    margin-right: 4px;
+    flex-shrink: 0;
+  }
+
+  .row-value.teal-bold {
+    color: #147D64;
+    font-weight: 600;
+  }
+
+  .chevron {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+  }
+
+  /* ── Privacy Info Card ── */
+  .info-card {
+    background: #E8F5F0;
+    border-radius: 13px;
+    margin: 8px 16px 0 16px;
+    padding: 12px 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .info-card-text {
+    font-size: 13px;
+    color: rgba(60, 60, 67, 0.60);
+    letter-spacing: -0.08px;
+    line-height: 1.4;
+  }
+
+  /* ── Scan FAB ── */
+  .scan-fab {
+    position: absolute;
+    bottom: 88px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: #147D64;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 95;
+    box-shadow:
+      0 4px 16px rgba(20, 125, 100, 0.35),
+      0 1px 4px rgba(0, 0, 0, 0.12);
+  }
+
+  /* ── Tab Bar ── */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 83px;
+    background: rgba(242, 242, 247, 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.60);
+    padding-bottom: 34px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 10px;
+    z-index: 90;
+  }
+
+  .tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+  }
+
+  .tab-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .tab-label {
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.12px;
+  }
+
+  .tab-item.active .tab-label {
+    color: #147D64;
+  }
+
+  .tab-item.inactive .tab-label {
+    color: rgba(60, 60, 67, 0.50);
+  }
+
+  /* ── Home Indicator ── */
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Dynamic Island -->
+  <div class="dynamic-island"></div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <!-- Signal bars -->
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0"   y="7"   width="3" height="5"  rx="0.8" fill="#000"/>
+        <rect x="4.5" y="4.5" width="3" height="7.5" rx="0.8" fill="#000"/>
+        <rect x="9"   y="2"   width="3" height="10" rx="0.8" fill="#000"/>
+        <rect x="13.5" y="0"  width="3" height="12" rx="0.8" fill="#000"/>
+      </svg>
+      <!-- WiFi -->
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="8" cy="10.75" r="1.25" fill="#000"/>
+        <path d="M4.9 7.65C5.8 6.75 7 6.2 8 6.2C9 6.2 10.2 6.75 11.1 7.65" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M2.2 4.95C3.8 3.35 5.8 2.4 8 2.4C10.2 2.4 12.2 3.35 13.8 4.95" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+        <path d="M0 2.3C2.2 0.85 4.95 0 8 0C11.05 0 13.8 0.85 16 2.3" stroke="#000" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      <!-- Battery -->
+      <svg width="25" height="12" viewBox="0 0 25 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0.5" y="0.5" width="21" height="11" rx="3.3" stroke="#000" stroke-opacity="0.35"/>
+        <rect x="1.5" y="1.5" width="17" height="9" rx="2.2" fill="#000"/>
+        <path d="M23 4V8C23.8 7.6 24.5 6.85 24.5 6C24.5 5.15 23.8 4.4 23 4Z" fill="#000" fill-opacity="0.4"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Large Title Header -->
+  <div class="large-title-header">
+    <span class="large-title">Cài đặt</span>
+  </div>
+
+  <!-- Scrollable Content -->
+  <div class="scroll-content">
+    <div class="scroll-inner">
+
+      <!-- ══ SECTION 1: ĐIỂM SCAN ══ -->
+      <div class="section-header">Điểm Scan</div>
+      <div class="section-card">
+
+        <!-- Row 1: Điểm hiện tại -->
+        <div class="row">
+          <div class="row-icon-wrap teal">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="9" cy="9" r="7.5" stroke="#147D64" stroke-width="1.5"/>
+              <path d="M9 5.5V12.5M6.5 7.5H10.5C11.3284 7.5 12 8.17157 12 9C12 9.82843 11.3284 10.5 10.5 10.5H6.5" stroke="#147D64" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="row-label">Điểm hiện tại</span>
+          <span class="row-value teal-bold">87 điểm</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Row 2: Nạp thêm điểm -->
+        <div class="row">
+          <span class="row-label teal">Nạp thêm điểm</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+      </div><!-- /section-card -->
+
+      <!-- ══ SECTION 2: TÙY CHỈNH ══ -->
+      <div class="section-header">Tùy Chỉnh</div>
+      <div class="section-card">
+
+        <!-- Row 1: Bộ lọc mặc định -->
+        <div class="row">
+          <span class="row-label">Bộ lọc mặc định</span>
+          <span class="row-value">Cân bằng</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Row 2: Chất lượng PDF -->
+        <div class="row">
+          <span class="row-label">Chất lượng PDF</span>
+          <span class="row-value">Cân bằng</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Row 3: Tự phê duyệt scan lô -->
+        <div class="row">
+          <span class="row-label">Tự phê duyệt scan lô</span>
+          <span class="row-value">3 giây</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Row 4: Lưu vào -->
+        <div class="row">
+          <span class="row-label">Lưu vào</span>
+          <span class="row-value">Ảnh &amp; Files</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+      </div><!-- /section-card -->
+
+      <!-- ══ SECTION 3: BẢO MẬT ══ -->
+      <div class="section-header">Bảo Mật</div>
+      <div class="section-card">
+
+        <!-- Row 1: Chính sách riêng tư -->
+        <div class="row">
+          <span class="row-label">Chính sách riêng tư</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Row 2: Quyền ứng dụng -->
+        <div class="row">
+          <span class="row-label">Quyền ứng dụng</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+      </div><!-- /section-card -->
+
+      <!-- Privacy Info Card -->
+      <div class="info-card">
+        <svg width="16" height="18" viewBox="0 0 16 18" fill="none" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;">
+          <path d="M8 1L1.5 4V9C1.5 12.9 4.35 16.55 8 17.5C11.65 16.55 14.5 12.9 14.5 9V4L8 1Z" stroke="#147D64" stroke-width="1.35" stroke-linejoin="round"/>
+          <path d="M5.5 9L7.2 10.7L10.5 7" stroke="#147D64" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span class="info-card-text">Tài liệu lưu cục bộ · Không đám mây</span>
+      </div>
+
+      <!-- ══ SECTION 4: HỖ TRỢ ══ -->
+      <div class="section-header">Hỗ Trợ</div>
+      <div class="section-card">
+
+        <!-- Row 1: Đánh giá ứng dụng -->
+        <div class="row">
+          <span class="row-label">Đánh giá ứng dụng <span style="color:#FF9F0A;">★</span></span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Row 2: Góp ý / Phản hồi -->
+        <div class="row">
+          <span class="row-label">Góp ý / Phản hồi</span>
+          <span class="chevron">
+            <svg width="8" height="13" viewBox="0 0 8 13" fill="none">
+              <path d="M1 1.5L6.5 6.5L1 11.5" stroke="#C7C7CC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </span>
+        </div>
+
+        <!-- Row 3: Phiên bản — no chevron -->
+        <div class="row">
+          <span class="row-label">Phiên bản</span>
+          <span class="row-value">1.0.0</span>
+        </div>
+
+      </div><!-- /section-card -->
+
+      <!-- Bottom breathing room -->
+      <div style="height: 16px;"></div>
+
+    </div><!-- /scroll-inner -->
+  </div><!-- /scroll-content -->
+
+  <!-- Scan FAB -->
+  <div class="scan-fab">
+    <svg width="27" height="27" viewBox="0 0 27 27" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- Camera body -->
+      <rect x="3" y="8" width="21" height="14" rx="3.2" stroke="white" stroke-width="1.7"/>
+      <!-- Lens outer ring -->
+      <circle cx="13.5" cy="15" r="4.2" stroke="white" stroke-width="1.7"/>
+      <!-- Lens inner fill -->
+      <circle cx="13.5" cy="15" r="1.6" fill="white"/>
+      <!-- Viewfinder hump -->
+      <path d="M9.5 8V6.5C9.5 5.94772 9.94772 5.5 10.5 5.5H13C13.5523 5.5 14 5.94772 14 6.5V8" stroke="white" stroke-width="1.7" stroke-linecap="round"/>
+      <!-- Flash dot -->
+      <circle cx="19.5" cy="11" r="1.1" fill="white"/>
+    </svg>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+
+    <!-- Home tab -->
+    <div class="tab-item inactive">
+      <div class="tab-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <path d="M3 10.5L12 3L21 10.5V20C21 20.5523 20.5523 21 20 21H15.5V16H8.5V21H4C3.44772 21 3 20.5523 3 20V10.5Z"
+                stroke="rgba(60,60,67,0.30)" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="tab-label">Home</span>
+    </div>
+
+    <!-- Library tab -->
+    <div class="tab-item inactive">
+      <div class="tab-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <rect x="3"    y="3"  width="7.5" height="9"  rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.6"/>
+          <rect x="13.5" y="3"  width="7.5" height="9"  rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.6"/>
+          <rect x="3"    y="14" width="7.5" height="7"  rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.6"/>
+          <rect x="13.5" y="14" width="7.5" height="7"  rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.6"/>
+        </svg>
+      </div>
+      <span class="tab-label">Library</span>
+    </div>
+
+    <!-- Points tab -->
+    <div class="tab-item inactive">
+      <div class="tab-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <circle cx="12" cy="12" r="9" stroke="rgba(60,60,67,0.30)" stroke-width="1.6"/>
+          <path d="M12 7V17M9 9.5H13.5C14.3284 9.5 15 10.1716 15 11C15 11.8284 14.3284 12.5 13.5 12.5H9" stroke="rgba(60,60,67,0.30)" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="tab-label">Points</span>
+    </div>
+
+    <!-- Settings tab (ACTIVE) -->
+    <div class="tab-item active">
+      <div class="tab-icon">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+          <!-- Gear filled icon -->
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M12 8.5C10.067 8.5 8.5 10.067 8.5 12C8.5 13.933 10.067 15.5 12 15.5C13.933 15.5 15.5 13.933 15.5 12C15.5 10.067 13.933 8.5 12 8.5ZM10.2 12C10.2 11.0059 11.0059 10.2 12 10.2C12.9941 10.2 13.8 11.0059 13.8 12C13.8 12.9941 12.9941 13.8 12 13.8C11.0059 13.8 10.2 12.9941 10.2 12Z"
+            fill="#147D64"/>
+          <path fill-rule="evenodd" clip-rule="evenodd"
+            d="M10.476 2.1a.9.9 0 0 0-.885.734l-.29 1.624a7.618 7.618 0 0 0-1.448.836L6.29 4.69a.9.9 0 0 0-1.145.317L4.047 6.724a.9.9 0 0 0 .183 1.196l1.283.995A7.56 7.56 0 0 0 5.4 10c0 .369.023.733.067 1.085l-1.283.994a.9.9 0 0 0-.183 1.197l1.098 1.716a.9.9 0 0 0 1.145.317l1.563-.604c.44.308.914.566 1.417.773l.29 1.624a.9.9 0 0 0 .885.735h2.196a.9.9 0 0 0 .885-.735l.29-1.624a7.617 7.617 0 0 0 1.417-.773l1.563.604a.9.9 0 0 0 1.145-.317l1.098-1.716a.9.9 0 0 0-.183-1.197l-1.284-.994c.044-.352.067-.716.067-1.085 0-.369-.023-.732-.067-1.085l1.284-.995a.9.9 0 0 0 .183-1.196l-1.098-1.717a.9.9 0 0 0-1.145-.317l-1.563.604a7.618 7.618 0 0 0-1.417-.773l-.29-1.624A.9.9 0 0 0 13.524 2H10.476z"
+            fill="#147D64"/>
+        </svg>
+      </div>
+      <span class="tab-label">Settings</span>
+    </div>
+
+  </div><!-- /tab-bar -->
+
+  <!-- Home Indicator -->
+  <div class="home-indicator"></div>
+
+</body>
+</html>

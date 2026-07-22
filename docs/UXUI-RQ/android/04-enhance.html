@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=412, initial-scale=1.0">
+<title>Free PDF Scanner — Bộ lọc</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 412px; height: 892px; overflow: hidden; position: relative;
+    font-family: 'Google Sans', 'Roboto', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #0F1117;
+    color: rgba(255,255,255,0.87);
+  }
+
+  /* Status Bar */
+  .status-bar {
+    height: 28px; background: #0F1117;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px;
+  }
+  .status-time { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.87); font-family: 'Roboto', sans-serif; }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+
+  /* Top App Bar */
+  .top-app-bar {
+    height: 56px; background: #1C2128;
+    display: flex; align-items: center; padding: 0 8px; gap: 4px;
+  }
+  .tab-back {
+    width: 48px; height: 48px; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tab-title {
+    flex: 1; text-align: center;
+    font-size: 20px; font-weight: 500; color: rgba(255,255,255,0.87);
+    font-family: 'Google Sans', sans-serif;
+  }
+  .tab-action-right {
+    min-width: 96px; height: 48px;
+    display: flex; align-items: center; justify-content: flex-end; padding: 0 12px;
+    font-size: 15px; font-weight: 500; color: #1FA882;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer; flex-shrink: 0;
+  }
+
+  /* Document Preview */
+  .preview-wrap {
+    display: flex; justify-content: center;
+    padding-top: 24px;
+  }
+  .doc-preview {
+    width: 268px; height: 348px;
+    background: #F7F0DC;
+    border-radius: 4px;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    overflow: hidden;
+    position: relative;
+  }
+  .receipt-header {
+    background: rgba(0,0,0,0.08); height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    border-bottom: 1px solid rgba(0,0,0,0.1);
+  }
+  .receipt-title { font-size: 10px; font-weight: 600; color: #2D2D2D; letter-spacing: 1.5px; font-family: 'Roboto', sans-serif; }
+  .receipt-body { padding: 8px 12px; }
+  .receipt-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 4px 0; border-bottom: 1px solid rgba(0,0,0,0.07);
+  }
+  .receipt-row:last-child { border-bottom: none; }
+  .receipt-label { font-size: 8.5px; color: #555; font-family: 'Roboto', sans-serif; }
+  .receipt-value { font-size: 8.5px; font-weight: 500; color: #1A1A1A; font-family: 'Roboto', sans-serif; }
+  .receipt-divider { height: 1px; background: rgba(0,0,0,0.1); margin: 5px 0; }
+  .receipt-total {
+    display: flex; justify-content: space-between; padding: 7px 0 3px;
+    margin-top: 3px; border-top: 1.5px solid #1A1A1A;
+  }
+  .receipt-total .receipt-label { font-weight: 700; color: #1A1A1A; font-size: 9.5px; }
+  .receipt-total .receipt-value { font-weight: 700; color: #1A1A1A; font-size: 9.5px; }
+  .barcode-row { display: flex; gap: 1px; justify-content: center; margin-top: 8px; padding: 0 12px; }
+  .bar { height: 22px; width: 2px; background: #1A1A1A; flex-shrink: 0; }
+  .bar.thin { width: 1px; }
+  .bar.gap { width: 3px; background: transparent; }
+
+  /* Filter section label */
+  .section-label {
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.45);
+    padding: 14px 20px 8px;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 0.3px;
+  }
+
+  /* Filter chips row */
+  .filter-row {
+    padding: 0 16px 4px;
+    display: flex; gap: 10px; overflow-x: auto;
+  }
+  .filter-row::-webkit-scrollbar { display: none; }
+  .filter-chip {
+    display: flex; flex-direction: column; align-items: center; gap: 6px;
+    flex-shrink: 0; cursor: pointer;
+  }
+  .filter-thumb {
+    width: 58px; height: 46px; border-radius: 8px;
+    overflow: hidden; position: relative;
+  }
+  .ft-original { background: #F0EDD6; }
+  .ft-auto { background: #FAFDF8; border: 1px solid rgba(31,168,130,0.3); }
+  .ft-sharp { background: #F0F0F0; }
+  .ft-bw { background: #EFEFEF; }
+  .ft-color { background: #F5EEE0; }
+  .ft-lines {
+    position: absolute; inset: 0;
+    display: flex; flex-direction: column; justify-content: center; padding: 5px 6px;
+    gap: 3px;
+  }
+  .ft-line { height: 2px; border-radius: 1px; }
+
+  .filter-pill {
+    padding: 5px 12px; border-radius: 100px;
+    font-size: 12px; font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    white-space: nowrap;
+  }
+  .filter-chip.active .filter-thumb {
+    box-shadow: 0 0 0 2.5px #1FA882;
+  }
+  .filter-chip.active .filter-pill {
+    background: #1FA882; color: #FFFFFF;
+  }
+  .filter-chip.inactive .filter-pill {
+    background: rgba(255,255,255,0.08);
+    color: rgba(255,255,255,0.7);
+  }
+
+  /* Apply button area */
+  .apply-area {
+    position: absolute;
+    bottom: 48px; left: 0; right: 0;
+    padding: 12px 16px 16px;
+    background: #1C2128;
+    border-top: 1px solid rgba(255,255,255,0.08);
+  }
+  .apply-btn {
+    width: 100%; height: 52px;
+    background: #147D64; color: white;
+    border-radius: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+    cursor: pointer;
+  }
+
+  /* System Nav */
+  .system-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 48px; background: #0F1117;
+    display: flex; align-items: center; justify-content: center; gap: 72px;
+  }
+  .nav-icon { opacity: 0.7; }
+</style>
+</head>
+<body>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <div class="status-icons">
+    <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="6" width="2.5" height="5" rx=".8"/><rect x="3.8" y="4" width="2.5" height="7" rx=".8"/><rect x="7.6" y="2" width="2.5" height="9" rx=".8"/><rect x="11.4" y="0" width="2.5" height="11" rx=".8" opacity=".35"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><circle cx="8" cy="10.5" r="1.5"/><path d="M4.2 7.2C5.3 6.1 6.6 5.5 8 5.5s2.7.6 3.8 1.7l1.4-1.4C11.6 4.2 9.9 3.5 8 3.5s-3.6.7-5.2 2.3l1.4 1.4z" fill-opacity=".8"/><path d="M1 4C3 2 5.4 1 8 1s5 1 7 3l1.4-1.4C14.1.6 11.2-.3 8-.3S1.9.6-.4 2.6L1 4z" fill-opacity=".35"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="white" stroke-opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="white"/><path d="M24 4v4c1-.3 1.5-1.1 1.5-2S25 4.3 24 4z" fill="white" opacity=".4"/></svg>
+  </div>
+</div>
+
+<!-- Top App Bar -->
+<div class="top-app-bar">
+  <div class="tab-back">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M15 6l-6 6 6 6" stroke="rgba(255,255,255,0.87)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="tab-title">Bộ lọc</div>
+  <div class="tab-action-right">Tiếp tục ›</div>
+</div>
+
+<!-- Document Preview -->
+<div class="preview-wrap">
+  <div class="doc-preview">
+    <div class="receipt-header">
+      <span class="receipt-title">HÓA ĐƠN</span>
+    </div>
+    <div class="receipt-body">
+      <div class="receipt-row">
+        <span class="receipt-label">Ngày</span>
+        <span class="receipt-value">27/06/2026</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Người bán</span>
+        <span class="receipt-value">Tech Supply Co.</span>
+      </div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-row">
+        <span class="receipt-label">Cáp USB-C × 2</span>
+        <span class="receipt-value">199.000đ</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Giá đỡ điện thoại</span>
+        <span class="receipt-value">149.000đ</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Miếng dán màn hình</span>
+        <span class="receipt-value">99.000đ</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Sạc dự phòng</span>
+        <span class="receipt-value">349.000đ</span>
+      </div>
+      <div class="receipt-divider"></div>
+      <div class="receipt-row">
+        <span class="receipt-label">Tạm tính</span>
+        <span class="receipt-value">796.000đ</span>
+      </div>
+      <div class="receipt-row">
+        <span class="receipt-label">Thuế VAT (10%)</span>
+        <span class="receipt-value">79.600đ</span>
+      </div>
+      <div class="receipt-total">
+        <span class="receipt-label">TỔNG CỘNG</span>
+        <span class="receipt-value">875.600đ</span>
+      </div>
+    </div>
+    <div class="barcode-row">
+      <div class="bar"></div><div class="bar thin"></div><div class="bar gap"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar thin"></div><div class="bar gap"></div>
+      <div class="bar thin"></div><div class="bar"></div><div class="bar gap"></div>
+      <div class="bar"></div><div class="bar thin"></div><div class="bar thin"></div><div class="bar gap"></div>
+      <div class="bar"></div><div class="bar"></div><div class="bar thin"></div><div class="bar gap"></div>
+      <div class="bar thin"></div><div class="bar"></div><div class="bar"></div><div class="bar gap"></div>
+      <div class="bar"></div><div class="bar thin"></div>
+    </div>
+  </div>
+</div>
+
+<!-- Section label -->
+<div class="section-label">Chọn bộ lọc</div>
+
+<!-- Filter Chips -->
+<div class="filter-row">
+  <!-- Tự động (active) -->
+  <div class="filter-chip active">
+    <div class="filter-thumb ft-auto">
+      <div class="ft-lines">
+        <div class="ft-line" style="background:rgba(0,0,0,0.65);width:82%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.55);width:62%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.65);width:90%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.5);width:50%;"></div>
+      </div>
+    </div>
+    <span class="filter-pill">Tự động</span>
+  </div>
+
+  <!-- Sắc nét -->
+  <div class="filter-chip inactive">
+    <div class="filter-thumb ft-sharp">
+      <div class="ft-lines">
+        <div class="ft-line" style="background:rgba(0,0,0,0.55);width:80%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.45);width:60%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.55);width:88%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.4);width:48%;"></div>
+      </div>
+    </div>
+    <span class="filter-pill">Sắc nét</span>
+  </div>
+
+  <!-- Trắng đen -->
+  <div class="filter-chip inactive">
+    <div class="filter-thumb ft-bw">
+      <div class="ft-lines">
+        <div class="ft-line" style="background:#111;width:80%;"></div>
+        <div class="ft-line" style="background:#111;width:60%;"></div>
+        <div class="ft-line" style="background:#111;width:88%;"></div>
+        <div class="ft-line" style="background:#111;width:48%;"></div>
+      </div>
+    </div>
+    <span class="filter-pill">Trắng đen</span>
+  </div>
+
+  <!-- Gốc -->
+  <div class="filter-chip inactive">
+    <div class="filter-thumb ft-original">
+      <div class="ft-lines">
+        <div class="ft-line" style="background:rgba(0,0,0,0.2);width:80%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.16);width:60%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.2);width:88%;"></div>
+        <div class="ft-line" style="background:rgba(0,0,0,0.13);width:48%;"></div>
+      </div>
+    </div>
+    <span class="filter-pill">Gốc</span>
+  </div>
+
+  <!-- Ảnh màu -->
+  <div class="filter-chip inactive">
+    <div class="filter-thumb ft-color">
+      <div class="ft-lines">
+        <div class="ft-line" style="background:rgba(20,100,80,0.5);width:80%;"></div>
+        <div class="ft-line" style="background:rgba(100,60,20,0.4);width:60%;"></div>
+        <div class="ft-line" style="background:rgba(20,80,100,0.45);width:88%;"></div>
+        <div class="ft-line" style="background:rgba(80,20,100,0.35);width:48%;"></div>
+      </div>
+    </div>
+    <span class="filter-pill">Ảnh màu</span>
+  </div>
+</div>
+
+<!-- Apply Button -->
+<div class="apply-area">
+  <div class="apply-btn">Áp dụng</div>
+</div>
+
+<!-- System Nav Bar -->
+<div class="system-nav">
+  <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M13 4l-6 6 6 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.8"/>
+  </svg>
+  <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <rect x="1" y="1" width="16" height="16" rx="3" stroke="white" stroke-width="1.8"/>
+  </svg>
+</div>
+
+</body>
+</html>

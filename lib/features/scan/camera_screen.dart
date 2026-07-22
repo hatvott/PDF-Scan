@@ -88,7 +88,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
 
         // Points HUD top-right
         Positioned(top: MediaQuery.of(context).padding.top + 52, right: 16,
-          child: const PointsHud(pageCost: 1)),
+          child: const PointsHud()),
 
         // Bottom area
         Positioned(

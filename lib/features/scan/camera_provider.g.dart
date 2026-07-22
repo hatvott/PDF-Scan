@@ -6,7 +6,7 @@ part of 'camera_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$cameraSessionHash() => r'35a20da3b37322e0a08ff8e87bc2c5ee542ab71f';
+String _$cameraSessionHash() => r'3623aeb0afc1a58d7a90558019c0663bda582fa7';
 
 /// See also [CameraSession].
 @ProviderFor(CameraSession)

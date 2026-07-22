@@ -6,7 +6,7 @@ part of 'crop_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$cropSessionHash() => r'8e0a4ee5eb702b56a785b73ddf2c74df951ebe62';
+String _$cropSessionHash() => r'e2675b628592af1f1f5a734d1c058e0580a7c7d4';
 
 /// See also [CropSession].
 @ProviderFor(CropSession)

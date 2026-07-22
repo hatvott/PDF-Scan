@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Nạp Điểm Scan — Free PDF Scanner</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 390px; height: 844px; overflow: hidden; position: relative;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: linear-gradient(165deg, #083D2E 0%, #0F6450 40%, #147D64 100%);
+    color: #fff;
+  }
+
+  /* Dynamic Island */
+  .di {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 126px; height: 37px; background: #000; border-radius: 20px;
+    z-index: 99; pointer-events: none;
+  }
+
+  /* Status bar */
+  .status-bar {
+    height: 59px; display: flex; align-items: flex-end;
+    padding: 0 20px 10px; justify-content: space-between;
+  }
+  .status-time { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+
+  /* Top Nav */
+  .nav-bar {
+    height: 44px; display: flex; align-items: center;
+    justify-content: space-between; padding: 0 16px;
+  }
+  .close-btn {
+    width: 32px; height: 32px; border-radius: 16px;
+    background: rgba(255,255,255,0.12);
+    display: flex; align-items: center; justify-content: center;
+    cursor: pointer;
+  }
+  .nav-title { font-size: 17px; font-weight: 600; color: #fff; letter-spacing: -0.3px; }
+
+  .content { padding: 12px 20px 0; }
+
+  /* Balance card */
+  .balance-card {
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 22px; padding: 18px 18px;
+    display: flex; align-items: center; gap: 14px;
+    margin-bottom: 22px;
+  }
+  .bc-icon { font-size: 36px; line-height: 1; flex-shrink: 0; }
+  .bc-right { flex: 1; }
+  .bc-label { font-size: 11px; font-weight: 600; color: rgba(255,255,255,0.5); text-transform: uppercase; letter-spacing: 0.07em; }
+  .bc-balance-row { display: flex; align-items: baseline; gap: 5px; margin-top: 3px; }
+  .bc-balance { font-size: 42px; font-weight: 800; color: #fff; letter-spacing: -2px; line-height: 1; }
+  .bc-unit { font-size: 16px; font-weight: 400; color: rgba(255,255,255,0.55); }
+  .bc-badges { display: flex; gap: 6px; margin-top: 8px; flex-wrap: wrap; }
+  .bc-badge {
+    font-size: 11px; font-weight: 500; color: rgba(255,255,255,0.88);
+    background: rgba(255,255,255,0.13); border-radius: 100px; padding: 3px 10px;
+  }
+
+  /* Section header */
+  .section-head {
+    font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.42);
+    text-transform: uppercase; letter-spacing: 0.09em; margin-bottom: 8px;
+  }
+
+  /* Earn cards */
+  .earn-cards { display: flex; flex-direction: column; gap: 9px; margin-bottom: 18px; }
+  .earn-card {
+    background: rgba(255,255,255,0.10);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 16px; padding: 14px 16px;
+    display: flex; align-items: center; gap: 12px;
+    cursor: pointer;
+  }
+  .earn-card.featured {
+    background: rgba(255,255,255,0.17);
+    border-color: rgba(255,255,255,0.27);
+  }
+  .ec-icon { font-size: 26px; flex-shrink: 0; }
+  .ec-body { flex: 1; }
+  .ec-title { font-size: 15px; font-weight: 600; color: #fff; letter-spacing: -0.2px; }
+  .ec-sub { font-size: 12px; color: rgba(255,255,255,0.58); margin-top: 2px; }
+  .ec-points {
+    display: flex; align-items: center; gap: 4px;
+    background: rgba(125,255,202,0.18); border: 1px solid rgba(125,255,202,0.28);
+    border-radius: 100px; padding: 6px 12px; flex-shrink: 0;
+  }
+  .ec-plus { font-size: 15px; font-weight: 800; color: #7DFFCA; letter-spacing: -0.3px; }
+  .ec-coin { font-size: 12px; }
+
+  /* Rules card */
+  .rules-card {
+    background: rgba(0,0,0,0.16);
+    border-radius: 14px; overflow: hidden;
+    margin-bottom: 16px;
+  }
+  .rule-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 10px 16px;
+  }
+  .rule-row + .rule-row { border-top: 1px solid rgba(255,255,255,0.07); }
+  .rule-left { display: flex; align-items: center; gap: 8px; }
+  .rule-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+  .dot-green { background: #7DFFCA; }
+  .dot-red { background: #FCA5A5; }
+  .rule-label { font-size: 13px; color: rgba(255,255,255,0.72); }
+  .rule-val { font-size: 13px; font-weight: 700; }
+  .val-positive { color: #7DFFCA; }
+  .val-negative { color: #FCA5A5; }
+
+  /* Promo banner */
+  .promo-banner {
+    background: rgba(255,255,255,0.08); border: 1px dashed rgba(255,255,255,0.22);
+    border-radius: 14px; padding: 12px 14px;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .promo-gift { font-size: 22px; flex-shrink: 0; }
+  .promo-text { font-size: 13px; color: rgba(255,255,255,0.82); line-height: 1.5; }
+  .promo-text strong { color: #fff; font-weight: 700; }
+
+  /* Home indicator */
+  .home-indicator {
+    position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%);
+    width: 134px; height: 5px; background: rgba(255,255,255,0.4);
+    border-radius: 10px;
+  }
+</style>
+</head>
+<body>
+
+<div class="di"></div>
+
+<!-- Status bar -->
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <div class="status-icons">
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="#fff"><path d="M1 9h3v3H1zm4-3h3v6H5zm4-3h3v9H9zm4-5h3v14h-3z" opacity=".95"/></svg>
+    <svg width="15" height="12" viewBox="0 0 15 12" fill="#fff"><path d="M7.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z"/><path d="M3.6 7.5a5.6 5.6 0 0 1 7.8 0l1.1-1.1a7.2 7.2 0 0 0-10 0l1.1 1.1z" fill-opacity=".8"/><path d="M.4 4.4a10 10 0 0 1 14.2 0l1.1-1.1C13.1 1 10.4 0 7.5 0 4.6 0 1.9 1 .4 3.3z" fill-opacity=".35"/></svg>
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="none"><rect x=".5" y=".5" width="21" height="11" rx="3.5" stroke="#fff" stroke-opacity=".35"/><rect x="2" y="2" width="16" height="8" rx="2" fill="#fff"/><path d="M23 4v4c1-.3 1.5-1.1 1.5-2S24 4.3 23 4z" fill="#fff" opacity=".4"/></svg>
+  </div>
+</div>
+
+<!-- Nav bar -->
+<div class="nav-bar">
+  <div class="close-btn">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M1.5 1.5l11 11M12.5 1.5l-11 11" stroke="#fff" stroke-width="1.8" stroke-linecap="round"/>
+    </svg>
+  </div>
+  <span class="nav-title">Điểm Scan</span>
+  <div style="width:32px"></div>
+</div>
+
+<!-- Content -->
+<div class="content">
+
+  <!-- Balance card -->
+  <div class="balance-card">
+    <span class="bc-icon">🪙</span>
+    <div class="bc-right">
+      <div class="bc-label">Điểm scan hiện tại</div>
+      <div class="bc-balance-row">
+        <span class="bc-balance">87</span>
+        <span class="bc-unit">điểm</span>
+      </div>
+      <div class="bc-badges">
+        <span class="bc-badge">✓ Miễn phí mãi</span>
+        <span class="bc-badge">✓ Không watermark</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Earn methods -->
+  <div class="section-head">Cách nạp điểm</div>
+  <div class="earn-cards">
+    <div class="earn-card">
+      <span class="ec-icon">📺</span>
+      <div class="ec-body">
+        <div class="ec-title">Xem quảng cáo</div>
+        <div class="ec-sub">Clip ngắn 15–30 giây</div>
+      </div>
+      <div class="ec-points">
+        <span class="ec-plus">+5</span>
+        <span class="ec-coin">🪙</span>
+      </div>
+    </div>
+
+    <div class="earn-card featured">
+      <span class="ec-icon">🎬</span>
+      <div class="ec-body">
+        <div class="ec-title">Xem video clip</div>
+        <div class="ec-sub">Nội dung 2–3 phút · Nạp nhiều nhất</div>
+      </div>
+      <div class="ec-points">
+        <span class="ec-plus">+30</span>
+        <span class="ec-coin">🪙</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Rules -->
+  <div class="section-head">Cách tính điểm</div>
+  <div class="rules-card">
+    <div class="rule-row">
+      <div class="rule-left"><div class="rule-dot dot-green"></div><span class="rule-label">Cài app lần đầu</span></div>
+      <span class="rule-val val-positive">+100 🪙</span>
+    </div>
+    <div class="rule-row">
+      <div class="rule-left"><div class="rule-dot dot-red"></div><span class="rule-label">Mỗi trang scan</span></div>
+      <span class="rule-val val-negative">−1 🪙</span>
+    </div>
+    <div class="rule-row">
+      <div class="rule-left"><div class="rule-dot dot-green"></div><span class="rule-label">Xem quảng cáo</span></div>
+      <span class="rule-val val-positive">+5 🪙</span>
+    </div>
+    <div class="rule-row">
+      <div class="rule-left"><div class="rule-dot dot-green"></div><span class="rule-label">Xem video clip</span></div>
+      <span class="rule-val val-positive">+30 🪙</span>
+    </div>
+  </div>
+
+  <!-- Promo -->
+  <div class="promo-banner">
+    <span class="promo-gift">🎁</span>
+    <span class="promo-text">Cài mới được tặng <strong>100 điểm</strong> — scan ngay 100 trang miễn phí, không cần xem quảng cáo</span>
+  </div>
+
+</div>
+
+<div class="home-indicator"></div>
+
+</body>
+</html>

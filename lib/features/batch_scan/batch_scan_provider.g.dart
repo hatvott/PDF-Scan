@@ -6,7 +6,7 @@ part of 'batch_scan_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$batchScanHash() => r'004ff1c807109317b96fa4a532aba682440fdb09';
+String _$batchScanHash() => r'cdc2a375570036de318e9dc452c98f4f7e7c097c';
 
 /// See also [BatchScan].
 @ProviderFor(BatchScan)

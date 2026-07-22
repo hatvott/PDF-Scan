@@ -6,7 +6,7 @@ part of 'export_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$exportSessionHash() => r'1d845375bbec5464a9ae107c7a62546f195a3702';
+String _$exportSessionHash() => r'c9c826841ddd8982acc94a50ee006edf05ab6038';
 
 /// See also [ExportSession].
 @ProviderFor(ExportSession)

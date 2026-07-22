@@ -1,0 +1,493 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Scan PDF — Giới thiệu (iOS)</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    width: 390px; height: 844px; overflow: hidden; position: relative;
+    background: #F2F2F7;
+    font-family: -apple-system, 'SF Pro Text', 'SF Pro Display', BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── Dynamic Island ── */
+  .dynamic-island {
+    position: absolute; top: 12px; left: 50%; transform: translateX(-50%);
+    width: 120px; height: 37px; background: #000000; border-radius: 50px;
+    z-index: 200; pointer-events: none;
+  }
+
+  /* ── Status Bar ── */
+  .status-bar {
+    position: relative; height: 59px; z-index: 100;
+    display: flex; align-items: flex-end; justify-content: space-between;
+    padding: 0 20px 10px;
+  }
+  .s-time {
+    font-size: 15px; font-weight: 600; color: #000000;
+    font-variant-numeric: tabular-nums; letter-spacing: -0.3px;
+  }
+  .s-icons { display: flex; align-items: center; gap: 6px; }
+
+  /* ── Skip button ── */
+  .skip-btn {
+    position: absolute; top: 68px; right: 20px; z-index: 110;
+    font-size: 17px; font-weight: 400; color: rgba(60,60,67,0.60);
+    padding: 4px 0; cursor: pointer; transition: opacity 0.2s;
+  }
+
+  /* ── Slides viewport ── */
+  .slides-viewport {
+    position: absolute; top: 59px; left: 0; right: 0; bottom: 130px;
+    overflow: hidden;
+  }
+  .slides-track {
+    display: flex; width: 300%; height: 100%;
+    transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .slide {
+    width: 390px; height: 100%;
+    display: flex; flex-direction: column;
+    flex-shrink: 0;
+  }
+
+  /* ── Illustration area ── */
+  .illus {
+    flex-shrink: 0; height: 300px;
+    display: flex; align-items: center; justify-content: center;
+    position: relative;
+  }
+  .illus-1 { background: linear-gradient(160deg, #EEF4F1 0%, #CCE8DC 100%); }
+  .illus-2 { background: linear-gradient(160deg, #F0F4EE 0%, #C9E5D8 100%); }
+  .illus-3 { background: linear-gradient(160deg, #092E22 0%, #0E5C49 55%, #147D64 100%); }
+
+  /* ── Slide text ── */
+  .slide-body {
+    flex: 1; padding: 20px 20px 0; display: flex; flex-direction: column; gap: 0;
+  }
+  .slide-tag {
+    font-size: 11px; font-weight: 600; color: #147D64;
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 7px;
+  }
+  .slide-title {
+    font-size: 28px; font-weight: 700; color: #000000;
+    line-height: 1.15; letter-spacing: -0.5px; margin-bottom: 10px;
+  }
+  .slide-desc {
+    font-size: 16px; font-weight: 400; color: rgba(60,60,67,0.70);
+    line-height: 1.55; margin-bottom: 14px;
+  }
+
+  /* ── Native Ad Card (iOS HIG style) ── */
+  .native-ad {
+    margin: 0 20px 0; flex-shrink: 0;
+    background: #FFFFFF; border-radius: 16px;
+    padding: 12px 14px; display: flex; align-items: center; gap: 12px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08), 0 0 0 0.5px rgba(60,60,67,0.08);
+    position: relative;
+  }
+  .ad-sponsored-badge {
+    position: absolute; top: 10px; right: 12px;
+    font-size: 11px; font-weight: 400; color: rgba(60,60,67,0.45);
+  }
+  .ad-app-icon {
+    width: 36px; height: 36px; border-radius: 9px;
+    background: #E0EEFF; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .ad-body { flex: 1; min-width: 0; padding-right: 48px; }
+  .ad-app-name { font-size: 13px; font-weight: 600; color: #000000; }
+  .ad-tagline { font-size: 12px; color: rgba(60,60,67,0.55); margin-top: 2px; }
+  .ad-try-btn {
+    font-size: 14px; font-weight: 600; color: #147D64;
+    padding: 7px 16px; background: rgba(20,125,100,0.10);
+    border-radius: 100px; white-space: nowrap; flex-shrink: 0; cursor: pointer;
+  }
+
+  /* ── Slide 3 — Points grid ── */
+  .pts-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 4px;
+  }
+  .pts-cell {
+    background: #FFFFFF; border-radius: 13px; padding: 14px 14px 13px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.07), 0 0 0 0.5px rgba(60,60,67,0.07);
+  }
+  .pts-cell-val {
+    font-size: 22px; font-weight: 700; color: #147D64; letter-spacing: -0.5px;
+    line-height: 1; margin-bottom: 4px;
+  }
+  .pts-cell-val.neg { color: rgba(60,60,67,0.60); }
+  .pts-cell-lbl { font-size: 12px; font-weight: 500; color: rgba(60,60,67,0.55); line-height: 1.3; }
+
+  /* ── Bottom area ── */
+  .bottom-area {
+    position: absolute; bottom: 0; left: 0; right: 0; height: 130px;
+    background: #F2F2F7;
+    display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 16px; padding: 0 20px 20px;
+  }
+
+  /* iOS pagination dots */
+  .dots { display: flex; align-items: center; justify-content: center; gap: 8px; }
+  .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: rgba(60,60,67,0.30); transition: all 0.28s cubic-bezier(0.34,1.56,0.64,1);
+  }
+  .dot.active { background: #147D64; transform: scale(1.15); }
+
+  /* iOS primary button */
+  .btn-row { display: flex; align-items: center; gap: 12px; width: 100%; }
+  .btn-back {
+    height: 52px; border-radius: 14px;
+    background: rgba(120,120,128,0.16); color: #000000;
+    font-size: 17px; font-weight: 600; border: none;
+    padding: 0 22px; cursor: pointer; white-space: nowrap; flex-shrink: 0;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .btn-primary {
+    height: 52px; border-radius: 14px; background: #147D64; color: #FFFFFF;
+    font-size: 17px; font-weight: 600; border: none; flex: 1;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    cursor: pointer; box-shadow: 0 4px 16px rgba(20,125,100,0.35);
+    transition: opacity 0.15s;
+  }
+  .btn-primary:active { opacity: 0.82; }
+
+  /* ── Phone mock illustration (Slide 1) ── */
+  .phone-mock {
+    width: 142px; height: 192px; border-radius: 18px;
+    background: #FFFFFF; box-shadow: 0 16px 48px rgba(0,0,0,0.18);
+    overflow: hidden; display: flex; flex-direction: column;
+    position: relative;
+  }
+  .pm-hdr { height: 26px; background: #147D64; display: flex; align-items: center; padding: 0 9px; gap: 5px; }
+  .pm-body { flex: 1; padding: 7px; display: flex; flex-direction: column; gap: 5px; }
+  .pm-page { border-radius: 4px; background: #F3F4F6; position: relative; overflow: hidden; }
+  .pm-ln { height: 2px; background: rgba(0,0,0,0.10); margin: 4px 6px; border-radius: 1px; }
+  .pm-ln.s { width: 62%; }
+  .scan-overlay-inner { position: absolute; inset: 0; background: rgba(20,125,100,0.06); }
+  .scan-beam { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent 0%, #147D64 40%, #1FA882 60%, transparent 100%); animation: beamMove 1.8s ease-in-out infinite; }
+  @keyframes beamMove { 0%,100% { top: 6px; opacity: 0; } 15%,85% { opacity: 1; } 50% { top: 44px; } }
+  .ck { position: absolute; width: 11px; height: 11px; border-color: #147D64; border-style: solid; }
+  .ck.tl { top: 3px; left: 3px; border-width: 2px 0 0 2px; border-radius: 2px 0 0 0; }
+  .ck.tr { top: 3px; right: 3px; border-width: 2px 2px 0 0; border-radius: 0 2px 0 0; }
+  .ck.bl { bottom: 3px; left: 3px; border-width: 0 0 2px 2px; border-radius: 0 0 0 2px; }
+  .ck.br { bottom: 3px; right: 3px; border-width: 0 2px 2px 0; border-radius: 0 0 2px 0; }
+  .float-badge {
+    position: absolute; bottom: 18px; right: -14px;
+    background: #FFFFFF; border-radius: 12px; padding: 7px 11px;
+    box-shadow: 0 4px 16px rgba(0,0,0,0.16); display: flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; color: #147D64; white-space: nowrap;
+  }
+
+  /* ── Before/After illustration (Slide 2) ── */
+  .ba-wrap { display: flex; align-items: center; gap: 10px; }
+  .ba-card {
+    width: 104px; height: 134px; border-radius: 11px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.20); overflow: hidden;
+    display: flex; flex-direction: column; position: relative;
+  }
+  .ba-hdr { height: 18px; display: flex; align-items: center; padding: 0 7px; }
+  .ba-content { flex: 1; padding: 5px 7px; display: flex; flex-direction: column; gap: 4px; }
+  .ba-ln { height: 2px; border-radius: 1px; }
+  .ba-badge {
+    position: absolute; top: 5px; left: 6px;
+    font-size: 8px; font-weight: 700; color: #FFFFFF;
+    padding: 2px 6px; border-radius: 100px;
+  }
+  .ba-arrow {
+    width: 30px; height: 30px; border-radius: 50%; background: #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.12); flex-shrink: 0;
+  }
+  .ai-badge {
+    position: absolute; top: 16px; right: 24px;
+    background: #FFFFFF; border-radius: 100px; padding: 6px 11px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.14);
+    display: flex; align-items: center; gap: 5px;
+    font-size: 11px; font-weight: 700; color: #D97706;
+  }
+
+  /* ── Points coin illustration (Slide 3) ── */
+  .coin-wrap { display: flex; flex-direction: column; align-items: center; gap: 14px; }
+  .coin {
+    width: 92px; height: 92px; border-radius: 50%;
+    background: linear-gradient(135deg, #1FA882 0%, #147D64 100%);
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: 0 14px 40px rgba(20,125,100,0.50), 0 0 0 6px rgba(20,125,100,0.12);
+  }
+  .coin-lbl { font-size: 32px; font-weight: 800; color: #FFFFFF; }
+  .coin-ribbon {
+    background: rgba(255,255,255,0.18); border-radius: 100px;
+    padding: 9px 22px; display: flex; align-items: center; gap: 10px;
+    border: 1px solid rgba(255,255,255,0.25);
+    backdrop-filter: blur(8px);
+  }
+  .cr-num { font-size: 28px; font-weight: 800; color: #FFFFFF; letter-spacing: -0.5px; }
+  .cr-lbl { font-size: 12px; color: rgba(255,255,255,0.70); line-height: 1.35; }
+</style>
+</head>
+<body>
+
+<div class="dynamic-island"></div>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="s-time">9:41</span>
+  <div class="s-icons">
+    <!-- Signal -->
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="none">
+      <rect x="0" y="8" width="3" height="4" rx="0.8" fill="#000"/>
+      <rect x="4.3" y="5.5" width="3" height="6.5" rx="0.8" fill="#000"/>
+      <rect x="8.6" y="2.5" width="3" height="9.5" rx="0.8" fill="#000"/>
+      <rect x="12.9" y="0" width="3" height="12" rx="0.8" fill="#000"/>
+    </svg>
+    <!-- WiFi -->
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="#000">
+      <circle cx="8" cy="10.5" r="1.4"/>
+      <path d="M5.3 7.9C6.2 7 7.05 6.6 8 6.6s1.8.4 2.7 1.3" stroke="#000" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M2.8 5.4C4.4 3.8 6.1 3 8 3s3.6.8 5.2 2.4" stroke="#000" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+      <path d="M0.4 2.9C2.5 0.8 5.1 -0.1 8 -0.1s5.5.9 7.6 3" stroke="#000" stroke-width="1.5" stroke-linecap="round" fill="none" opacity="0.4"/>
+    </svg>
+    <!-- Battery -->
+    <svg width="26" height="12" viewBox="0 0 26 12" fill="none">
+      <rect x="0.5" y="0.5" width="22" height="11" rx="3.5" stroke="#000" stroke-opacity="0.40"/>
+      <rect x="2" y="2" width="17" height="8" rx="2" fill="#000"/>
+      <path d="M24 4v4c1-.3 1.5-1.1 1.5-2S25 4.3 24 4z" fill="#000" opacity="0.4"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Skip -->
+<div class="skip-btn" id="skip-btn" onclick="goSlide(2)">Bỏ qua</div>
+
+<!-- Slides -->
+<div class="slides-viewport">
+  <div class="slides-track" id="slides-track">
+
+    <!-- ═══ SLIDE 1 ═══ -->
+    <div class="slide">
+      <div class="illus illus-1">
+        <div style="position:relative;">
+          <div class="phone-mock">
+            <div class="pm-hdr">
+              <svg width="10" height="12" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+              <span style="font-size:9px;font-weight:700;color:#fff;flex:1;">Scan PDF</span>
+              <div style="width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,0.2);display:flex;align-items:center;justify-content:center;">
+                <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/></svg>
+              </div>
+            </div>
+            <div class="pm-body">
+              <div class="pm-page" style="height:64px;">
+                <div class="pm-ln"></div><div class="pm-ln s"></div><div class="pm-ln"></div><div class="pm-ln s"></div>
+                <div class="scan-overlay-inner"></div>
+                <div class="scan-beam"></div>
+                <div class="ck tl"></div><div class="ck tr"></div><div class="ck bl"></div><div class="ck br"></div>
+              </div>
+              <div style="display:flex;gap:4px;">
+                <div class="pm-page" style="flex:1;height:36px;"></div>
+                <div class="pm-page" style="flex:1;height:36px;"></div>
+              </div>
+              <div style="background:#E8F5F0;border-radius:5px;padding:4px 7px;display:flex;align-items:center;gap:4px;">
+                <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#147D64" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+                <span style="font-size:8.5px;font-weight:700;color:#147D64;">Tài liệu đã nhận diện</span>
+              </div>
+            </div>
+          </div>
+          <div class="float-badge">
+            <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#147D64" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+            Không watermark
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="slide-tag">Tính năng cốt lõi</div>
+        <div class="slide-title">Scan PDF<br>miễn phí</div>
+        <div class="slide-desc">Camera AI tự nhận diện tài liệu — chụp tự động khi góc ổn định, xuất PDF sắc nét.</div>
+      </div>
+
+      <!-- Native Ad Slot — Slide 1 -->
+      <div class="native-ad" style="margin-top:auto;margin-bottom:14px;">
+        <span class="ad-sponsored-badge">Được tài trợ</span>
+        <div class="ad-app-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="ad-body">
+          <div class="ad-app-name">CloudPDF Pro — Chỉnh sửa PDF</div>
+          <div class="ad-tagline">Ký số, ghép trang, bảo mật PDF</div>
+        </div>
+        <div class="ad-try-btn">Dùng thử</div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 2 ═══ -->
+    <div class="slide">
+      <div class="illus illus-2">
+        <div style="position:relative;">
+          <div class="ba-wrap">
+            <div class="ba-card" style="background:#EDE9DC;">
+              <div class="ba-hdr" style="background:#8B8B8B;">
+                <span style="font-size:7px;color:rgba(255,255,255,0.7);font-weight:600;">gốc.jpg</span>
+              </div>
+              <div class="ba-content">
+                <div class="ba-ln" style="background:rgba(0,0,0,0.18);"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.13);width:72%;"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.16);"></div>
+                <div style="height:30px;background:rgba(0,0,0,0.07);border-radius:3px;margin-top:2px;"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.11);width:58%;"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.09);"></div>
+              </div>
+              <div class="ba-badge" style="background:rgba(0,0,0,0.45);">Trước</div>
+            </div>
+
+            <div class="ba-arrow">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#147D64" stroke-width="2.5" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+            </div>
+
+            <div class="ba-card" style="background:#FFFFFF;">
+              <div class="ba-hdr" style="background:#147D64;">
+                <span style="font-size:7px;color:rgba(255,255,255,0.9);font-weight:600;">ai-clean.pdf</span>
+              </div>
+              <div class="ba-content">
+                <div class="ba-ln" style="background:rgba(0,0,0,0.55);"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.40);width:72%;"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.50);"></div>
+                <div style="height:30px;background:#E8F5F0;border-radius:3px;margin-top:2px;"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.35);width:58%;"></div>
+                <div class="ba-ln" style="background:rgba(0,0,0,0.30);"></div>
+              </div>
+              <div class="ba-badge" style="background:#147D64;">Sau AI</div>
+            </div>
+          </div>
+          <div class="ai-badge">
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D97706" stroke-width="1.8" stroke-linecap="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3L12 3Z"/></svg>
+            AI tự động
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="slide-tag">AI Enhancement</div>
+        <div class="slide-title">AI làm đẹp<br>tài liệu</div>
+        <div class="slide-desc">Tăng tương phản, loại bỏ bóng và nền xấu — xuất PDF sắc nét, đọc được mọi thiết bị.</div>
+      </div>
+
+      <!-- Native Ad Slot — Slide 2 -->
+      <div class="native-ad" style="margin-top:auto;margin-bottom:14px;">
+        <span class="ad-sponsored-badge">Được tài trợ</span>
+        <div class="ad-app-icon" style="background:#F0FDF4;">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div class="ad-body">
+          <div class="ad-app-name">CloudPDF Pro — Chỉnh sửa PDF</div>
+          <div class="ad-tagline">Xác minh giấy tờ nhanh, bảo mật</div>
+        </div>
+        <div class="ad-try-btn">Dùng thử</div>
+      </div>
+    </div>
+
+    <!-- ═══ SLIDE 3 ═══ -->
+    <div class="slide">
+      <div class="illus illus-3">
+        <div class="coin-wrap">
+          <div class="coin"><span class="coin-lbl">đ</span></div>
+          <div class="coin-ribbon">
+            <span class="cr-num">100</span>
+            <div class="cr-lbl">điểm miễn phí<br>khi cài đặt</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="slide-body">
+        <div class="slide-tag">100% Miễn phí · Không watermark</div>
+        <div class="slide-title">Không đăng ký,<br>không giới hạn</div>
+        <div class="slide-desc">Scan bằng điểm tích lũy — nạp thêm bằng cách xem quảng cáo ngắn.</div>
+
+        <div class="pts-grid">
+          <div class="pts-cell">
+            <div class="pts-cell-val">+100đ</div>
+            <div class="pts-cell-lbl">Khởi đầu<br>khi cài app</div>
+          </div>
+          <div class="pts-cell">
+            <div class="pts-cell-val neg">−1đ</div>
+            <div class="pts-cell-lbl">Mỗi trang<br>được scan</div>
+          </div>
+          <div class="pts-cell">
+            <div class="pts-cell-val">+5đ</div>
+            <div class="pts-cell-lbl">Xem QC<br>30 giây</div>
+          </div>
+          <div class="pts-cell">
+            <div class="pts-cell-val">+30đ</div>
+            <div class="pts-cell-lbl">Xem video<br>2–3 phút</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /slides-track -->
+</div><!-- /slides-viewport -->
+
+<!-- ── Bottom Area ── -->
+<div class="bottom-area">
+  <div class="dots">
+    <div class="dot active" id="dot-0"></div>
+    <div class="dot" id="dot-1"></div>
+    <div class="dot" id="dot-2"></div>
+  </div>
+  <div class="btn-row" id="btn-row">
+    <!-- Slide 1: Skip left + Next right -->
+    <button class="btn-primary" id="btn-primary" onclick="nextSlide()" style="width:100%;">
+      Tiếp tục
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+  </div>
+</div>
+
+<!-- Home Indicator -->
+<div style="position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:134px;height:5px;background:rgba(0,0,0,0.25);border-radius:3px;z-index:300;"></div>
+
+<script>
+  var current = 0;
+  var total = 3;
+
+  function goSlide(idx) {
+    current = Math.max(0, Math.min(total - 1, idx));
+    document.getElementById('slides-track').style.transform = 'translateX(-' + (current * 390) + 'px)';
+    for (var i = 0; i < total; i++) {
+      document.getElementById('dot-' + i).classList.toggle('active', i === current);
+    }
+    var row = document.getElementById('btn-row');
+    var skip = document.getElementById('skip-btn');
+    if (current === 0) {
+      row.innerHTML = '<button class="btn-primary" id="btn-primary" onclick="nextSlide()" style="width:100%;">Tiếp tục <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>';
+      skip.style.opacity = '1';
+    } else if (current === 1) {
+      row.innerHTML = '<button class="btn-back" onclick="goSlide(0)">Quay lại</button><button class="btn-primary" id="btn-primary" onclick="nextSlide()">Tiếp tục <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button>';
+      skip.style.opacity = '1';
+    } else {
+      row.innerHTML = '<button class="btn-primary" id="btn-primary" onclick="nextSlide()" style="width:100%;font-size:18px;">Bắt đầu ›</button>';
+      skip.style.opacity = '0';
+    }
+  }
+
+  function nextSlide() {
+    if (current < total - 1) goSlide(current + 1);
+  }
+
+  // Touch swipe
+  var startX = 0;
+  var vp = document.querySelector('.slides-viewport');
+  vp.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; }, {passive:true});
+  vp.addEventListener('touchend', function(e){
+    var dx = e.changedTouches[0].clientX - startX;
+    if (dx < -40) nextSlide();
+    else if (dx > 40 && current > 0) goSlide(current - 1);
+  });
+</script>
+</body>
+</html>

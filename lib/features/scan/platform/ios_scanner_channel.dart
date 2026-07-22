@@ -1,7 +1,7 @@
 import 'package:flutter/services.dart';
 
 class IosScannerChannel {
-  static const _channel = MethodChannel('com.evotek.freepdfscanner/scanner');
+  static const _channel = MethodChannel('com.vhs.freepdfscanner/scanner');
 
   /// Calls the native VNDocumentCameraViewController via VisionKit.
   /// Returns a list of scanned image file paths.

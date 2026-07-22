@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Điểm Scan — Kiếm Điểm</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-font-smoothing: antialiased; }
+
+  body {
+    width: 390px;
+    height: 844px;
+    background: #F2F2F7;
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* ── Dynamic Island ── */
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 37px;
+    background: #000;
+    border-radius: 50px;
+    z-index: 100;
+  }
+
+  /* ── Status Bar ── */
+  .status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 59px;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: 8px;
+    padding-left: 20px;
+    padding-right: 20px;
+    z-index: 50;
+    background: #F2F2F7;
+  }
+
+  .status-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    line-height: 1;
+    flex: 1;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── Large Title Header ── */
+  .large-title-header {
+    position: absolute;
+    top: 59px;
+    left: 0;
+    right: 0;
+    height: 52px;
+    background: #F2F2F7;
+    display: flex;
+    align-items: flex-end;
+    padding: 0 20px 8px;
+    gap: 10px;
+    z-index: 40;
+  }
+
+  .large-title {
+    font-size: 34px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: -0.5px;
+    line-height: 1;
+  }
+
+  .title-badge {
+    background: #147D64;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 100px;
+    line-height: 1;
+    margin-bottom: 2px;
+    align-self: flex-end;
+  }
+
+  /* ── Scrollable Content ── */
+  .scroll-area {
+    position: absolute;
+    top: 111px;
+    left: 0;
+    right: 0;
+    bottom: 83px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background: #F2F2F7;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .scroll-area::-webkit-scrollbar { display: none; }
+
+  .content {
+    padding: 8px 16px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  /* ── Balance Glass Card ── */
+  .balance-card {
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid rgba(255, 255, 255, 0.50);
+    border-radius: 20px;
+    padding: 24px 20px 20px;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+  }
+
+  .balance-number {
+    font-size: 56px;
+    font-weight: 700;
+    color: #000;
+    letter-spacing: -2px;
+    line-height: 1;
+  }
+
+  .balance-label {
+    font-size: 15px;
+    color: rgba(60, 60, 67, 0.60);
+    margin-top: 4px;
+  }
+
+  .balance-footer-badge {
+    margin-top: 16px;
+    background: rgba(20, 125, 100, 0.10);
+    color: #147D64;
+    font-size: 13px;
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 100px;
+  }
+
+  /* ── Earn Option Cards ── */
+  .earn-card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    padding: 16px;
+  }
+
+  .earn-card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .earn-icon-wrap {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    background: #E8F5F0;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .earn-card-info {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  .earn-card-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #000;
+    line-height: 1.2;
+  }
+
+  .earn-card-subtitle {
+    font-size: 15px;
+    color: rgba(60, 60, 67, 0.60);
+  }
+
+  .earn-badge-neutral {
+    background: rgba(120, 120, 128, 0.16);
+    color: #000;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 100px;
+    padding: 4px 12px;
+    white-space: nowrap;
+  }
+
+  .earn-badge-highlight {
+    background: #E8F5F0;
+    color: #147D64;
+    font-size: 13px;
+    font-weight: 700;
+    border-radius: 100px;
+    padding: 4px 14px;
+    white-space: nowrap;
+  }
+
+  .btn-primary {
+    margin-top: 12px;
+    width: 100%;
+    height: 52px;
+    background: #147D64;
+    color: #fff;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: -0.2px;
+  }
+
+  /* ── Info Card / Grouped List ── */
+  .section-header {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(60, 60, 67, 0.60);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+    padding-left: 4px;
+  }
+
+  .info-card {
+    background: #fff;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    gap: 12px;
+    position: relative;
+  }
+
+  .info-row:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 56px;
+    right: 0;
+    height: 0.5px;
+    background: rgba(60, 60, 67, 0.15);
+  }
+
+  .info-icon-wrap {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+    background: #E8F5F0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .info-row-label {
+    flex: 1;
+    font-size: 15px;
+    font-weight: 400;
+    color: #000;
+  }
+
+  .info-row-value {
+    font-size: 15px;
+    color: rgba(60, 60, 67, 0.60);
+  }
+
+  /* ── Tab Bar ── */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 83px;
+    background: rgba(242, 242, 247, 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.60);
+    padding-bottom: 34px;
+    display: flex;
+    align-items: flex-start;
+    padding-top: 8px;
+    z-index: 90;
+  }
+
+  .tab-item {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+  }
+
+  .tab-label {
+    font-size: 10px;
+    font-weight: 500;
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  .tab-label.active { color: #147D64; }
+  .tab-label.inactive { color: rgba(60, 60, 67, 0.50); }
+
+  /* ── Scan FAB ── */
+  .scan-fab {
+    position: absolute;
+    bottom: 88px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #147D64;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(20, 125, 100, 0.35);
+    z-index: 95;
+    cursor: pointer;
+  }
+
+  /* ── Home Indicator ── */
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: 3px;
+    z-index: 100;
+  }
+</style>
+</head>
+<body>
+
+<!-- Dynamic Island -->
+<div class="dynamic-island"></div>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <div class="status-icons">
+    <!-- Signal -->
+    <svg width="17" height="12" viewBox="0 0 17 12" fill="none">
+      <rect x="0" y="6" width="3" height="6" rx="0.8" fill="#000"/>
+      <rect x="4.5" y="4" width="3" height="8" rx="0.8" fill="#000"/>
+      <rect x="9" y="2" width="3" height="10" rx="0.8" fill="#000"/>
+      <rect x="13.5" y="0" width="3" height="12" rx="0.8" fill="#000"/>
+    </svg>
+    <!-- WiFi -->
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+      <path d="M8 9.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5Z" fill="#000"/>
+      <path d="M8 6.5C9.5 6.5 10.85 7.1 11.85 8.1L13 6.95C11.7 5.65 9.95 4.85 8 4.85s-3.7.8-5 2.1L4.15 8.1C5.15 7.1 6.5 6.5 8 6.5Z" fill="#000"/>
+      <path d="M8 3.5C10.4 3.5 12.55 4.45 14.15 6.05L15.3 4.9C13.4 3 10.85 1.85 8 1.85S2.6 3 .7 4.9L1.85 6.05C3.45 4.45 5.6 3.5 8 3.5Z" fill="#000"/>
+    </svg>
+    <!-- Battery -->
+    <svg width="25" height="12" viewBox="0 0 25 12" fill="none">
+      <rect x="0.5" y="0.5" width="21" height="11" rx="3.5" stroke="#000" stroke-opacity="0.35"/>
+      <rect x="2" y="2" width="15" height="8" rx="2" fill="#000"/>
+      <path d="M23 4v4a2 2 0 0 0 0-4Z" fill="#000" fill-opacity="0.4"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Large Title Header -->
+<div class="large-title-header">
+  <span class="large-title">Điểm Scan</span>
+  <span class="title-badge">87đ</span>
+</div>
+
+<!-- Scrollable Content -->
+<div class="scroll-area">
+  <div class="content">
+
+    <!-- 1. Balance Glass Card -->
+    <div class="balance-card">
+      <div class="balance-number">87</div>
+      <div class="balance-label">điểm khả dụng</div>
+      <div class="balance-footer-badge">🎁 + 100 điểm tặng khi cài mới</div>
+    </div>
+
+    <!-- 2. Earn Option Card 1 — Xem quảng cáo -->
+    <div class="earn-card">
+      <div class="earn-card-top">
+        <div class="earn-icon-wrap">
+          <!-- Monitor/play icon -->
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="2" y="3" width="18" height="12" rx="2.5" stroke="#147D64" stroke-width="1.6" fill="none"/>
+            <path d="M8.5 14.5v3M13.5 14.5v3" stroke="#147D64" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M6 17.5h10" stroke="#147D64" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M9.5 7.5l4 2.5-4 2.5V7.5Z" fill="#147D64"/>
+          </svg>
+        </div>
+        <div class="earn-card-info">
+          <span class="earn-card-title">Xem quảng cáo</span>
+          <span class="earn-card-subtitle">30 giây</span>
+        </div>
+        <span class="earn-badge-neutral">+5 điểm</span>
+      </div>
+      <button class="btn-primary">Xem ngay</button>
+    </div>
+
+    <!-- 3. Earn Option Card 2 — Xem video clip -->
+    <div class="earn-card">
+      <div class="earn-card-top">
+        <div class="earn-icon-wrap">
+          <!-- Clapperboard/film icon -->
+          <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+            <rect x="2" y="6" width="18" height="13" rx="2.5" stroke="#147D64" stroke-width="1.6" fill="none"/>
+            <path d="M2 9h18" stroke="#147D64" stroke-width="1.6"/>
+            <path d="M7 6L5 3M12 6L10 3M17 6L15 3" stroke="#147D64" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M9.5 12.5l4 2.5-4 2.5v-5Z" fill="#147D64"/>
+          </svg>
+        </div>
+        <div class="earn-card-info">
+          <span class="earn-card-title">Xem video clip</span>
+          <span class="earn-card-subtitle">2–3 phút</span>
+        </div>
+        <span class="earn-badge-highlight">+30 điểm</span>
+      </div>
+      <button class="btn-primary">Xem ngay</button>
+    </div>
+
+    <!-- 4. Info Card — Grouped List -->
+    <div>
+      <div class="section-header">Điểm Scan</div>
+      <div class="info-card">
+
+        <!-- Row 1: +100 Điểm khi cài mới -->
+        <div class="info-row">
+          <div class="info-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <path d="M9 2a3 3 0 0 1 2.6 4.5H14a1 1 0 0 1 1 1V9h-6V2ZM9 2a3 3 0 0 0-2.6 4.5H4a1 1 0 0 0-1 1V9h6V2Z" stroke="#147D64" stroke-width="1.4" fill="none" stroke-linejoin="round"/>
+              <rect x="3" y="9" width="5.5" height="6" rx="1" stroke="#147D64" stroke-width="1.4" fill="none"/>
+              <rect x="9.5" y="9" width="5.5" height="6" rx="1" stroke="#147D64" stroke-width="1.4" fill="none"/>
+            </svg>
+          </div>
+          <span class="info-row-label">+100 Điểm khi cài mới</span>
+          <span class="info-row-value">Một lần</span>
+        </div>
+
+        <!-- Row 2: −1 Điểm mỗi trang scan -->
+        <div class="info-row">
+          <div class="info-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <circle cx="9" cy="9" r="6.5" stroke="#147D64" stroke-width="1.4"/>
+              <circle cx="9" cy="9" r="2.5" stroke="#147D64" stroke-width="1.4"/>
+              <path d="M9 2.5V1M9 17v-1.5M2.5 9H1M17 9h-1.5" stroke="#147D64" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="info-row-label">−1 Điểm mỗi trang scan</span>
+          <span class="info-row-value">Mỗi trang</span>
+        </div>
+
+        <!-- Row 3: +5 Điểm xem quảng cáo -->
+        <div class="info-row">
+          <div class="info-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="1.5" y="3.5" width="15" height="10" rx="2" stroke="#147D64" stroke-width="1.4" fill="none"/>
+              <path d="M6.5 16h5M9 13.5V16" stroke="#147D64" stroke-width="1.4" stroke-linecap="round"/>
+              <path d="M8 7l3.5 2L8 11V7Z" fill="#147D64"/>
+            </svg>
+          </div>
+          <span class="info-row-label">+5 Điểm xem quảng cáo</span>
+          <span class="info-row-value">Mỗi lần</span>
+        </div>
+
+        <!-- Row 4: +30 Điểm xem video clip (no separator) -->
+        <div class="info-row">
+          <div class="info-icon-wrap">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="2" y="4.5" width="11" height="9" rx="2" stroke="#147D64" stroke-width="1.4" fill="none"/>
+              <path d="M13 7.5l3-2v7l-3-2V7.5Z" stroke="#147D64" stroke-width="1.4" stroke-linejoin="round" fill="none"/>
+            </svg>
+          </div>
+          <span class="info-row-label">+30 Điểm xem video clip</span>
+          <span class="info-row-value">Mỗi lần</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Scan FAB -->
+<div class="scan-fab">
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+    <path d="M5 9V6.5A1.5 1.5 0 0 1 6.5 5H9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17 5h2.5A1.5 1.5 0 0 1 21 6.5V9" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M21 17v2.5A1.5 1.5 0 0 1 19.5 21H17" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M9 21H6.5A1.5 1.5 0 0 1 5 19.5V17" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="13" cy="13" r="3.5" stroke="#fff" stroke-width="2"/>
+    <circle cx="13" cy="13" r="1" fill="#fff"/>
+  </svg>
+</div>
+
+<!-- Tab Bar -->
+<div class="tab-bar">
+
+  <!-- Home -->
+  <div class="tab-item">
+    <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
+      <path d="M4 10.5L12.5 3.5L21 10.5V21a1 1 0 0 1-1 1H16v-6h-7v6H5a1 1 0 0 1-1-1V10.5Z" stroke="rgba(60,60,67,0.30)" stroke-width="1.7" fill="none" stroke-linejoin="round"/>
+    </svg>
+    <span class="tab-label inactive">Home</span>
+  </div>
+
+  <!-- Library -->
+  <div class="tab-item">
+    <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
+      <rect x="4" y="4" width="7" height="9" rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.7" fill="none"/>
+      <rect x="14" y="4" width="7" height="5" rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.7" fill="none"/>
+      <rect x="14" y="12" width="7" height="9" rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.7" fill="none"/>
+      <rect x="4" y="16" width="7" height="5" rx="1.5" stroke="rgba(60,60,67,0.30)" stroke-width="1.7" fill="none"/>
+    </svg>
+    <span class="tab-label inactive">Library</span>
+  </div>
+
+  <!-- Points — ACTIVE -->
+  <div class="tab-item">
+    <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
+      <circle cx="12.5" cy="12.5" r="9" fill="#147D64"/>
+      <text x="12.5" y="17" text-anchor="middle" font-size="12" font-weight="700" font-family="-apple-system, system-ui" fill="#fff">đ</text>
+    </svg>
+    <span class="tab-label active">Points</span>
+  </div>
+
+  <!-- Settings -->
+  <div class="tab-item">
+    <svg width="25" height="25" viewBox="0 0 25 25" fill="none">
+      <circle cx="12.5" cy="12.5" r="3" stroke="rgba(60,60,67,0.30)" stroke-width="1.7" fill="none"/>
+      <path d="M12.5 3.5v2M12.5 19.5v2M3.5 12.5h2M19.5 12.5h2M6.1 6.1l1.4 1.4M17.5 17.5l1.4 1.4M6.1 18.9l1.4-1.4M17.5 7.5l1.4-1.4" stroke="rgba(60,60,67,0.30)" stroke-width="1.7" stroke-linecap="round"/>
+    </svg>
+    <span class="tab-label inactive">Settings</span>
+  </div>
+
+</div>
+
+<!-- Home Indicator -->
+<div class="home-indicator"></div>
+
+</body>
+</html>

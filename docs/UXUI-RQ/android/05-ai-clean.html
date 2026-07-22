@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=412, initial-scale=1.0">
+<title>Free PDF Scanner — AI Làm đẹp</title>
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;700&family=Roboto:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    width: 412px; height: 892px; overflow: hidden; position: relative;
+    font-family: 'Google Sans', 'Roboto', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #0F1117;
+    color: rgba(255,255,255,0.87);
+  }
+
+  /* Status Bar */
+  .status-bar {
+    height: 28px; background: #0F1117;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 20px;
+  }
+  .status-time { font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.87); font-family: 'Roboto', sans-serif; }
+  .status-icons { display: flex; align-items: center; gap: 6px; }
+
+  /* Top App Bar */
+  .top-app-bar {
+    height: 56px; background: #1C2128;
+    display: flex; align-items: center; padding: 0 8px; gap: 4px;
+  }
+  .tab-back {
+    width: 48px; height: 48px; border-radius: 24px;
+    display: flex; align-items: center; justify-content: center; cursor: pointer;
+    flex-shrink: 0;
+  }
+  .tab-title {
+    flex: 1;
+    font-size: 20px; font-weight: 500; color: rgba(255,255,255,0.87);
+    font-family: 'Google Sans', sans-serif;
+    padding-left: 4px;
+  }
+  .tab-status {
+    display: flex; align-items: center; gap: 6px;
+    padding: 0 12px;
+    font-size: 13px; font-weight: 500; color: #1FA882;
+    font-family: 'Roboto', sans-serif;
+    flex-shrink: 0;
+  }
+
+  /* Split preview area */
+  .split-area {
+    position: relative;
+    margin: 20px 16px 0;
+    height: 330px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.5);
+    display: flex;
+  }
+
+  /* Before half */
+  .split-before {
+    flex: 1;
+    background: #F0EDD6;
+    position: relative;
+    overflow: hidden;
+  }
+  .split-after {
+    flex: 1;
+    background: #FDFCFB;
+    position: relative;
+    overflow: hidden;
+  }
+
+  /* Document lines inside split halves */
+  .doc-lines {
+    padding: 14px 10px 0;
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .d-heading {
+    height: 8px; border-radius: 2px; margin-bottom: 8px;
+    width: 55%;
+  }
+  .d-line { height: 2px; border-radius: 1px; }
+
+  /* Before: yellowed, soft lines */
+  .split-before .d-heading { background: rgba(0,0,0,0.18); }
+  .split-before .d-line { background: rgba(0,0,0,0.14); }
+  .split-before .d-line.m { width: 68%; background: rgba(0,0,0,0.11); }
+  .split-before .d-line.s { width: 46%; background: rgba(0,0,0,0.09); }
+  .split-before .d-line.l { width: 88%; }
+
+  /* After: crisp white paper, sharp dark lines */
+  .split-after .d-heading { background: rgba(0,0,0,0.75); }
+  .split-after .d-line { background: rgba(0,0,0,0.72); }
+  .split-after .d-line.m { width: 68%; background: rgba(0,0,0,0.65); }
+  .split-after .d-line.s { width: 46%; background: rgba(0,0,0,0.6); }
+  .split-after .d-line.l { width: 88%; }
+
+  /* Split divider */
+  .split-divider {
+    position: absolute; top: 0; bottom: 0;
+    left: 50%; transform: translateX(-50%);
+    width: 2px; background: rgba(255,255,255,0.9);
+    z-index: 10;
+  }
+  .split-handle {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    width: 28px; height: 28px;
+    background: white; border-radius: 50%;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.4);
+    display: flex; align-items: center; justify-content: center;
+    z-index: 11;
+  }
+
+  /* Labels overlaid */
+  .split-label {
+    position: absolute; top: 10px;
+    font-size: 10px; font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    letter-spacing: 0.8px;
+    padding: 3px 8px; border-radius: 100px;
+    background: rgba(0,0,0,0.45); color: white;
+  }
+  .split-label.before { left: 8px; }
+  .split-label.after { right: 8px; }
+
+  /* Quality selector */
+  .quality-section {
+    margin: 16px 16px 0;
+  }
+  .quality-label {
+    font-size: 12px; font-weight: 500; color: rgba(255,255,255,0.45);
+    font-family: 'Roboto', sans-serif;
+    margin-bottom: 10px;
+    letter-spacing: 0.3px;
+  }
+  .quality-chips {
+    display: flex; gap: 8px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 100px;
+    padding: 4px;
+  }
+  .quality-chip {
+    flex: 1; height: 34px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 100px;
+    font-size: 13px; font-weight: 500;
+    font-family: 'Roboto', sans-serif;
+    cursor: pointer;
+  }
+  .quality-chip.active {
+    background: #1FA882; color: #002114;
+  }
+  .quality-chip.inactive {
+    color: rgba(255,255,255,0.55);
+  }
+
+  /* Processing progress bar */
+  .progress-section {
+    margin: 14px 16px 0;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .progress-label {
+    font-size: 13px; font-weight: 400;
+    color: rgba(255,255,255,0.6);
+    font-family: 'Roboto', sans-serif;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .progress-bar-track {
+    height: 4px; background: rgba(255,255,255,0.1);
+    border-radius: 2px; overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%; width: 72%; background: #1FA882;
+    border-radius: 2px;
+    animation: none;
+  }
+
+  /* Bottom action area */
+  .bottom-actions {
+    position: absolute;
+    bottom: 48px; left: 0; right: 0;
+    padding: 12px 16px 16px;
+    background: #1C2128;
+    border-top: 1px solid rgba(255,255,255,0.08);
+    display: flex; gap: 10px;
+  }
+  .btn-outlined {
+    flex: 1; height: 52px;
+    border: 1.5px solid rgba(255,255,255,0.25);
+    border-radius: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+    color: rgba(255,255,255,0.87);
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-filled {
+    flex: 1; height: 52px;
+    background: #147D64; color: white;
+    border-radius: 100px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 500;
+    font-family: 'Google Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+
+  /* System Nav */
+  .system-nav {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    height: 48px; background: #0F1117;
+    display: flex; align-items: center; justify-content: center; gap: 72px;
+  }
+  .nav-icon { opacity: 0.7; }
+
+  /* Sparkle animation dot */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+  .dot-1 { animation: pulse 1.2s 0s infinite; }
+  .dot-2 { animation: pulse 1.2s 0.4s infinite; }
+  .dot-3 { animation: pulse 1.2s 0.8s infinite; }
+</style>
+</head>
+<body>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <div class="status-icons">
+    <svg width="16" height="11" viewBox="0 0 16 11" fill="white"><rect x="0" y="6" width="2.5" height="5" rx=".8"/><rect x="3.8" y="4" width="2.5" height="7" rx=".8"/><rect x="7.6" y="2" width="2.5" height="9" rx=".8"/><rect x="11.4" y="0" width="2.5" height="11" rx=".8" opacity=".35"/></svg>
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="white"><circle cx="8" cy="10.5" r="1.5"/><path d="M4.2 7.2C5.3 6.1 6.6 5.5 8 5.5s2.7.6 3.8 1.7l1.4-1.4C11.6 4.2 9.9 3.5 8 3.5s-3.6.7-5.2 2.3l1.4 1.4z" fill-opacity=".8"/><path d="M1 4C3 2 5.4 1 8 1s5 1 7 3l1.4-1.4C14.1.6 11.2-.3 8-.3S1.9.6-.4 2.6L1 4z" fill-opacity=".35"/></svg>
+    <svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3.5" stroke="white" stroke-opacity=".5"/><rect x="2" y="2" width="17" height="8" rx="2" fill="white"/><path d="M24 4v4c1-.3 1.5-1.1 1.5-2S25 4.3 24 4z" fill="white" opacity=".4"/></svg>
+  </div>
+</div>
+
+<!-- Top App Bar -->
+<div class="top-app-bar">
+  <div class="tab-back">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+      <path d="M15 6l-6 6 6 6" stroke="rgba(255,255,255,0.87)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+  <div class="tab-title">AI Làm đẹp</div>
+  <div class="tab-status">
+    <!-- AI sparkle icon -->
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <path d="M8 2v2M8 12v2M2 8h2M12 8h2M3.5 3.5l1.4 1.4M11.1 11.1l1.4 1.4M3.5 12.5l1.4-1.4M11.1 4.9l1.4-1.4" stroke="#1FA882" stroke-width="1.4" stroke-linecap="round"/>
+    </svg>
+    Hoàn tất
+  </div>
+</div>
+
+<!-- Split Before/After Preview -->
+<div class="split-area">
+  <!-- Before -->
+  <div class="split-before">
+    <div class="doc-lines">
+      <div class="d-heading"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+      <div class="d-line l"></div>
+      <div class="d-line s"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+      <div class="d-line l"></div>
+      <div class="d-line s"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+      <div class="d-line l"></div>
+      <div class="d-line s"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+    </div>
+    <div class="split-label before">TRƯỚC</div>
+  </div>
+
+  <!-- After -->
+  <div class="split-after">
+    <div class="doc-lines">
+      <div class="d-heading"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+      <div class="d-line l"></div>
+      <div class="d-line s"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+      <div class="d-line l"></div>
+      <div class="d-line s"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+      <div class="d-line l"></div>
+      <div class="d-line s"></div>
+      <div class="d-line l"></div>
+      <div class="d-line m"></div>
+    </div>
+    <div class="split-label after">SAU</div>
+  </div>
+
+  <!-- Divider with handle -->
+  <div class="split-divider"></div>
+  <div class="split-handle">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M5 3l-3 4 3 4" stroke="#555" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M9 3l3 4-3 4" stroke="#555" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Progress indicator -->
+<div class="progress-section">
+  <div class="progress-label">
+    <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+      <path d="M7 1v2M7 11v2M1 7h2M11 7h2M2.5 2.5l1.4 1.4M10.1 10.1l1.4 1.4M2.5 11.5l1.4-1.4M10.1 3.9l1.4-1.4" stroke="#1FA882" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    AI đã xử lý xong · 72% cải thiện
+  </div>
+  <div class="progress-bar-track">
+    <div class="progress-bar-fill"></div>
+  </div>
+</div>
+
+<!-- Quality Selector -->
+<div class="quality-section">
+  <div class="quality-label">Chất lượng xử lý</div>
+  <div class="quality-chips">
+    <div class="quality-chip inactive">Nhanh</div>
+    <div class="quality-chip active">Cân bằng</div>
+    <div class="quality-chip inactive">Tốt nhất</div>
+  </div>
+</div>
+
+<!-- Bottom Actions -->
+<div class="bottom-actions">
+  <div class="btn-outlined">Giữ bản gốc</div>
+  <div class="btn-filled">
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none" style="margin-right:6px;">
+      <path d="M8 1v2M8 11v2M1 8h2M11 8h2M2.5 2.5l1.4 1.4M10.1 10.1l1.4 1.4M2.5 11.5l1.4-1.4M10.1 3.9l1.4-1.4" stroke="white" stroke-width="1.2" stroke-linecap="round"/>
+    </svg>
+    Lưu bản AI
+  </div>
+</div>
+
+<!-- System Nav Bar -->
+<div class="system-nav">
+  <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <path d="M13 4l-6 6 6 6" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <svg class="nav-icon" width="20" height="20" viewBox="0 0 20 20" fill="none">
+    <circle cx="10" cy="10" r="8" stroke="white" stroke-width="1.8"/>
+  </svg>
+  <svg class="nav-icon" width="18" height="18" viewBox="0 0 18 18" fill="none">
+    <rect x="1" y="1" width="16" height="16" rx="3" stroke="white" stroke-width="1.8"/>
+  </svg>
+</div>
+
+</body>
+</html>

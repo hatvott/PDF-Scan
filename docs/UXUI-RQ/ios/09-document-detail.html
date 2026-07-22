@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1.0">
+<title>Chi tiết tài liệu</title>
+<style>
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    width: 390px;
+    height: 844px;
+    position: relative;
+    overflow: hidden;
+    background: #F2F2F7;
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
+  }
+
+  /* ── Dynamic Island ── */
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 37px;
+    background: #000;
+    border-radius: 50px;
+    z-index: 100;
+  }
+
+  /* ── Status Bar ── */
+  .status-bar {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 59px;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 20px 10px;
+    z-index: 90;
+  }
+
+  .status-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    letter-spacing: -0.3px;
+    line-height: 1;
+  }
+
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* ── Nav Bar ── */
+  .nav-bar {
+    position: absolute;
+    top: 59px;
+    left: 0;
+    right: 0;
+    height: 44px;
+    background: rgba(242, 242, 247, 0.85);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-bottom: 0.5px solid rgba(60, 60, 67, 0.20);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    z-index: 80;
+  }
+
+  .nav-back {
+    display: flex;
+    align-items: center;
+    gap: 3px;
+    color: #147D64;
+    font-size: 17px;
+    cursor: pointer;
+    min-width: 100px;
+    flex-shrink: 0;
+  }
+
+  .nav-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #000;
+    text-align: center;
+    flex: 1;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    padding: 0 8px;
+  }
+
+  .nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    min-width: 100px;
+    justify-content: flex-end;
+    flex-shrink: 0;
+  }
+
+  .nav-action-btn {
+    color: #147D64;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ── Content Area ── */
+  .content-area {
+    position: absolute;
+    top: 103px;
+    left: 0;
+    right: 0;
+    bottom: 83px;
+    overflow-y: auto;
+    /* leave room for bottom actions bar (72px) above tab bar */
+    padding-bottom: 76px;
+  }
+
+  .content-area::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* ── PDF Preview ── */
+  .pdf-preview {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 16px;
+  }
+
+  .pdf-card {
+    width: 220px;
+    height: 286px;
+    background: #FFFFFF;
+    border-radius: 4px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    border: 0.5px solid rgba(60, 60, 67, 0.10);
+    overflow: hidden;
+    padding: 14px 12px 12px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* receipt mockup lines */
+  .rcp-logo {
+    width: 56px;
+    height: 8px;
+    background: #147D64;
+    border-radius: 2px;
+    margin: 0 auto 5px;
+  }
+
+  .rcp-sub {
+    width: 80px;
+    height: 4px;
+    background: rgba(60,60,67,0.14);
+    border-radius: 2px;
+    margin: 0 auto 3px;
+  }
+
+  .rcp-sub-sm {
+    width: 60px;
+    height: 4px;
+    background: rgba(60,60,67,0.10);
+    border-radius: 2px;
+    margin: 0 auto;
+  }
+
+  .rcp-divider {
+    width: 100%;
+    height: 0.5px;
+    background: rgba(60,60,67,0.18);
+    margin: 7px 0;
+    flex-shrink: 0;
+  }
+
+  .rcp-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+  }
+
+  .rcp-lbl {
+    height: 4px;
+    background: rgba(60,60,67,0.15);
+    border-radius: 2px;
+  }
+
+  .rcp-val {
+    height: 4px;
+    background: rgba(60,60,67,0.22);
+    border-radius: 2px;
+  }
+
+  .rcp-total-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 2px;
+  }
+
+  .rcp-total-lbl {
+    width: 50px;
+    height: 6px;
+    background: rgba(60,60,67,0.28);
+    border-radius: 2px;
+  }
+
+  .rcp-total-val {
+    width: 50px;
+    height: 6px;
+    background: #147D64;
+    border-radius: 2px;
+    opacity: 0.65;
+  }
+
+  .rcp-barcode {
+    margin-top: auto;
+    display: flex;
+    gap: 2px;
+    justify-content: center;
+    align-items: flex-end;
+    padding-top: 8px;
+  }
+
+  .rcp-bar {
+    background: rgba(60,60,67,0.38);
+    border-radius: 1px;
+  }
+
+  .rcp-footer {
+    width: 90px;
+    height: 4px;
+    background: rgba(60,60,67,0.09);
+    border-radius: 2px;
+    margin: 6px auto 0;
+  }
+
+  .pdf-page-label {
+    margin-top: 8px;
+    font-size: 13px;
+    color: rgba(60, 60, 67, 0.60);
+    text-align: center;
+    line-height: 1;
+  }
+
+  /* ── Thumbnail Strip ── */
+  .thumbnail-strip {
+    display: flex;
+    flex-direction: row;
+    gap: 8px;
+    margin-top: 12px;
+    padding: 0 16px;
+    justify-content: center;
+  }
+
+  .thumb-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .thumb-page {
+    width: 52px;
+    height: 68px;
+    border-radius: 6px;
+    background: #FFFFFF;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+    padding: 5px 4px 4px;
+    gap: 3px;
+  }
+
+  .thumb-page.active {
+    border: 2px solid #147D64;
+  }
+
+  .thumb-page.inactive {
+    border: 0.5px solid rgba(60, 60, 67, 0.12);
+  }
+
+  .tl {
+    height: 3px;
+    border-radius: 1px;
+    background: rgba(60,60,67,0.15);
+    flex-shrink: 0;
+  }
+  .tl-g { background: rgba(20,125,100,0.38); }
+  .tl-f { width: 100%; }
+  .tl-m { width: 82%; }
+  .tl-s { width: 65%; }
+  .tl-xs { width: 48%; }
+
+  .thumb-num {
+    font-size: 11px;
+    color: rgba(60, 60, 67, 0.50);
+    text-align: center;
+    line-height: 1;
+  }
+
+  /* ── File Info Section ── */
+  .file-info-section {
+    margin: 16px 16px 0;
+  }
+
+  .section-header {
+    font-size: 13px;
+    font-weight: 400;
+    color: rgba(60, 60, 67, 0.60);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    margin-bottom: 6px;
+    padding-left: 16px;
+  }
+
+  .info-group {
+    background: #FFFFFF;
+    border-radius: 13px;
+    overflow: hidden;
+  }
+
+  .info-row {
+    display: flex;
+    align-items: center;
+    height: 56px;
+    padding: 0 16px;
+    position: relative;
+  }
+
+  .info-row:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 16px;
+    right: 0;
+    height: 0.5px;
+    background: rgba(60, 60, 67, 0.29);
+  }
+
+  .info-label {
+    font-size: 17px;
+    color: #000;
+    flex: 1;
+    flex-shrink: 0;
+  }
+
+  .info-value {
+    font-size: 17px;
+    color: rgba(60, 60, 67, 0.60);
+    text-align: right;
+    max-width: 190px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    flex-shrink: 1;
+  }
+
+  .info-value-green {
+    font-size: 18px;
+    color: #30D158;
+    font-weight: 600;
+  }
+
+  /* ── Bottom Actions ── */
+  .bottom-actions {
+    position: absolute;
+    bottom: 83px;
+    left: 0;
+    right: 0;
+    background: #FFFFFF;
+    border-top: 0.5px solid rgba(60, 60, 67, 0.20);
+    padding: 12px 16px;
+    display: flex;
+    gap: 10px;
+    z-index: 70;
+  }
+
+  .btn {
+    flex: 1;
+    height: 52px;
+    border: none;
+    border-radius: 14px;
+    font-size: 17px;
+    font-weight: 600;
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .btn-secondary {
+    background: rgba(120, 120, 128, 0.16);
+    color: #000;
+  }
+
+  .btn-primary {
+    background: #147D64;
+    color: #FFFFFF;
+  }
+
+  /* ── Tab Bar ── */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 83px;
+    background: rgba(242, 242, 247, 0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 0.5px solid rgba(255, 255, 255, 0.60);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding-top: 8px;
+    padding-bottom: 34px;
+    z-index: 80;
+  }
+
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    cursor: pointer;
+    min-width: 56px;
+  }
+
+  .tab-label {
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1;
+  }
+
+  .tab-item.active .tab-label  { color: #147D64; }
+  .tab-item.inactive .tab-label { color: rgba(60,60,67,0.50); }
+
+  /* ── Scan FAB ── */
+  .scan-fab {
+    position: absolute;
+    bottom: 88px;
+    right: 20px;
+    width: 60px;
+    height: 60px;
+    background: #147D64;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 18px rgba(20,125,100,0.40);
+    cursor: pointer;
+    z-index: 85;
+  }
+
+  /* ── Home Indicator ── */
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 3px;
+    z-index: 90;
+  }
+</style>
+</head>
+<body>
+
+  <!-- Dynamic Island -->
+  <div class="dynamic-island"></div>
+
+  <!-- Status Bar -->
+  <div class="status-bar">
+    <span class="status-time">9:41</span>
+    <div class="status-icons">
+      <!-- Cellular signal bars -->
+      <svg width="17" height="12" viewBox="0 0 17 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0"   y="7"   width="3" height="5"  rx="0.8" fill="#000"/>
+        <rect x="4.5" y="5"   width="3" height="7"  rx="0.8" fill="#000"/>
+        <rect x="9"   y="2.5" width="3" height="9.5" rx="0.8" fill="#000"/>
+        <rect x="13.5" y="0"  width="3" height="12" rx="0.8" fill="#000"/>
+      </svg>
+      <!-- Wi-Fi -->
+      <svg width="16" height="12" viewBox="0 0 16 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="8" cy="11" r="1.3" fill="#000"/>
+        <path d="M4.6 7.8C5.6 6.9 6.75 6.4 8 6.4C9.25 6.4 10.4 6.9 11.4 7.8" stroke="#000" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <path d="M2 5.2C3.6 3.7 5.7 2.8 8 2.8C10.3 2.8 12.4 3.7 14 5.2" stroke="#000" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+        <path d="M0 2.4C2.1 0.9 4.95 0 8 0C11.05 0 13.9 0.9 16 2.4" stroke="#000" stroke-width="1.4" stroke-linecap="round" fill="none"/>
+      </svg>
+      <!-- Battery -->
+      <svg width="26" height="13" viewBox="0 0 26 13" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="#000" stroke-opacity="0.35"/>
+        <rect x="2"   y="2"   width="18" height="9"  rx="2"   fill="#000"/>
+        <path d="M24 4.5V8.5C24.9 8.1 25.5 7.1 25.5 6.5C25.5 5.9 24.9 4.9 24 4.5Z" fill="#000" fill-opacity="0.38"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- Nav Bar -->
+  <div class="nav-bar">
+    <div class="nav-back">
+      <svg width="10" height="17" viewBox="0 0 10 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M8.5 1.5L1.5 8.5L8.5 15.5" stroke="#147D64" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      <span>Thư viện</span>
+    </div>
+    <div class="nav-title">Hóa_đơn_2026-06-27</div>
+    <div class="nav-actions">
+      <!-- Share -->
+      <div class="nav-action-btn" title="Chia sẻ">
+        <svg width="20" height="22" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 14V1M10 1L6 5M10 1L14 5" stroke="#147D64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M1 11V19C1 20.1 1.9 21 3 21H17C18.1 21 19 20.1 19 19V11" stroke="#147D64" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <!-- Trash -->
+      <div class="nav-action-btn" title="Xóa">
+        <svg width="18" height="22" viewBox="0 0 18 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 5H17" stroke="#147D64" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M6 5V3C6 2.45 6.45 2 7 2H11C11.55 2 12 2.45 12 3V5" stroke="#147D64" stroke-width="1.8" stroke-linecap="round"/>
+          <path d="M15.5 5L14.7 19.1C14.63 19.61 14.19 20 13.67 20H4.33C3.81 20 3.37 19.61 3.3 19.1L2.5 5" stroke="#147D64" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M7 9V16M11 9V16" stroke="#147D64" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <!-- Content Area -->
+  <div class="content-area">
+
+    <!-- 1. PDF Preview -->
+    <div class="pdf-preview">
+      <div class="pdf-card">
+        <!-- Header: store logo + address lines -->
+        <div style="text-align:center;margin-bottom:2px;">
+          <div class="rcp-logo"></div>
+          <div class="rcp-sub" style="margin-top:5px;"></div>
+          <div class="rcp-sub-sm" style="margin-top:3px;"></div>
+        </div>
+
+        <div class="rcp-divider"></div>
+
+        <!-- Meta rows -->
+        <div class="rcp-row">
+          <div class="rcp-lbl" style="width:62px;"></div>
+          <div class="rcp-val" style="width:44px;"></div>
+        </div>
+        <div class="rcp-row">
+          <div class="rcp-lbl" style="width:50px;"></div>
+          <div class="rcp-val" style="width:60px;"></div>
+        </div>
+        <div class="rcp-row">
+          <div class="rcp-lbl" style="width:72px;"></div>
+          <div class="rcp-val" style="width:32px;"></div>
+        </div>
+
+        <div class="rcp-divider"></div>
+
+        <!-- Line items -->
+        <div class="rcp-row">
+          <div class="rcp-lbl" style="width:80px;"></div>
+          <div class="rcp-val" style="width:38px;"></div>
+        </div>
+        <div class="rcp-row">
+          <div class="rcp-lbl" style="width:66px;"></div>
+          <div class="rcp-val" style="width:42px;"></div>
+        </div>
+        <div class="rcp-row">
+          <div class="rcp-lbl" style="width:74px;"></div>
+          <div class="rcp-val" style="width:36px;"></div>
+        </div>
+        <div class="rcp-row">
+          <div class="rcp-lbl" style="width:55px;"></div>
+          <div class="rcp-val" style="width:48px;"></div>
+        </div>
+
+        <div class="rcp-divider"></div>
+
+        <!-- Total -->
+        <div class="rcp-total-row">
+          <div class="rcp-total-lbl"></div>
+          <div class="rcp-total-val"></div>
+        </div>
+
+        <!-- Barcode -->
+        <div class="rcp-barcode">
+          <div class="rcp-bar" style="width:2px;height:18px;"></div>
+          <div class="rcp-bar" style="width:1px;height:13px;"></div>
+          <div class="rcp-bar" style="width:3px;height:18px;"></div>
+          <div class="rcp-bar" style="width:1px;height:11px;"></div>
+          <div class="rcp-bar" style="width:2px;height:18px;"></div>
+          <div class="rcp-bar" style="width:2px;height:15px;"></div>
+          <div class="rcp-bar" style="width:1px;height:18px;"></div>
+          <div class="rcp-bar" style="width:3px;height:13px;"></div>
+          <div class="rcp-bar" style="width:1px;height:18px;"></div>
+          <div class="rcp-bar" style="width:2px;height:11px;"></div>
+          <div class="rcp-bar" style="width:1px;height:18px;"></div>
+          <div class="rcp-bar" style="width:3px;height:16px;"></div>
+          <div class="rcp-bar" style="width:2px;height:18px;"></div>
+          <div class="rcp-bar" style="width:1px;height:14px;"></div>
+          <div class="rcp-bar" style="width:2px;height:18px;"></div>
+          <div class="rcp-bar" style="width:1px;height:12px;"></div>
+          <div class="rcp-bar" style="width:3px;height:18px;"></div>
+        </div>
+        <div class="rcp-footer"></div>
+      </div>
+
+      <div class="pdf-page-label">Trang 1 / 3</div>
+    </div>
+
+    <!-- 2. Thumbnail Strip -->
+    <div class="thumbnail-strip">
+
+      <!-- Page 1 — active -->
+      <div class="thumb-item">
+        <div class="thumb-page active">
+          <div class="tl tl-g tl-m"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-g tl-xs"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-f"></div>
+        </div>
+        <div class="thumb-num">1</div>
+      </div>
+
+      <!-- Page 2 — inactive -->
+      <div class="thumb-item">
+        <div class="thumb-page inactive">
+          <div class="tl tl-f"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-f"></div>
+        </div>
+        <div class="thumb-num">2</div>
+      </div>
+
+      <!-- Page 3 — inactive -->
+      <div class="thumb-item">
+        <div class="thumb-page inactive">
+          <div class="tl tl-m"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-g tl-xs"></div>
+          <div class="tl tl-s"></div>
+          <div class="tl tl-m"></div>
+          <div class="tl tl-f"></div>
+          <div class="tl tl-s"></div>
+        </div>
+        <div class="thumb-num">3</div>
+      </div>
+
+    </div>
+
+    <!-- 3. File Info Section -->
+    <div class="file-info-section">
+      <div class="section-header">Thông tin file</div>
+      <div class="info-group">
+
+        <div class="info-row">
+          <span class="info-label">Tên file</span>
+          <span class="info-value">Hóa_đơn_2026-06-27.pdf</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Ngày quét</span>
+          <span class="info-value">27 tháng 6, 2026</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Số trang</span>
+          <span class="info-value">3</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Kích thước</span>
+          <span class="info-value">2.4 MB</span>
+        </div>
+
+        <div class="info-row">
+          <span class="info-label">Không watermark</span>
+          <span class="info-value-green">✓</span>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /content-area -->
+
+  <!-- 4. Bottom Actions -->
+  <div class="bottom-actions">
+    <button class="btn btn-secondary">
+      <svg width="18" height="18" viewBox="0 0 20 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 14V1M10 1L6 5M10 1L14 5" stroke="#000" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M1 11V19C1 20.1 1.9 21 3 21H17C18.1 21 19 20.1 19 19V11" stroke="#000" stroke-width="1.8" stroke-linecap="round"/>
+      </svg>
+      Chia sẻ
+    </button>
+    <button class="btn btn-primary">
+      <svg width="17" height="18" viewBox="0 0 17 20" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 4.5V15.5C1 16.6 1.9 17.5 3 17.5H14C15.1 17.5 16 16.6 16 15.5V7.5L10.5 1.5H3C1.9 1.5 1 2.4 1 3.5V4.5Z" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M10.5 1.5V7.5H16" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        <path d="M8.5 10V14M8.5 14L6.5 12M8.5 14L10.5 12" stroke="white" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Xuất PDF
+    </button>
+  </div>
+
+  <!-- Scan FAB -->
+  <div class="scan-fab">
+    <svg width="26" height="22" viewBox="0 0 26 22" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <!-- camera body -->
+      <rect x="1" y="5" width="24" height="16" rx="3" stroke="white" stroke-width="1.8"/>
+      <!-- lens outer -->
+      <circle cx="13" cy="13" r="4.2" stroke="white" stroke-width="1.8"/>
+      <!-- lens inner -->
+      <circle cx="13" cy="13" r="1.8" fill="white"/>
+      <!-- viewfinder bump -->
+      <path d="M9 5V4C9 3.45 9.45 3 10 3H16C16.55 3 17 3.45 17 4V5" stroke="white" stroke-width="1.8" stroke-linecap="round"/>
+      <!-- corner TL -->
+      <path d="M1 8H4" stroke="white" stroke-width="1.8" stroke-linecap="round" opacity="0.5"/>
+    </svg>
+  </div>
+
+  <!-- Tab Bar -->
+  <div class="tab-bar">
+
+    <!-- Home -->
+    <div class="tab-item inactive">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M3 10.5L12 2.5L21 10.5V21C21 21.55 20.55 22 20 22H15.5V16.5H8.5V22H4C3.45 22 3 21.55 3 21V10.5Z" fill="rgba(60,60,67,0.30)"/>
+      </svg>
+      <span class="tab-label">Trang chủ</span>
+    </div>
+
+    <!-- Library — ACTIVE -->
+    <div class="tab-item active">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect x="2"  y="2"  width="8" height="10" rx="1.5" fill="#147D64"/>
+        <rect x="2"  y="14" width="8" height="8"  rx="1.5" fill="#147D64"/>
+        <rect x="13" y="2"  width="9" height="5"  rx="1.5" fill="#147D64"/>
+        <rect x="13" y="9"  width="9" height="13" rx="1.5" fill="#147D64"/>
+      </svg>
+      <span class="tab-label">Thư viện</span>
+    </div>
+
+    <!-- Points (spacer for FAB) -->
+    <div class="tab-item inactive" style="margin-left:40px;">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M12 2L14.9 8.77L22.35 9.27L16.87 14.16L18.58 21.5L12 17.77L5.42 21.5L7.13 14.16L1.65 9.27L9.1 8.77L12 2Z" fill="rgba(60,60,67,0.30)"/>
+      </svg>
+      <span class="tab-label">Điểm</span>
+    </div>
+
+    <!-- Settings -->
+    <div class="tab-item inactive">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="12" cy="12" r="3" stroke="rgba(60,60,67,0.30)" stroke-width="2"/>
+        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" stroke="rgba(60,60,67,0.30)" stroke-width="1.6" fill="none"/>
+      </svg>
+      <span class="tab-label">Cài đặt</span>
+    </div>
+
+  </div>
+
+  <!-- Home Indicator -->
+  <div class="home-indicator"></div>
+
+</body>
+</html>

@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=390, initial-scale=1">
+<title>Xuất PDF</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    width: 390px;
+    height: 844px;
+    overflow: hidden;
+    position: relative;
+    font-family: -apple-system, 'SF Pro Text', BlinkMacSystemFont, system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    background: #F2F2F7;
+    color: #000;
+  }
+
+  /* Dynamic Island */
+  .dynamic-island {
+    position: absolute;
+    top: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 37px;
+    background: #000;
+    border-radius: 50px;
+    z-index: 100;
+    pointer-events: none;
+  }
+
+  /* Status Bar */
+  .status-bar {
+    position: relative;
+    height: 59px;
+    background: #F2F2F7;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 20px 12px;
+    z-index: 50;
+  }
+  .status-time {
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    letter-spacing: -0.3px;
+  }
+  .status-icons {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  /* Nav Bar */
+  .nav-bar {
+    height: 44px;
+    background: rgba(242,242,247,0.85);
+    backdrop-filter: blur(12px) saturate(180%);
+    -webkit-backdrop-filter: blur(12px) saturate(180%);
+    border-bottom: 0.5px solid rgba(60,60,67,0.29);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 16px;
+    position: relative;
+    z-index: 50;
+  }
+  .nav-back {
+    font-size: 17px;
+    color: #147D64;
+    cursor: pointer;
+    min-width: 80px;
+  }
+  .nav-title {
+    font-size: 17px;
+    font-weight: 600;
+    color: #000;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    white-space: nowrap;
+  }
+  .nav-right {
+    min-width: 80px;
+  }
+
+  /* Content scroll area */
+  .content {
+    position: absolute;
+    top: 103px;
+    left: 0;
+    right: 0;
+    bottom: 83px;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
+    padding: 12px 16px 16px;
+  }
+  .content::-webkit-scrollbar { display: none; }
+
+  /* File info card */
+  .card {
+    background: #fff;
+    border-radius: 13px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .file-card {
+    padding: 16px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .pdf-icon {
+    width: 40px;
+    height: 40px;
+    background: #FF3B30;
+    border-radius: 9px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+  .file-info {
+    flex: 1;
+    min-width: 0;
+  }
+  .file-name {
+    font-size: 13px;
+    font-weight: 700;
+    color: #000;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .file-meta {
+    font-size: 12px;
+    color: rgba(60,60,67,0.60);
+    margin-top: 2px;
+  }
+  .file-date {
+    font-size: 11px;
+    color: rgba(60,60,67,0.40);
+    margin-top: 2px;
+  }
+  .no-watermark-badge {
+    display: inline-block;
+    background: #E8F5F0;
+    color: #147D64;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 2px 8px;
+    margin-top: 4px;
+  }
+  .file-check {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Quality picker card */
+  .quality-card {
+    margin-top: 12px;
+  }
+  .quality-header {
+    padding: 16px 16px 12px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #000;
+    border-bottom: 0.5px solid rgba(60,60,67,0.18);
+  }
+  .quality-row {
+    height: 48px;
+    padding: 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 0.5px solid rgba(60,60,67,0.18);
+    cursor: pointer;
+  }
+  .quality-row:last-child {
+    border-bottom: none;
+  }
+  .quality-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .quality-name {
+    font-size: 15px;
+    color: #000;
+  }
+  .quality-name.active {
+    color: #147D64;
+  }
+  .quality-size-label {
+    font-size: 13px;
+    color: rgba(60,60,67,0.60);
+  }
+  .quality-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .checkmark-icon {
+    font-size: 20px;
+    color: #147D64;
+    line-height: 1;
+  }
+
+  /* Privacy card */
+  .privacy-card {
+    background: #E8F5F0;
+    border-radius: 13px;
+    margin-top: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .privacy-text {
+    font-size: 13px;
+    color: #147D64;
+    flex: 1;
+  }
+
+  /* Points info row */
+  .points-row {
+    margin-top: 12px;
+    font-size: 13px;
+    color: rgba(60,60,67,0.60);
+    text-align: center;
+  }
+
+  /* Bottom actions */
+  .actions {
+    margin-top: 16px;
+  }
+  .actions-row {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+  }
+  .btn-secondary {
+    flex: 1;
+    height: 52px;
+    background: rgba(120,120,128,0.16);
+    color: #000;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+  }
+  .btn-share-text {
+    color: #147D64;
+    font-size: 17px;
+    padding: 0 4px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .btn-primary {
+    margin-top: 12px;
+    width: 100%;
+    height: 52px;
+    background: #147D64;
+    color: #fff;
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    letter-spacing: -0.3px;
+  }
+
+  /* Tab Bar */
+  .tab-bar {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 83px;
+    background: rgba(242,242,247,0.85);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    border-top: 0.5px solid rgba(255,255,255,0.60);
+    padding-bottom: 34px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-around;
+    padding-top: 8px;
+    z-index: 50;
+  }
+  .tab-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    flex: 1;
+  }
+  .tab-icon {
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .tab-label {
+    font-size: 10px;
+    color: rgba(60,60,67,0.30);
+    letter-spacing: -0.1px;
+  }
+  .tab-label.active {
+    color: #147D64;
+  }
+
+  /* Scan FAB */
+  .scan-fab {
+    position: absolute;
+    right: 16px;
+    bottom: 91px;
+    width: 60px;
+    height: 60px;
+    background: #147D64;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 4px 16px rgba(20,125,100,0.4);
+    cursor: pointer;
+    z-index: 60;
+  }
+
+  /* Home Indicator */
+  .home-indicator {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 134px;
+    height: 5px;
+    background: rgba(0,0,0,0.25);
+    border-radius: 3px;
+    z-index: 60;
+    pointer-events: none;
+  }
+</style>
+</head>
+<body>
+
+<!-- Dynamic Island -->
+<div class="dynamic-island"></div>
+
+<!-- Status Bar -->
+<div class="status-bar">
+  <span class="status-time">9:41</span>
+  <div class="status-icons">
+    <!-- Signal bars -->
+    <svg width="18" height="12" viewBox="0 0 18 12" fill="none">
+      <rect x="0" y="7" width="3" height="5" rx="1" fill="#000"/>
+      <rect x="4.5" y="5" width="3" height="7" rx="1" fill="#000"/>
+      <rect x="9" y="2.5" width="3" height="9.5" rx="1" fill="#000"/>
+      <rect x="13.5" y="0" width="3.5" height="12" rx="1" fill="#000"/>
+    </svg>
+    <!-- WiFi -->
+    <svg width="16" height="12" viewBox="0 0 16 12" fill="none">
+      <circle cx="8" cy="10.5" r="1.5" fill="#000"/>
+      <path d="M4.2 7.2C5.3 6.1 6.6 5.5 8 5.5s2.7.6 3.8 1.7l1.4-1.4C11.6 4.2 9.9 3.5 8 3.5s-3.6.7-5.2 2.3l1.4 1.4z" fill="#000" fill-opacity="0.8"/>
+      <path d="M1 4C3 2 5.4 1 8 1s5 1 7 3l1.4-1.4C14.1.6 11.2-.3 8-.3S1.9.6-.4 2.6L1 4z" fill="#000" fill-opacity="0.35"/>
+    </svg>
+    <!-- Battery -->
+    <svg width="27" height="13" viewBox="0 0 27 13" fill="none">
+      <rect x="0.5" y="0.5" width="22" height="12" rx="3.5" stroke="#000" stroke-opacity="0.35"/>
+      <rect x="2" y="2" width="17" height="9" rx="2" fill="#000"/>
+      <path d="M24 4v5c1.1-.4 1.8-1.3 1.8-2.5S25.1 4.4 24 4z" fill="#000" fill-opacity="0.4"/>
+    </svg>
+  </div>
+</div>
+
+<!-- Nav Bar -->
+<div class="nav-bar">
+  <span class="nav-back">‹ Quay lại</span>
+  <span class="nav-title">Xuất PDF</span>
+  <div class="nav-right"></div>
+</div>
+
+<!-- Content Area -->
+<div class="content">
+
+  <!-- A) File info card -->
+  <div class="card file-card">
+    <div class="pdf-icon">PDF</div>
+    <div class="file-info">
+      <div class="file-name">Tai_lieu_2026-06-27.pdf</div>
+      <div class="file-meta">3 trang · 2.4 MB</div>
+      <div class="file-date">27 tháng 6, 2026</div>
+      <span class="no-watermark-badge">Không watermark ✓</span>
+    </div>
+    <div class="file-check">
+      <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+        <circle cx="11" cy="11" r="11" fill="#147D64"/>
+        <path d="M6 11.5L9.5 15L16 8" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <!-- B) Quality picker card -->
+  <div class="card quality-card">
+    <div class="quality-header">Chất lượng PDF</div>
+
+    <!-- Row 1: Nhỏ gọn — inactive -->
+    <div class="quality-row">
+      <div class="quality-left">
+        <span class="quality-name">Nhỏ gọn</span>
+      </div>
+      <div class="quality-right">
+        <span class="quality-size-label">~520 KB</span>
+      </div>
+    </div>
+
+    <!-- Row 2: Cân bằng — ACTIVE -->
+    <div class="quality-row">
+      <div class="quality-left">
+        <span class="quality-name active">Cân bằng</span>
+        <span class="quality-size-label">~2.4 MB</span>
+      </div>
+      <div class="quality-right">
+        <span class="checkmark-icon">✓</span>
+      </div>
+    </div>
+
+    <!-- Row 3: Cao nhất — inactive -->
+    <div class="quality-row">
+      <div class="quality-left">
+        <span class="quality-name">Cao nhất</span>
+      </div>
+      <div class="quality-right">
+        <span class="quality-size-label">~4.8 MB</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- C) Privacy card -->
+  <div class="privacy-card">
+    <!-- Lock icon -->
+    <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+      <rect x="3" y="7" width="10" height="8" rx="2" fill="#147D64"/>
+      <path d="M5 7V5a3 3 0 0 1 6 0v2" stroke="#147D64" stroke-width="1.5" stroke-linecap="round"/>
+      <circle cx="8" cy="11" r="1.2" fill="#E8F5F0"/>
+    </svg>
+    <span class="privacy-text">Lưu trên thiết bị · Không tải lên đám mây</span>
+  </div>
+
+  <!-- D) Points info row -->
+  <div class="points-row">
+    Xuất sẽ trừ −1 điểm · Hiện có 87 điểm
+  </div>
+
+  <!-- E) Bottom actions -->
+  <div class="actions">
+    <div class="actions-row">
+      <div class="btn-secondary">Lưu vào Thư mục</div>
+      <span class="btn-share-text">Chia sẻ</span>
+    </div>
+    <div class="btn-primary">Xuất &amp; Lưu</div>
+  </div>
+
+</div>
+
+<!-- Scan FAB -->
+<div class="scan-fab">
+  <svg width="28" height="28" viewBox="0 0 28 28" fill="none">
+    <!-- Scan frame corners -->
+    <path d="M5 10V6a1 1 0 0 1 1-1h4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M18 5h4a1 1 0 0 1 1 1v4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M23 18v4a1 1 0 0 1-1 1h-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M10 23H6a1 1 0 0 1-1-1v-4" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+    <!-- Scan line -->
+    <line x1="5" y1="14" x2="23" y2="14" stroke="#fff" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="2 2"/>
+  </svg>
+</div>
+
+<!-- Tab Bar -->
+<div class="tab-bar">
+  <!-- Trang chủ -->
+  <div class="tab-item">
+    <div class="tab-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M3 10.5L12 3l9 7.5V21a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V10.5z" stroke="rgba(60,60,67,0.30)" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M9 22V13h6v9" stroke="rgba(60,60,67,0.30)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="tab-label">Trang chủ</span>
+  </div>
+
+  <!-- Thư viện — ACTIVE -->
+  <div class="tab-item">
+    <div class="tab-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <rect x="3" y="4" width="4" height="16" rx="1" fill="#147D64"/>
+        <rect x="9" y="4" width="4" height="16" rx="1" fill="#147D64"/>
+        <path d="M15 4l4 15.5" stroke="#147D64" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="tab-label active">Thư viện</span>
+  </div>
+
+  <!-- Điểm -->
+  <div class="tab-item">
+    <div class="tab-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <path d="M12 2l2.9 6.4L22 9.3l-5 5 1.2 7.2L12 18l-6.2 3.5L7 14.3 2 9.3l7.1-.9L12 2z" stroke="rgba(60,60,67,0.30)" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <span class="tab-label">Điểm</span>
+  </div>
+
+  <!-- Cài đặt -->
+  <div class="tab-item">
+    <div class="tab-icon">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+        <circle cx="12" cy="12" r="3" stroke="rgba(60,60,67,0.30)" stroke-width="1.6"/>
+        <path d="M12 2v2M12 20v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M2 12h2M20 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42" stroke="rgba(60,60,67,0.30)" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <span class="tab-label">Cài đặt</span>
+  </div>
+</div>
+
+<!-- Home Indicator -->
+<div class="home-indicator"></div>
+
+</body>
+</html>

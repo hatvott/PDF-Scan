@@ -218,6 +218,72 @@ Do not build Phase 2/3 features until Phase 1 metrics are healthy. Phase 2 start
 
 ---
 
+## Development Workflow
+
+This project uses a structured PM → Build → QA loop. Always follow this process.
+
+### Key Files
+
+| File | Purpose |
+|---|---|
+| `docs/qa/BUG_LOG.md` | All QA findings, round by round, with P1/P2/P3 priority |
+| `docs/qa/GAP_ANALYSIS.md` | Pre-execution gap analysis vs plans |
+| `docs/superpowers/plans/` | Implementation plans (Plan 1–5) with task checklists |
+
+### Bug Priority System
+
+- **P1** — App crash, data loss, broken core flow (scan → export). Fix immediately, block release.
+- **P2** — Feature broken or wrong behavior. Fix before QA sign-off.
+- **P3** — UI polish, hardcoded strings, minor UX. Fix in batches after P1/P2 clear.
+
+Release gate: **P1 = 0 and P2 = 0**.
+
+### PM Progress Review
+
+**Trigger phrases:** "PM review", "kiểm tra kế hoạch", "tiến độ công việc", "rà soát plan"
+
+When triggered, the PM agent must:
+1. Read `git log --oneline -20` to see recent commits
+2. Read `docs/qa/BUG_LOG.md` to find open bugs by priority
+3. Read `docs/superpowers/plans/` to check plan completion
+4. Report: open P1/P2/P3 count, last QA round, next recommended action
+5. Propose options: continue fixing bugs OR run next QA round OR build & test
+
+### QA Process
+
+**Trigger phrases:** "chạy QA", "run QA", "QA round", "kiểm tra lỗi"
+
+QA uses static code analysis (no device required unless specified):
+1. Read all changed files since last QA round (from git log)
+2. Check each screen for: hardcoded strings, missing i18n, broken logic, UI gaps
+3. Log findings to `docs/qa/BUG_LOG.md` under a new Round heading
+4. Assign P1/P2/P3 to each bug
+5. Summarize: new bugs found, open totals by priority
+
+Device QA (ADB): use only when user explicitly requests or when static analysis is insufficient.
+
+### Superpower Workflow — Implementation
+
+**Trigger phrases:** "superpower", "sử dụng superpower", "subagent", "thực hiện plan"
+
+Use `superpowers:subagent-driven-development` skill for all implementation tasks:
+1. Extract all tasks from the plan with full text
+2. Dispatch one fresh subagent per task (never reuse context)
+3. After each implementation: run spec compliance review, then code quality review
+4. Fix any issues found before marking task complete
+5. After all tasks: `flutter analyze` must pass, `flutter test` must pass
+
+Parallel dispatch is safe when tasks touch different files. Never dispatch parallel subagents to the same file.
+
+### Standard Session Start
+
+When the user asks to continue work or check status (e.g. "rà soát công việc", "tiếp tục", "đang như thế nào"):
+1. Run PM Progress Review first (git log + BUG_LOG)
+2. Present current state: open bugs, plan completion, suggested next step
+3. Wait for user direction before implementing
+
+---
+
 ## Color & Theme
 
 Defined in `core/theme/app_colors.dart`:

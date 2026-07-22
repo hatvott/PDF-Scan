@@ -6,7 +6,7 @@ part of 'iap_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$isPurchasedHash() => r'825ec8922780acc07c61182f9aceae5c2fa5491d';
+String _$isPurchasedHash() => r'4d33d00b2ef38bae3358c551728f0af90a0a3f68';
 
 /// See also [IsPurchased].
 @ProviderFor(IsPurchased)
@@ -22,4 +22,4 @@ final isPurchasedProvider =
 
 typedef _$IsPurchased = AutoDisposeAsyncNotifier<bool>;
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

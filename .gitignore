@@ -43,3 +43,20 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+# Gradle build output (not just the root /build/)
+/android/build/
+/android/app/build/
+/android/.gradle/
+
+# Superpowers dev scratch (not needed to build/deploy the app)
+.superpowers/
+
+# Stray duplicate of the Firebase config — the real one lives at
+# android/app/google-services.json (kept in the repo for builds).
+/google-services.json
+
+# Loose QA UiAutomator dumps (screenshots are kept, raw xml dumps are noise)
+docs/qa/ui*.xml
+docs/qa/screen_*.xml
+docs/qa/screenshots/*.xml

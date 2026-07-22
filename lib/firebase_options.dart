@@ -17,22 +17,22 @@ class DefaultFirebaseOptions {
     }
   }
 
-  // TODO: Replace with values from `flutterfire configure`
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'REPLACE_ANDROID_API_KEY',
-    appId: 'REPLACE_ANDROID_APP_ID',
-    messagingSenderId: 'REPLACE_SENDER_ID',
-    projectId: 'REPLACE_PROJECT_ID',
-    storageBucket: 'REPLACE_STORAGE_BUCKET',
+    apiKey: 'AIzaSyBunXdOheyWYVMDv70v7CaowF0B-wBieqk',
+    appId: '1:796545714524:android:8869772f2c793b26905999',
+    messagingSenderId: '796545714524',
+    projectId: 'pdf-scan-9c9d0',
+    storageBucket: 'pdf-scan-9c9d0.firebasestorage.app',
   );
 
+  // iOS: add GoogleService-Info.plist via Firebase Console → iOS app registration
   static const FirebaseOptions ios = FirebaseOptions(
     apiKey: 'REPLACE_IOS_API_KEY',
     appId: 'REPLACE_IOS_APP_ID',
-    messagingSenderId: 'REPLACE_SENDER_ID',
-    projectId: 'REPLACE_PROJECT_ID',
-    storageBucket: 'REPLACE_STORAGE_BUCKET',
+    messagingSenderId: '796545714524',
+    projectId: 'pdf-scan-9c9d0',
+    storageBucket: 'pdf-scan-9c9d0.firebasestorage.app',
     iosClientId: 'REPLACE_IOS_CLIENT_ID',
-    iosBundleId: 'com.evotek.freepdfscanner',
+    iosBundleId: 'com.vhs.freepdfscanner',
   );
 }

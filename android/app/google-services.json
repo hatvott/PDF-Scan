@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "796545714524",
+    "project_id": "pdf-scan-9c9d0",
+    "storage_bucket": "pdf-scan-9c9d0.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:796545714524:android:8869772f2c793b26905999",
+        "android_client_info": {
+          "package_name": "com.vhs.freepdfscanner"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBunXdOheyWYVMDv70v7CaowF0B-wBieqk"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
