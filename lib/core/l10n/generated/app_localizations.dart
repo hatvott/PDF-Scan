@@ -422,6 +422,108 @@ abstract class AppLocalizations {
   /// **'Best'**
   String get settingsQualityBest;
 
+  /// No description provided for @settingsPreferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Preferences'**
+  String get settingsPreferences;
+
+  /// No description provided for @settingsPremiumSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get settingsPremiumSection;
+
+  /// No description provided for @settingsLegal.
+  ///
+  /// In en, this message translates to:
+  /// **'Legal'**
+  String get settingsLegal;
+
+  /// No description provided for @settingsSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Support'**
+  String get settingsSupport;
+
+  /// No description provided for @settingsRemoveAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove Ads'**
+  String get settingsRemoveAds;
+
+  /// No description provided for @settingsRemoveAdsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'One-time purchase · No subscription'**
+  String get settingsRemoveAdsDesc;
+
+  /// No description provided for @settingsPrivacyPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get settingsPrivacyPolicy;
+
+  /// No description provided for @settingsContactSupport.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact Support'**
+  String get settingsContactSupport;
+
+  /// No description provided for @settingsEmailCopied.
+  ///
+  /// In en, this message translates to:
+  /// **'Email copied to clipboard'**
+  String get settingsEmailCopied;
+
+  /// No description provided for @settingsVersion.
+  ///
+  /// In en, this message translates to:
+  /// **'Version {version}'**
+  String settingsVersion(String version);
+
+  /// No description provided for @document.
+  ///
+  /// In en, this message translates to:
+  /// **'Document'**
+  String get document;
+
+  /// No description provided for @documentNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Document not found'**
+  String get documentNotFound;
+
+  /// No description provided for @deleteDocTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete document?'**
+  String get deleteDocTitle;
+
+  /// No description provided for @deleteDocBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete \"{name}\" permanently.'**
+  String deleteDocBody(String name);
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @delete.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete'**
+  String get delete;
+
+  /// No description provided for @pageCaptured.
+  ///
+  /// In en, this message translates to:
+  /// **'Page captured'**
+  String get pageCaptured;
+
   /// No description provided for @proTitle.
   ///
   /// In en, this message translates to:

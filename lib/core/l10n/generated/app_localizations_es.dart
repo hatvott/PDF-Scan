@@ -176,6 +176,61 @@ class AppLocalizationsEs extends AppLocalizations {
   String get settingsQualityBest => 'Mejor';
 
   @override
+  String get settingsPreferences => 'Preferences';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsLegal => 'Legal';
+
+  @override
+  String get settingsSupport => 'Support';
+
+  @override
+  String get settingsRemoveAds => 'Remove Ads';
+
+  @override
+  String get settingsRemoveAdsDesc => 'One-time purchase · No subscription';
+
+  @override
+  String get settingsPrivacyPolicy => 'Privacy Policy';
+
+  @override
+  String get settingsContactSupport => 'Contact Support';
+
+  @override
+  String get settingsEmailCopied => 'Email copied to clipboard';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Version $version';
+  }
+
+  @override
+  String get document => 'Document';
+
+  @override
+  String get documentNotFound => 'Document not found';
+
+  @override
+  String get deleteDocTitle => 'Delete document?';
+
+  @override
+  String deleteDocBody(String name) {
+    return 'Delete \"$name\" permanently.';
+  }
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get delete => 'Delete';
+
+  @override
+  String get pageCaptured => 'Page captured';
+
+  @override
   String get proTitle => 'Actualizar a Pro';
 
   @override

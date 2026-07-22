@@ -180,6 +180,61 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsQualityBest => 'Cao nhất';
 
   @override
+  String get settingsPreferences => 'Tùy chọn';
+
+  @override
+  String get settingsPremiumSection => 'Premium';
+
+  @override
+  String get settingsLegal => 'Pháp lý';
+
+  @override
+  String get settingsSupport => 'Hỗ trợ';
+
+  @override
+  String get settingsRemoveAds => 'Xóa quảng cáo';
+
+  @override
+  String get settingsRemoveAdsDesc => 'Mua một lần · Không thuê bao';
+
+  @override
+  String get settingsPrivacyPolicy => 'Chính sách bảo mật';
+
+  @override
+  String get settingsContactSupport => 'Liên hệ hỗ trợ';
+
+  @override
+  String get settingsEmailCopied => 'Đã sao chép email';
+
+  @override
+  String settingsVersion(String version) {
+    return 'Phiên bản $version';
+  }
+
+  @override
+  String get document => 'Tài liệu';
+
+  @override
+  String get documentNotFound => 'Không tìm thấy tài liệu';
+
+  @override
+  String get deleteDocTitle => 'Xóa tài liệu?';
+
+  @override
+  String deleteDocBody(String name) {
+    return 'Xóa \"$name\" vĩnh viễn.';
+  }
+
+  @override
+  String get cancel => 'Hủy';
+
+  @override
+  String get delete => 'Xóa';
+
+  @override
+  String get pageCaptured => 'Trang đã chụp';
+
+  @override
   String get proTitle => 'Nâng cấp Pro';
 
   @override

@@ -3,6 +3,7 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/router/app_router.dart';
 import '../scan/document_detector.dart';
 import '../scan/widgets/earn_strip.dart';
@@ -82,6 +83,7 @@ class _BatchScanScreenState extends ConsumerState<BatchScanScreen> {
   @override
   Widget build(BuildContext context) {
     final state = ref.watch(batchScanProvider);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: const Color(0xFF0F1117),
@@ -102,7 +104,7 @@ class _BatchScanScreenState extends ConsumerState<BatchScanScreen> {
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
               decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(16)),
-              child: Text('${state.approvedPages.length} trang',
+              child: Text(l10n.batchScanPages(state.approvedPages.length),
                 style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
             ),
             const SizedBox(width: 8),
@@ -157,8 +159,8 @@ class _BatchScanScreenState extends ConsumerState<BatchScanScreen> {
                 // Finish button
                 TextButton(
                   onPressed: _finishSession,
-                  child: const Text('Kết thúc',
-                    style: TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
+                  child: Text(l10n.batchFinish,
+                    style: const TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
                 ),
               ]),
             ),

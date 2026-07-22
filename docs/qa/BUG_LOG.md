@@ -1642,3 +1642,76 @@ Fix (`image_filters.dart`):
 Verification: `flutter test` (5/5 pass), `flutter analyze lib/features/enhance test/features/enhance` → **No issues found!**
 
 **Device-verified CONFIRMED (2026-07-18, Pixel 6a) with a REAL handwritten document** (blue-ink Vietnamese notes) — `r17_03_enhance_clean.png`: the Clean preview whitens the paper background to clean white **while preserving every handwriting stroke**, including thin/faint ones and a light circle — none erased. Because preview and export share `_cleanFilter`/`cleanWhiten` (R12P2-01), the exported PDF matches. No crashes/RangeError through the pipeline. **R12P2-04 CLOSED.**
+
+---
+
+## Round 18 — LIVE DEVICE QA of previously-untested flows
+
+QA Date: 2026-07-22
+Device: Pixel 6a (24131JEGR10605), installed release of the latest pushed build (through `99a93f3`). Portrait, English locale.
+Scope: flows not exercised in Rounds 13–17 — Settings, Language select, Premium/Pro, Documents management (detail/share/delete/rename), Batch Scan (multi-page), Earn (rewarded ad), AI Clean/Gallery. Screenshots `r18_*.png`.
+
+### ✅ Confirmed working LIVE
+
+- **Settings**: renders; Language row → EN; 3s/4s/5s auto-approve segmented; Remove Ads / Privacy Policy / Contact Support / Version 1.0.0.
+- **Language Select**: "Select Language", search field, "Continue", 17 languages with native names + flags; English checked (R2P3-01 holds).
+- **Premium / Remove Ads**: fully English, no dark patterns (PRD-compliant). Purchase tap with unwired RevenueCat key → graceful **"Purchase failed. Try again."** snackbar, no crash.
+- **Documents management**: card tap → DocumentDetail (R9P2-02 holds); **Share** → Android chooser with correct `Scan_....pdf` (`share_plus` works); **Delete** → confirm dialog → removes cleanly, **no ghost entry** on Home (R9P2-01 confirmed live); **Rename** (long-press → options sheet: Rename/Share/Delete, all English) → edit persists on Home.
+- **Batch Scan**: multi-page capture (auto + manual shutter), ApprovalCard with auto-approve countdown, 2 pages → grid review → shared ExportScreen (English, presets scaled ×2) → **2-page PDF exported, −2pts (128 left), doc persisted "…22-35 · 2 pages"**; Save & Share disabled after success (double-export guard R10P2-01 holds for batch too). No crashes/RangeError.
+- **Earn**: "Watch video clip" launches a rewarded video ad (plays); reward granted only on completion (unchanged points when not watched — expected).
+- **Points persistence** across force-stop/relaunch (130→128) ✅.
+
+### P1 / P2
+
+None found.
+
+### P3 Bugs — hardcoded Vietnamese while app runs in English (the R13 i18n pass didn't reach these screens)
+
+- **R18P3-01 — SettingsScreen**: "Tự động duyệt ảnh", "Thời gian chờ trước khi tự duyệt", "Chất lượng PDF", value "Cân bằng". ARB keys `settingsAutoApprove`/`settingsAutoApproveDesc`/`settingsQuality`/`settingsQualityBalanced` exist but unused. File: `lib/features/settings/settings_screen.dart`.
+- **R18P3-02 — DocumentDetailScreen**: metadata "1 trang" (should use plural `batchScanPages`). File: `lib/features/documents/document_detail_screen.dart`.
+- **R18P3-03 — Delete confirm dialog**: "Xóa tài liệu?", "Xóa \"…\" vĩnh viễn.", "Hủy", "Xóa" — no ARB keys yet (add e.g. `deleteDocTitle`/`deleteDocBody`/`cancel`/`delete`). File: `document_detail_screen.dart` + `document_card.dart`.
+- **R18P3-04 — BatchScanScreen**: page badge "0 trang"/"N trang" (use `batchScanPages`), "Kết thúc" (use `batchFinish`). File: `lib/features/batch_scan/batch_scan_screen.dart`.
+- **R18P3-05 — Batch ApprovalCard**: "Trang đã chụp", "Tự động duyệt sau vài giây..." (`batchAutoApprove`), "Duyệt" (`batchApprove`). File: `lib/features/batch_scan/widgets/approval_card.dart`.
+- **R18P3-06 — Batch review (grid) screen** (distinct from the single-scan ReviewPagesScreen fixed in R13P3-01): title "N trang", cost strip "N trang · −Nđ · Còn Nđ" (`deductPreview`), "Xuất PDF (N trang)" (`batchExportButton`). File: the batch-specific review screen under `lib/features/batch_scan/` or `review/`.
+
+### P3 Bugs — other
+
+- **R18P3-07 — Home AppBar search icon is a no-op**: tapping does nothing (document search is Phase 2). Either wire it or hide/disable until implemented so it doesn't look actionable. (Notification bell likely same — not deeply tested.)
+- **R18P3-08 — DocumentDetailScreen shows a "PDF preview" placeholder** (green icon + text) instead of rendering the actual PDF page. May be an intentional stub, but the detail view never shows the document content. Consider rendering the first page (e.g. `printing`/`pdfx`) or a page thumbnail.
+
+### Notes (not bugs)
+
+- **AI Clean** and **Gallery** cards show "… coming soon" snackbars (English) — Phase 2/3 stubs, acceptable for MVP.
+- Support email is `evotek.ai@gmail.com` (pre-rename branding; confirm intended vs the new `com.vhs` identity).
+
+### Summary
+
+| Priority | Count |
+|---|---|
+| P1 | 0 |
+| P2 | 0 |
+| P3 (i18n on secondary screens + 2 functional gaps) | 8 |
+
+**All core + secondary flows work end-to-end on device with no crashes, no P1/P2. Batch Scan (multi-page → 2-page PDF), document management (detail/share/delete/rename), Settings, Language, Pro (with graceful purchase failure), and rewarded ads all function. The remaining issues are 8 P3s: six are hardcoded-Vietnamese screens the R13 i18n pass didn't cover (Settings, Batch flow incl. its own review grid, ApprovalCard, DocumentDetail, delete dialog), plus a no-op search icon and a PDF-preview placeholder on the detail screen.**
+
+---
+
+## Round 19 — R18 fixes (all 8 P3 closed)
+
+Fix Date: 2026-07-22
+All eight R18 P3s fixed, `flutter analyze` clean, and **device-verified on Pixel 6a** (screenshots `r19_*.png`).
+
+- **R18P3-01 SettingsScreen** — fully localized (title, section headers, auto-approve title/desc, PDF quality + values, Premium/Legal/Support tiles, email-copied toast, version). Language row simplified to `l10n.settingsLanguage` (was redundant "Language / Language"). Verified EN.
+- **R18P3-02 DocumentDetail** — metadata uses `batchScanPages` plural ("2 pages"). Verified.
+- **R18P3-03 Delete dialog** — new keys `deleteDocTitle`/`deleteDocBody`/`cancel`/`delete`; "Delete document?" / "Delete "…" permanently." / Cancel / Delete. Verified EN.
+- **R18P3-04 BatchScanScreen** — page badge → `batchScanPages`, "Finish" → `batchFinish`. Verified ("1 page", "Finish").
+- **R18P3-05 ApprovalCard** — "Page captured" (`pageCaptured`), `batchAutoApprove`, `batchApprove` ("Approve"). Verified EN (incl. the Approve button that was missed on the first pass).
+- **R18P3-06 BatchReviewScreen (grid)** — title/cost-strip/export button via `batchScanPages`/`deductPreview`/`batchExportButton`; top-up link uses `earnPoints`. Verified ("9 pages · −9pts · 119pts left", "Export PDF (9 pages)").
+- **R18P3-07 Home AppBar** — removed the no-op search & notification IconButtons (Phase 2). Only Settings remains.
+- **R18P3-08 DocumentDetail PDF preview** — now renders the real first page via `printing`/pdfium (`Printing.raster`) with a spinner while loading and an icon fallback on error. Verified (actual page renders; `pdf_document_jni` in logs).
+
+New ARB keys (en+vi; other 15 locales fall back to EN): settingsPreferences, settingsPremiumSection, settingsLegal, settingsSupport, settingsRemoveAds, settingsRemoveAdsDesc, settingsPrivacyPolicy, settingsContactSupport, settingsEmailCopied, settingsVersion, document, documentNotFound, deleteDocTitle, deleteDocBody, cancel, delete, pageCaptured.
+
+Verification: `flutter analyze lib/features/{settings,documents,batch_scan}` → **No issues found!** Device: Settings/Delete-dialog/Batch-badge/Finish/ApprovalCard/Batch-review-grid all render English; DocumentDetail renders the real PDF page. No crashes/RangeError.
+
+**All 8 Round-18 P3s CLOSED. No open P1/P2/P3 remain across Rounds 12–19. Remaining pre-release work is credentials only (RevenueCat key + iOS Firebase).**

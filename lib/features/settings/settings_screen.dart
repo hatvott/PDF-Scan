@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import '../../core/storage/models/app_settings.dart';
@@ -13,16 +14,17 @@ class SettingsScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(title: Text(l10n.settingsTitle)),
       body: ListView(
         children: [
-          const _SectionHeader('Preferences'),
+          _SectionHeader(l10n.settingsPreferences),
 
           // 1. Language row
           ListTile(
             leading: const Icon(Icons.language),
-            title: const Text('Ngôn ngữ / Language'),
+            title: Text(l10n.settingsLanguage),
             trailing: Consumer(builder: (_, ref, __) {
               final locale = ref.watch(localeProvider);
               return Text(locale.languageCode.toUpperCase(),
@@ -36,8 +38,8 @@ class SettingsScreen extends ConsumerWidget {
             final settings = ref.watch(settingsProvider);
             return ListTile(
               leading: const Icon(Icons.timer_outlined),
-              title: const Text('Tự động duyệt ảnh'),
-              subtitle: const Text('Thời gian chờ trước khi tự duyệt'),
+              title: Text(l10n.settingsAutoApprove),
+              subtitle: Text(l10n.settingsAutoApproveDesc),
               trailing: SegmentedButton<int>(
                 segments: const [
                   ButtonSegment(value: 3, label: Text('3s')),
@@ -64,14 +66,14 @@ class SettingsScreen extends ConsumerWidget {
             final settings = ref.watch(settingsProvider);
             return ListTile(
               leading: const Icon(Icons.high_quality_outlined),
-              title: const Text('Chất lượng PDF'),
+              title: Text(l10n.settingsQuality),
               trailing: DropdownButton<String>(
                 value: settings.outputQuality,
                 underline: const SizedBox.shrink(),
-                items: const [
-                  DropdownMenuItem(value: 'compact', child: Text('Nhỏ gọn')),
-                  DropdownMenuItem(value: 'balanced', child: Text('Cân bằng')),
-                  DropdownMenuItem(value: 'best', child: Text('Cao nhất')),
+                items: [
+                  DropdownMenuItem(value: 'compact', child: Text(l10n.settingsQualityCompact)),
+                  DropdownMenuItem(value: 'balanced', child: Text(l10n.settingsQualityBalanced)),
+                  DropdownMenuItem(value: 'best', child: Text(l10n.settingsQualityBest)),
                 ],
                 onChanged: (v) async {
                   if (v == null) return;
@@ -89,42 +91,42 @@ class SettingsScreen extends ConsumerWidget {
           }),
 
           const Divider(height: 1),
-          const _SectionHeader('Premium'),
+          _SectionHeader(l10n.settingsPremiumSection),
           _SettingsTile(
             icon: Icons.block,
-            title: 'Remove Ads',
-            subtitle: 'One-time purchase · No subscription',
+            title: l10n.settingsRemoveAds,
+            subtitle: l10n.settingsRemoveAdsDesc,
             onTap: () => context.push(Routes.premium),
           ),
           const Divider(height: 1),
-          const _SectionHeader('Legal'),
+          _SectionHeader(l10n.settingsLegal),
           _SettingsTile(
             icon: Icons.privacy_tip_outlined,
-            title: 'Privacy Policy',
+            title: l10n.settingsPrivacyPolicy,
             onTap: () => context.push(Routes.privacy),
           ),
           const Divider(height: 1),
-          const _SectionHeader('Support'),
+          _SectionHeader(l10n.settingsSupport),
           _SettingsTile(
             icon: Icons.email_outlined,
-            title: 'Contact Support',
+            title: l10n.settingsContactSupport,
             subtitle: 'evotek.ai@gmail.com',
             onTap: () {
               Clipboard.setData(
                 const ClipboardData(text: 'evotek.ai@gmail.com'),
               );
               ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text('Email copied to clipboard'),
-                  duration: Duration(seconds: 2),
+                SnackBar(
+                  content: Text(l10n.settingsEmailCopied),
+                  duration: const Duration(seconds: 2),
                 ),
               );
             },
           ),
           const SizedBox(height: 32),
-          const Center(
+          Center(
             child: Text(
-              'Free PDF Scanner\nVersion 1.0.0',
+              'Free PDF Scanner\n${l10n.settingsVersion('1.0.0')}',
               textAlign: TextAlign.center,
               style: AppTextStyles.caption,
             ),

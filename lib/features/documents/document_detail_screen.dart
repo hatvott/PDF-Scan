@@ -1,10 +1,13 @@
 ﻿// lib/features/documents/document_detail_screen.dart
 import 'dart:io';
+import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:printing/printing.dart';
 import 'package:share_plus/share_plus.dart';
 import 'documents_provider.dart';
+import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import 'widgets/document_card.dart';
 
@@ -14,14 +17,15 @@ class DocumentDetailScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final l10n = AppLocalizations.of(context);
     final docsAsync = ref.watch(documentsProvider);
     final docs = docsAsync.value ?? [];
     final doc = docs.where((d) => d.id == documentId).firstOrNull;
 
     if (doc == null) {
       return Scaffold(
-        appBar: AppBar(title: const Text('Tài liệu')),
-        body: const Center(child: Text('Không tìm thấy tài liệu')),
+        appBar: AppBar(title: Text(l10n.document)),
+        body: Center(child: Text(l10n.documentNotFound)),
       );
     }
 
@@ -61,7 +65,7 @@ class DocumentDetailScreen extends ConsumerWidget {
             const SizedBox(width: 16),
             const Icon(Icons.insert_drive_file_outlined, size: 16, color: Color(0xFF6B7280)),
             const SizedBox(width: 6),
-            Text('${doc.pageCount} trang', style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+            Text(l10n.batchScanPages(doc.pageCount), style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
           ]),
         ),
 
@@ -82,17 +86,18 @@ class DocumentDetailScreen extends ConsumerWidget {
   }
 
   Future<void> _confirmDelete(BuildContext context, WidgetRef ref, Document doc) async {
+    final l10n = AppLocalizations.of(context);
     final confirmed = await showDialog<bool>(
       context: context,
       builder: (_) => AlertDialog(
-        title: const Text('Xóa tài liệu?'),
-        content: Text('Xóa "${doc.name}" vĩnh viễn.'),
+        title: Text(l10n.deleteDocTitle),
+        content: Text(l10n.deleteDocBody(doc.name)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(context, false), child: const Text('Hủy')),
+          TextButton(onPressed: () => Navigator.pop(context, false), child: Text(l10n.cancel)),
           FilledButton(
             style: FilledButton.styleFrom(backgroundColor: const Color(0xFFEF4444)),
             onPressed: () => Navigator.pop(context, true),
-            child: const Text('Xóa'),
+            child: Text(l10n.delete),
           ),
         ],
       ),
@@ -113,10 +118,30 @@ class DocumentDetailScreen extends ConsumerWidget {
   }
 }
 
-// Simple PDF preview placeholder (real PDF rendering requires native plugin)
-class _PdfPreview extends StatelessWidget {
+// Renders the first PDF page via the `printing` plugin (pdfium). Falls back to
+// a PDF icon on error. Cached per path by the FutureBuilder's future.
+class _PdfPreview extends StatefulWidget {
   final String pdfPath;
   const _PdfPreview({required this.pdfPath});
+
+  @override
+  State<_PdfPreview> createState() => _PdfPreviewState();
+}
+
+class _PdfPreviewState extends State<_PdfPreview> {
+  late final Future<Uint8List?> _firstPage = _renderFirstPage(widget.pdfPath);
+
+  static Future<Uint8List?> _renderFirstPage(String path) async {
+    try {
+      final bytes = await File(path).readAsBytes();
+      await for (final page in Printing.raster(bytes, pages: [0], dpi: 96)) {
+        return page.toPng();
+      }
+    } catch (_) {
+      // Fall through to the icon fallback below.
+    }
+    return null;
+  }
 
   @override
   Widget build(BuildContext context) => Container(
@@ -127,12 +152,25 @@ class _PdfPreview extends StatelessWidget {
     ),
     child: ClipRRect(
       borderRadius: BorderRadius.circular(12),
-      child: const Center(
-        child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-          Icon(Icons.picture_as_pdf, size: 64, color: Color(0xFF14B8A6)),
-          SizedBox(height: 12),
-          Text('PDF preview', style: TextStyle(color: Color(0xFF6B7280))),
-        ]),
+      child: FutureBuilder<Uint8List?>(
+        future: _firstPage,
+        builder: (context, snap) {
+          if (snap.connectionState != ConnectionState.done) {
+            return const Center(child: CircularProgressIndicator(color: Color(0xFF14B8A6)));
+          }
+          final png = snap.data;
+          if (png == null) {
+            return const Center(
+              child: Icon(Icons.picture_as_pdf, size: 64, color: Color(0xFF14B8A6)),
+            );
+          }
+          return Center(
+            child: Padding(
+              padding: const EdgeInsets.all(12),
+              child: Image.memory(png, fit: BoxFit.contain),
+            ),
+          );
+        },
       ),
     ),
   );

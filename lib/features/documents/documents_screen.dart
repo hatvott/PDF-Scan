@@ -30,14 +30,8 @@ class HomeScreen extends ConsumerWidget {
         actions: [
           const PointsBadge(),
           const SizedBox(width: 8),
-          IconButton(
-            icon: const Icon(Icons.search_rounded),
-            onPressed: () {},  // placeholder — search not yet implemented
-          ),
-          IconButton(
-            icon: const Icon(Icons.notifications_none_rounded),
-            onPressed: () {},  // placeholder — notifications not yet implemented
-          ),
+          // Search & notifications are Phase 2 features — the icons are hidden
+          // until wired so they don't present a dead, non-functional affordance.
           IconButton(
             icon: const Icon(Icons.settings_rounded),
             onPressed: () => context.push(Routes.settings),

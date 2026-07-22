@@ -1,6 +1,7 @@
 // lib/features/batch_scan/widgets/approval_card.dart
 import 'dart:io';
 import 'package:flutter/material.dart';
+import '../../../core/l10n/generated/app_localizations.dart';
 
 /// Slides up from the bottom after a page is captured.
 /// Shows thumbnail, yellow progress bar (auto-approve countdown), approve/reject buttons.
@@ -35,7 +36,9 @@ class _ApprovalCardState extends State<ApprovalCard> {
   }
 
   @override
-  Widget build(BuildContext context) => AnimatedSlide(
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    return AnimatedSlide(
     duration: const Duration(milliseconds: 250),
     curve: Curves.easeOut,
     offset: _offset,
@@ -55,10 +58,10 @@ class _ApprovalCardState extends State<ApprovalCard> {
               child: Image.file(File(widget.imagePath), width: 60, height: 80, fit: BoxFit.cover),
             ),
             const SizedBox(width: 16),
-            const Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('Trang đã chụp', style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
-              SizedBox(height: 4),
-              Text('Tự động duyệt sau vài giây...', style: TextStyle(color: Colors.white54, fontSize: 12)),
+            Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(l10n.pageCaptured, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+              const SizedBox(height: 4),
+              Text(l10n.batchAutoApprove, style: const TextStyle(color: Colors.white54, fontSize: 12)),
             ])),
             IconButton(
               icon: const Icon(Icons.close, color: Colors.white54),
@@ -68,7 +71,7 @@ class _ApprovalCardState extends State<ApprovalCard> {
             FilledButton(
               style: FilledButton.styleFrom(backgroundColor: const Color(0xFF14B8A6)),
               onPressed: widget.onApprove,
-              child: const Text('Duyệt'),
+              child: Text(l10n.batchApprove),
             ),
           ]),
         ),
@@ -86,4 +89,5 @@ class _ApprovalCardState extends State<ApprovalCard> {
       ]),
     ),
   );
+  }
 }
