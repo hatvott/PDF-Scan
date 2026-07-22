@@ -1605,4 +1605,18 @@ Method: Code changes + `flutter gen-l10n` + `flutter analyze` (changed dirs: `No
 
 The crop isolate and filter isolate (now wrapped in try/finally, R12P2-02) ran cleanly through Crop → Enhance → Review with no stuck spinner — no regression on the happy path.
 
-**R12P2-01 — new evidence (real document):** the **B&W preview** (GPU 8× linear-contrast matrix) renders continuous-tone and makes the faint printed copyright text nearly disappear, while the exported output uses an Otsu hard threshold. Confirms preview ≠ export for B&W, and shows a content-loss risk (faint text may be dropped by the threshold). Screenshots: `docs/qa/screenshots/r14_06_enhance_clean.png` (Clean preview) vs `r14_07_enhance_bw_preview.png` (B&W preview). R12P2-01 remains open pending an align-preview-to-algorithm decision.
+**R12P2-01 — new evidence (real document):** the **B&W preview** (GPU 8× linear-contrast matrix) renders continuous-tone and makes the faint printed copyright text nearly disappear, while the exported output uses an Otsu hard threshold. Confirms preview ≠ export for B&W, and shows a content-loss risk (faint text may be dropped by the threshold). Screenshots: `docs/qa/screenshots/r14_06_enhance_clean.png` (Clean preview) vs `r14_07_enhance_bw_preview.png` (B&W preview).
+
+---
+
+## Round 15 — R12P2-01 fix (WYSIWYG preview)
+
+Fix Date: 2026-07-18
+Approach: make the enhance preview run the **same algorithm as export** on a **downscaled** copy (histogram ≈ full-res, so Otsu/percentile thresholds resolve to the same values → faithful WYSIWYG), instead of the linear GPU-matrix approximation. Export quality is unchanged (still full-res Otsu/percentile).
+
+Changes:
+- `image_filters.dart` — new `previewBytes(inputPath, filter, {maxDim=1000})` + top-level `_previewInIsolate` (decode → downscale to ≤1000px → same `_cleanFilter`/`_bwFilter`/grayscale → JPEG bytes). Wrapped in try/catch (falls back to original bytes). GPU `colorFilterFor` retained but repurposed as an *instant placeholder* only.
+- `enhance_screen.dart` — `filterPreviewProvider` now returns `Uint8List` via `previewBytes` (Riverpod caches per (path, filter) → re-selecting is instant). `_PreviewPane` is a `ConsumerWidget` again: shows the instant GPU placeholder while the accurate preview computes, then swaps to `Image.memory(bytes)` (`gaplessPlayback`). Regenerated `enhance_screen.g.dart` (provider type String→Uint8List).
+
+Verification: `flutter analyze lib/features/enhance` → **No issues found!** `build_runner` OK.
+**Device verification PENDING** — the Pixel 6a was physically disconnected before the WYSIWYG preview-vs-export comparison could be captured on the real document. Not committed yet.

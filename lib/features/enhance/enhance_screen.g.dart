@@ -6,7 +6,7 @@ part of 'enhance_screen.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$filterPreviewHash() => r'1ed9c830a8cdf79ac89eebe022675b38bb64333f';
+String _$filterPreviewHash() => r'cca1e0909d3fef8ed24c5aa017a1a122a2756558';
 
 /// Copied from Dart SDK
 class _SystemHash {
@@ -34,7 +34,7 @@ class _SystemHash {
 const filterPreviewProvider = FilterPreviewFamily();
 
 /// See also [filterPreview].
-class FilterPreviewFamily extends Family<AsyncValue<String>> {
+class FilterPreviewFamily extends Family<AsyncValue<Uint8List>> {
   /// See also [filterPreview].
   const FilterPreviewFamily();
 
@@ -75,7 +75,7 @@ class FilterPreviewFamily extends Family<AsyncValue<String>> {
 }
 
 /// See also [filterPreview].
-class FilterPreviewProvider extends AutoDisposeFutureProvider<String> {
+class FilterPreviewProvider extends AutoDisposeFutureProvider<Uint8List> {
   /// See also [filterPreview].
   FilterPreviewProvider(
     String imagePath,
@@ -115,7 +115,7 @@ class FilterPreviewProvider extends AutoDisposeFutureProvider<String> {
 
   @override
   Override overrideWith(
-    FutureOr<String> Function(FilterPreviewRef provider) create,
+    FutureOr<Uint8List> Function(FilterPreviewRef provider) create,
   ) {
     return ProviderOverride(
       origin: this,
@@ -133,7 +133,7 @@ class FilterPreviewProvider extends AutoDisposeFutureProvider<String> {
   }
 
   @override
-  AutoDisposeFutureProviderElement<String> createElement() {
+  AutoDisposeFutureProviderElement<Uint8List> createElement() {
     return _FilterPreviewProviderElement(this);
   }
 
@@ -154,9 +154,7 @@ class FilterPreviewProvider extends AutoDisposeFutureProvider<String> {
   }
 }
 
-@Deprecated('Will be removed in 3.0. Use Ref instead')
-// ignore: unused_element
-mixin FilterPreviewRef on AutoDisposeFutureProviderRef<String> {
+mixin FilterPreviewRef on AutoDisposeFutureProviderRef<Uint8List> {
   /// The parameter `imagePath` of this provider.
   String get imagePath;
 
@@ -165,7 +163,7 @@ mixin FilterPreviewRef on AutoDisposeFutureProviderRef<String> {
 }
 
 class _FilterPreviewProviderElement
-    extends AutoDisposeFutureProviderElement<String> with FilterPreviewRef {
+    extends AutoDisposeFutureProviderElement<Uint8List> with FilterPreviewRef {
   _FilterPreviewProviderElement(super.provider);
 
   @override
@@ -174,4 +172,4 @@ class _FilterPreviewProviderElement
   ImageFilter get filter => (origin as FilterPreviewProvider).filter;
 }
 // ignore_for_file: type=lint
-// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member, deprecated_member_use_from_same_package
+// ignore_for_file: subtype_of_sealed_class, invalid_use_of_internal_member, invalid_use_of_visible_for_testing_member

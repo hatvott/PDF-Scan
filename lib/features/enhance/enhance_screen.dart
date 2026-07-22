@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -15,17 +16,19 @@ import 'image_filters.dart';
 part 'enhance_screen.g.dart';
 
 // ---------------------------------------------------------------------------
-// Preview provider — keyed on (imagePath, filter), auto-disposed.
-// Applies the selected filter to the first image only for a fast preview.
+// Preview provider — returns the accurate, downscaled WYSIWYG preview bytes
+// produced by the SAME algorithm as export. Riverpod caches the result per
+// (imagePath, filter), so re-selecting a filter is instant. The GPU
+// ColorFilter is only used as an instant placeholder while this computes.
 // ---------------------------------------------------------------------------
 
 @riverpod
-Future<String> filterPreview(
+Future<Uint8List> filterPreview(
   FilterPreviewRef ref,
   String imagePath,
   ImageFilter filter,
 ) async {
-  return ImageFilters.apply(imagePath, filter);
+  return ImageFilters.previewBytes(imagePath, filter);
 }
 
 // ---------------------------------------------------------------------------
@@ -125,7 +128,10 @@ class _EnhanceScreenState extends ConsumerState<EnhanceScreen> {
 }
 
 // ---------------------------------------------------------------------------
-// Preview pane
+// Preview pane — accurate WYSIWYG. Shows an instant GPU-approximated placeholder
+// while the real downscaled preview (same algorithm as export) computes in an
+// isolate, then swaps to the accurate bytes. Results are cached per filter, so
+// re-selecting a filter is instant.
 // ---------------------------------------------------------------------------
 
 class _PreviewPane extends ConsumerWidget {
@@ -136,23 +142,35 @@ class _PreviewPane extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final previewAsync =
-        ref.watch(filterPreviewProvider(imagePath, filter));
-
-    return previewAsync.when(
-      loading: () => const Center(child: CircularProgressIndicator()),
-      error: (_, __) => const Center(
+    final original = Image.file(
+      File(imagePath),
+      fit: BoxFit.contain,
+      errorBuilder: (_, __, ___) => const Center(
         child: Icon(Icons.broken_image_outlined,
             color: AppColors.textSecondary, size: 64),
       ),
-      data: (path) => Image.file(
-        File(path),
+    );
+
+    // Original needs no processing — render the file directly.
+    if (filter == ImageFilter.original) return original;
+
+    // Instant GPU-approximated placeholder shown until the accurate preview
+    // bytes arrive (typically a few tens of ms).
+    final colorFilter = ImageFilters.colorFilterFor(filter);
+    final placeholder = colorFilter == null
+        ? original
+        : ColorFiltered(colorFilter: colorFilter, child: original);
+
+    final preview = ref.watch(filterPreviewProvider(imagePath, filter));
+    return preview.when(
+      data: (bytes) => Image.memory(
+        bytes,
         fit: BoxFit.contain,
-        errorBuilder: (context, error, stackTrace) => const Center(
-          child: Icon(Icons.broken_image_outlined,
-              color: AppColors.textSecondary, size: 64),
-        ),
+        gaplessPlayback: true,
+        errorBuilder: (_, __, ___) => placeholder,
       ),
+      loading: () => placeholder,
+      error: (_, __) => placeholder,
     );
   }
 }

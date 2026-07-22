@@ -43,6 +43,49 @@ String _applyFilterInIsolate(_FilterArgs args) {
   return args.outputPath;
 }
 
+// Preview arguments: same filters as export, but on a downscaled copy so the
+// isolate returns in a few tens of ms. The histogram of a downscaled image is
+// nearly identical to the full-res one, so the Otsu threshold (B&W) and the
+// percentile stretch (Clean) resolve to the same values — the preview is a
+// faithful WYSIWYG match for the exported page, just at lower resolution.
+class _PreviewArgs {
+  final String inputPath;
+  final String filterName;
+  final int maxDim;
+  const _PreviewArgs({
+    required this.inputPath,
+    required this.filterName,
+    required this.maxDim,
+  });
+}
+
+Uint8List _previewInIsolate(_PreviewArgs args) {
+  final bytes = File(args.inputPath).readAsBytesSync();
+  var src = img.decodeImage(bytes);
+  if (src == null) return bytes; // undecodable — return the original bytes
+
+  // Downscale (preserving aspect) so filtering is fast; skip if already small.
+  if (src.width > args.maxDim || src.height > args.maxDim) {
+    src = src.width >= src.height
+        ? img.copyResize(src, width: args.maxDim)
+        : img.copyResize(src, height: args.maxDim);
+  }
+
+  final img.Image processed;
+  switch (args.filterName) {
+    case 'clean':
+      processed = _cleanFilter(src);
+    case 'bw':
+      processed = _bwFilter(src);
+    case 'grayscale':
+      processed = img.grayscale(src);
+    default:
+      processed = src; // original — return the (downscaled) source as-is
+  }
+
+  return img.encodeJpg(processed, quality: 85);
+}
+
 // Auto-level + background whitening.
 // Pass 1: histogram → 3rd/97th percentile for contrast stretch.
 // Pass 2: normalize luminance, whiten anything above 185.
@@ -160,10 +203,37 @@ abstract final class ImageFilters {
     ]),
   };
 
-  /// GPU-based [ColorFilter] for instant preview. Returns null for Original
-  /// (no filter needed — render the image as-is).
+  /// GPU-based [ColorFilter] used as an *instant placeholder* while the
+  /// accurate downscaled preview ([previewBytes]) computes. It is only a rough
+  /// linear approximation — the real filtered bytes replace it once ready.
+  /// Returns null for Original (render the image as-is).
   static ColorFilter? colorFilterFor(ImageFilter filter) =>
       _previewFilters[filter];
+
+  /// Accurate WYSIWYG preview: runs the *same* algorithm as [apply] on a
+  /// downscaled copy in a background isolate, returning encoded JPEG bytes.
+  /// Matches the exported page (same Otsu/percentile behaviour) but is fast
+  /// enough to show per filter selection. Falls back to the original bytes on
+  /// error. [maxDim] caps the longest side of the preview.
+  static Future<Uint8List> previewBytes(
+    String inputPath,
+    ImageFilter filter, {
+    int maxDim = 1000,
+  }) async {
+    try {
+      return await compute(
+        _previewInIsolate,
+        _PreviewArgs(
+          inputPath: inputPath,
+          filterName: filter.name,
+          maxDim: maxDim,
+        ),
+      );
+    } catch (e) {
+      debugPrint('ImageFilters.previewBytes failed: $e');
+      return File(inputPath).readAsBytes();
+    }
+  }
 
   /// Apply [filter] to [inputPath] in a background isolate.
   /// Returns [inputPath] unchanged for [ImageFilter.original].
