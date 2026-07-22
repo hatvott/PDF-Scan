@@ -86,9 +86,31 @@ Uint8List _previewInIsolate(_PreviewArgs args) {
   return img.encodeJpg(processed, quality: 85);
 }
 
-// Auto-level + background whitening.
+// Background-whitening curve for the Clean filter, applied to the
+// contrast-stretched luminance [v] (0..255).
+//
+// PRD: enhancement must NOT remove stamps, signatures, handwriting or faint
+// marks. The old rule (`if (v > 185) v = 255`) snapped everything above 185 to
+// pure white with a hard cliff, so faint pencil/light-gray marks that landed
+// just above 185 after the stretch were erased. This curve instead:
+//   • leaves everything at/below [kCleanKnee] untouched → faint marks survive,
+//   • snaps only genuine near-white background (>= [kCleanWhite]) to pure white,
+//   • eases the narrow band between the two up gently (no cliff).
+const int kCleanKnee = 210;
+const int kCleanWhite = 245;
+
+@visibleForTesting
+int cleanWhiten(int v) {
+  if (v >= kCleanWhite) return 255;
+  if (v <= kCleanKnee) return v;
+  final t = (v - kCleanKnee) / (kCleanWhite - kCleanKnee); // 0..1 shoulder
+  return (v + (255 - v) * t * t).round();
+}
+
+// Auto-level + gentle background whitening.
 // Pass 1: histogram → 3rd/97th percentile for contrast stretch.
-// Pass 2: normalize luminance, whiten anything above 185.
+// Pass 2: normalize luminance, then whiten the background via [cleanWhiten]
+//         (faint marks preserved; only near-white background snaps to white).
 img.Image _cleanFilter(img.Image src) {
   final gray = img.grayscale(src);
   final w = gray.width;
@@ -117,8 +139,8 @@ img.Image _cleanFilter(img.Image src) {
   for (int y = 0; y < h; y++) {
     for (int x = 0; x < w; x++) {
       final lum = gray.getPixel(x, y).r.toInt();
-      var v = ((lum - lo) * 255 / range).clamp(0, 255).toInt();
-      if (v > 185) v = 255;
+      final stretched = ((lum - lo) * 255 / range).clamp(0, 255).toInt();
+      final v = cleanWhiten(stretched);
       out.setPixelRgb(x, y, v, v, v);
     }
   }

@@ -1627,3 +1627,18 @@ Verification: `flutter analyze lib/features/enhance` → **No issues found!** `b
 - No crashes / RangeError through the crop + filter isolate pipeline; ReviewPagesScreen i18n (R13P3-01) re-confirmed English.
 
 Note: the plain-surface test frame shows the Clean filter's aggressive whitening clearly; **R12P2-04** (Clean may over-whiten faint marks) is now *visible in-preview* thanks to WYSIWYG, so a user can pick Original/Grayscale when it's too strong — but tuning the Clean whitening threshold against a faint-handwriting sample remains a separate open item.
+
+---
+
+## Round 17 — R12P2-04 fix (Clean whitening preserves faint marks)
+
+Fix Date: 2026-07-18
+Problem: Clean applied `if (v > 185) v = 255` after the contrast stretch — a hard cliff that snapped everything above 185 to pure white, erasing faint pencil/light-gray handwriting that landed just above the cutoff. Violated PRD ("enhancement must not remove stamps, signatures, handwriting, or colored marks").
+
+Fix (`image_filters.dart`):
+- Replaced the hard cliff with a soft-shoulder curve `cleanWhiten(v)` (`@visibleForTesting`): values `≤ kCleanKnee (210)` are left untouched (faint marks survive), `≥ kCleanWhite (245)` snap to pure white (clean background), and the 210–245 band eases up gently (quadratic, monotonic — no cliff). Knee sits well above the old 185 cutoff.
+- Added `test/features/enhance/clean_filter_test.dart` (5 tests, all pass) pinning: faint marks ≤210 preserved, background ≥245 → white, shoulder monotonic and never fully erases, dark ink untouched, knee > 185 regression guard.
+
+Verification: `flutter test` (5/5 pass), `flutter analyze lib/features/enhance test/features/enhance` → **No issues found!**
+
+**Device-verified CONFIRMED (2026-07-18, Pixel 6a) with a REAL handwritten document** (blue-ink Vietnamese notes) — `r17_03_enhance_clean.png`: the Clean preview whitens the paper background to clean white **while preserving every handwriting stroke**, including thin/faint ones and a light circle — none erased. Because preview and export share `_cleanFilter`/`cleanWhiten` (R12P2-01), the exported PDF matches. No crashes/RangeError through the pipeline. **R12P2-04 CLOSED.**
