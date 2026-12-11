@@ -721,6 +721,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Must have at least 1 page'**
   String get minOnePage;
+
+  /// No description provided for @scanFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan failed. Please try again.'**
+  String get scanFailed;
 }
 
 class _AppLocalizationsDelegate

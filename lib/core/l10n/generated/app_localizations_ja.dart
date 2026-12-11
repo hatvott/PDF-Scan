@@ -332,4 +332,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get minOnePage => '少なくとも1ページ必要です';
+
+  @override
+  String get scanFailed => 'Scan failed. Please try again.';
 }

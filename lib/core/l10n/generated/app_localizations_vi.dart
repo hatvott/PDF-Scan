@@ -350,4 +350,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get minOnePage => 'Phải có ít nhất 1 trang';
+
+  @override
+  String get scanFailed => 'Quét không thành công. Vui lòng thử lại.';
 }

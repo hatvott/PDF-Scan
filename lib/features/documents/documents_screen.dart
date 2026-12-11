@@ -6,6 +6,7 @@ import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import '../../core/widgets/points_badge.dart';
+import '../scan/document_detector.dart';
 import 'documents_provider.dart';
 import 'widgets/document_card.dart';
 
@@ -66,6 +67,19 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _ActionGrid extends ConsumerWidget {
+  Future<void> _startBatch(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final failed = AppLocalizations.of(context).scanFailed;
+    try {
+      final pages = await DocumentDetector.scanBatch();
+      if (pages.isNotEmpty && context.mounted) {
+        context.push(Routes.batchReview, extra: pages);
+      }
+    } catch (_) {
+      messenger.showSnackBar(SnackBar(content: Text(failed)));
+    }
+  }
+
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rc = ref.watch(remoteConfigProvider);
@@ -75,7 +89,7 @@ class _ActionGrid extends ConsumerWidget {
         color: const Color(0xFF14B8A6), onTap: () => context.push(Routes.scan)),
       if (rc.enableBatchScan)
         _ActionCard(label: l10n.scanBatch, icon: Icons.burst_mode_rounded,
-          color: const Color(0xFF0F766E), onTap: () => context.push(Routes.batchScan)),
+          color: const Color(0xFF0F766E), onTap: () => _startBatch(context)),
       _ActionCard(label: 'Gallery', icon: Icons.folder_rounded,
         color: const Color(0xFF6366F1), onTap: () {
           ScaffoldMessenger.of(context).showSnackBar(

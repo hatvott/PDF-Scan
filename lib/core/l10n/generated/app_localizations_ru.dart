@@ -338,4 +338,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get minOnePage => 'Должна быть хотя бы 1 страница';
+
+  @override
+  String get scanFailed => 'Scan failed. Please try again.';
 }

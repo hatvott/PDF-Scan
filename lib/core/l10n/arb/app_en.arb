@@ -112,5 +112,6 @@
   "exportPdf": "Export PDF",
   "exportShare": "Share",
   "exportSave": "Save to device",
-  "minOnePage": "Must have at least 1 page"
+  "minOnePage": "Must have at least 1 page",
+  "scanFailed": "Scan failed. Please try again."
 }

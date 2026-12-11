@@ -332,4 +332,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get minOnePage => '최소 1페이지 필요';
+
+  @override
+  String get scanFailed => 'Scan failed. Please try again.';
 }

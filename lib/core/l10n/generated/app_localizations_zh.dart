@@ -332,4 +332,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get minOnePage => '必须至少有1页';
+
+  @override
+  String get scanFailed => 'Scan failed. Please try again.';
 }

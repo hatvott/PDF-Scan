@@ -1,6 +1,6 @@
 // lib/features/scan/document_detector.dart
 import 'dart:math';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/services.dart';
 import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
 
 class DocumentDetector {
@@ -25,6 +25,35 @@ class DocumentDetector {
   }
 
   void close() => _scanner.close();
+
+  /// Maximum pages per batch session.
+  static const batchPageLimit = 50;
+
+  /// Launches the ML Kit scanner for a multi-page session (auto-crop and
+  /// perspective correction are done by the scanner). Returns [] if the user
+  /// cancels; other failures are rethrown so the UI can report them.
+  static Future<List<String>> scanBatch() async {
+    final scanner = DocumentScanner(
+      options: DocumentScannerOptions(
+        documentFormat: DocumentFormat.jpeg,
+        mode: ScannerMode.full,
+        pageLimit: batchPageLimit,
+        isGalleryImport: false,
+      ),
+    );
+    try {
+      return (await scanner.scanDocument()).images;
+    } on PlatformException catch (e) {
+      if (isCancel(e)) return [];
+      rethrow;
+    } finally {
+      await scanner.close();
+    }
+  }
+
+  /// The plugin reports a user cancel as an error with this message.
+  static bool isCancel(PlatformException e) =>
+      (e.message ?? '').toLowerCase().contains('cancel');
 
   /// Converts 4 detected corner offsets to a confidence score 0.0–1.0.
   /// Larger, more rectangular quadrilateral = higher confidence.

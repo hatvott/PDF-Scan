@@ -336,4 +336,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get minOnePage => 'En az 1 sayfa olmalı';
+
+  @override
+  String get scanFailed => 'Scan failed. Please try again.';
 }

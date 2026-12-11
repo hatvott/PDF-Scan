@@ -338,4 +338,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get minOnePage => 'Muss mindestens 1 Seite haben';
+
+  @override
+  String get scanFailed => 'Scan failed. Please try again.';
 }

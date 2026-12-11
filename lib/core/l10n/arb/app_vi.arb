@@ -98,5 +98,6 @@
   "exportPdf": "Xuất PDF",
   "exportShare": "Chia sẻ",
   "exportSave": "Lưu vào thiết bị",
-  "minOnePage": "Phải có ít nhất 1 trang"
+  "minOnePage": "Phải có ít nhất 1 trang",
+  "scanFailed": "Quét không thành công. Vui lòng thử lại."
 }
