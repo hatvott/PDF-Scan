@@ -27,58 +27,10 @@ class AppLocalizationsDe extends AppLocalizations {
   String get noDocuments => 'Scannen Sie Ihr erstes Dokument';
 
   @override
-  String get earnPoints => 'Punkte sammeln';
-
-  @override
-  String get earnFree => 'Punkte kostenlos verdienen';
-
-  @override
-  String get watchAd => 'Werbung ansehen';
-
-  @override
-  String watchAdPoints(int points) {
-    return 'Werbung ansehen · +${points}Pkt erhalten';
-  }
-
-  @override
-  String get watchClip => 'Video ansehen';
-
-  @override
-  String watchClipPoints(int points) {
-    return 'Clip ansehen · +${points}Pkt erhalten';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '$points Pkt';
-  }
-
-  @override
-  String get pointsLow => 'Wenig Punkte — mehr sammeln';
-
-  @override
-  String get insufficientPoints => 'Nicht genug Punkte';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pages Seiten · −${cost}Pkt · ${remaining}Pkt verbleibend';
-  }
-
-  @override
   String get exportSuccess => 'PDF erfolgreich exportiert!';
 
   @override
   String get noWatermark => 'Kein Wasserzeichen';
-
-  @override
-  String pointsSpent(int cost) {
-    return 'Ausgegeben: −${cost}Pkt';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return 'Verbleibend: ${points}Pkt';
-  }
 
   @override
   String get cropImage => 'Bild anpassen';
@@ -157,13 +109,6 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsLanguage => 'Sprache';
 
   @override
-  String get settingsAutoApprove => 'Bilder automatisch genehmigen';
-
-  @override
-  String get settingsAutoApproveDesc =>
-      'Wartezeit vor automatischer Genehmigung';
-
-  @override
   String get settingsQuality => 'PDF-Qualität';
 
   @override
@@ -228,52 +173,9 @@ class AppLocalizationsDe extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => 'Auf Pro upgraden';
-
-  @override
-  String get proSubtitle => 'Einmalig kaufen, für immer nutzen.';
-
-  @override
-  String get proFeatureAds => 'Alle Werbung entfernen';
-
-  @override
-  String get proFeatureCoins => 'Unbegrenzte Punkte — unbegrenzte Scans';
-
-  @override
-  String get proFeatureAll => 'Alle aktuellen und zukünftigen Funktionen';
-
-  @override
-  String get proUpgradeButton => 'Auf Pro upgraden — \$2.99';
-
-  @override
-  String get proRestorePurchases => 'Käufe wiederherstellen';
-
-  @override
-  String get proAlreadyPro => 'Sie sind bereits Pro-Nutzer!';
-
-  @override
-  String get proNoHiddenTrial =>
-      'Keine versteckte Testphase. Keine automatische Verlängerung.';
-
-  @override
-  String get batchScanTitle => 'Stapelscan';
-
-  @override
   String batchScanPages(int count) {
     return '$count Seiten';
   }
-
-  @override
-  String get batchAutoApprove => 'Automatische Genehmigung in Kürze...';
-
-  @override
-  String get batchApprove => 'Genehmigen';
-
-  @override
-  String get batchFinish => 'Beenden';
 
   @override
   String get batchReviewTitle => 'Seiten überprüfen';
@@ -295,37 +197,6 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get aiCleanHint =>
       'Gedrückt halten für Original · Loslassen für Ergebnis';
-
-  @override
-  String get earnBalance => 'Aktuelles Guthaben';
-
-  @override
-  String get earnShortAdTitle => 'Kurze Werbung ansehen (~30 Sek.)';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '+${points}Pkt pro Ansicht';
-  }
-
-  @override
-  String get earnClipTitle => 'Videoclip ansehen (~60 Sek.)';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '+${points}Pkt pro Ansicht';
-  }
-
-  @override
-  String get earnWatchNow => 'Jetzt ansehen';
-
-  @override
-  String get earnWatchClip => 'Clip ansehen';
-
-  @override
-  String get earnProUpsellTitle => 'Auf Pro upgraden';
-
-  @override
-  String get earnProUpsellSubtitle => 'Unbegrenzte Punkte + keine Werbung';
 
   @override
   String get exportPdf => 'PDF exportieren';

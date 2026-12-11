@@ -27,58 +27,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get noDocuments => 'สแกนเอกสารแรกของคุณ';
 
   @override
-  String get earnPoints => 'รับคะแนน';
-
-  @override
-  String get earnFree => 'รับคะแนนฟรี';
-
-  @override
-  String get watchAd => 'ดูโฆษณา';
-
-  @override
-  String watchAdPoints(int points) {
-    return 'ดูโฆษณา · รับ +$pointsคะแนน';
-  }
-
-  @override
-  String get watchClip => 'ดูวิดีโอ';
-
-  @override
-  String watchClipPoints(int points) {
-    return 'ดูคลิป · รับ +$pointsคะแนน';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '$points คะแนน';
-  }
-
-  @override
-  String get pointsLow => 'คะแนนน้อย — รับเพิ่มเติม';
-
-  @override
-  String get insufficientPoints => 'คะแนนไม่เพียงพอ';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pages หน้า · −$costคะแนน · เหลือ $remainingคะแนน';
-  }
-
-  @override
   String get exportSuccess => 'ส่งออก PDF สำเร็จ!';
 
   @override
   String get noWatermark => 'ไม่มีลายน้ำ';
-
-  @override
-  String pointsSpent(int cost) {
-    return 'ใช้ไป: −$costคะแนน';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return 'เหลือ: $pointsคะแนน';
-  }
 
   @override
   String get cropImage => 'ปรับภาพ';
@@ -157,12 +109,6 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsLanguage => 'ภาษา';
 
   @override
-  String get settingsAutoApprove => 'อนุมัติรูปภาพอัตโนมัติ';
-
-  @override
-  String get settingsAutoApproveDesc => 'เวลารอก่อนการอนุมัติอัตโนมัติ';
-
-  @override
   String get settingsQuality => 'คุณภาพ PDF';
 
   @override
@@ -227,52 +173,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => 'อัปเกรดเป็น Pro';
-
-  @override
-  String get proSubtitle => 'ซื้อครั้งเดียว ใช้ตลอดไป';
-
-  @override
-  String get proFeatureAds => 'ลบโฆษณาทั้งหมด';
-
-  @override
-  String get proFeatureCoins => 'คะแนนไม่จำกัด — สแกนไม่จำกัด';
-
-  @override
-  String get proFeatureAll => 'ฟีเจอร์ทั้งหมดในปัจจุบันและอนาคต';
-
-  @override
-  String get proUpgradeButton => 'อัปเกรดเป็น Pro — \$2.99';
-
-  @override
-  String get proRestorePurchases => 'กู้คืนการซื้อ';
-
-  @override
-  String get proAlreadyPro => 'คุณเป็น Pro แล้ว!';
-
-  @override
-  String get proNoHiddenTrial =>
-      'ไม่มีช่วงทดลองซ่อนอยู่ ไม่มีการต่ออายุอัตโนมัติ';
-
-  @override
-  String get batchScanTitle => 'สแกนชุด';
-
-  @override
   String batchScanPages(int count) {
     return '$count หน้า';
   }
-
-  @override
-  String get batchAutoApprove => 'อนุมัติอัตโนมัติในไม่ช้า...';
-
-  @override
-  String get batchApprove => 'อนุมัติ';
-
-  @override
-  String get batchFinish => 'เสร็จสิ้น';
 
   @override
   String get batchReviewTitle => 'ตรวจสอบหน้า';
@@ -293,37 +196,6 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get aiCleanHint => 'กดค้างเพื่อดูต้นฉบับ · ปล่อยเพื่อดูผลลัพธ์';
-
-  @override
-  String get earnBalance => 'ยอดคงเหลือปัจจุบัน';
-
-  @override
-  String get earnShortAdTitle => 'ดูโฆษณาสั้น (~30 วิ)';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '+$pointsคะแนนต่อครั้ง';
-  }
-
-  @override
-  String get earnClipTitle => 'ดูคลิปวิดีโอ (~60 วิ)';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '+$pointsคะแนนต่อครั้ง';
-  }
-
-  @override
-  String get earnWatchNow => 'ดูเลย';
-
-  @override
-  String get earnWatchClip => 'ดูคลิป';
-
-  @override
-  String get earnProUpsellTitle => 'อัปเกรดเป็น Pro';
-
-  @override
-  String get earnProUpsellSubtitle => 'คะแนนไม่จำกัด + ไม่มีโฆษณา';
 
   @override
   String get exportPdf => 'ส่งออก PDF';

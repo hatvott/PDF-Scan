@@ -27,58 +27,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get noDocuments => 'İlk belgenizi tarayın';
 
   @override
-  String get earnPoints => 'Puan kazan';
-
-  @override
-  String get earnFree => 'Ücretsiz puan kazan';
-
-  @override
-  String get watchAd => 'Reklam izle';
-
-  @override
-  String watchAdPoints(int points) {
-    return 'Reklam izle · +${points}puan kazan';
-  }
-
-  @override
-  String get watchClip => 'Video izle';
-
-  @override
-  String watchClipPoints(int points) {
-    return 'Klip izle · +${points}puan kazan';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '$points puan';
-  }
-
-  @override
-  String get pointsLow => 'Puan az — daha fazla kazan';
-
-  @override
-  String get insufficientPoints => 'Yetersiz puan';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pages sayfa · −${cost}puan · kalan ${remaining}puan';
-  }
-
-  @override
   String get exportSuccess => 'PDF başarıyla dışa aktarıldı!';
 
   @override
   String get noWatermark => 'Filigran yok';
-
-  @override
-  String pointsSpent(int cost) {
-    return 'Harcanan: −${cost}puan';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return 'Kalan: ${points}puan';
-  }
 
   @override
   String get cropImage => 'Görüntüyü ayarla';
@@ -157,12 +109,6 @@ class AppLocalizationsTr extends AppLocalizations {
   String get settingsLanguage => 'Dil';
 
   @override
-  String get settingsAutoApprove => 'Görüntüleri otomatik onayla';
-
-  @override
-  String get settingsAutoApproveDesc => 'Otomatik onaydan önce bekleme süresi';
-
-  @override
   String get settingsQuality => 'PDF Kalitesi';
 
   @override
@@ -227,51 +173,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => 'Pro\'ya Yükselt';
-
-  @override
-  String get proSubtitle => 'Bir kez satın al, sonsuza kadar kullan.';
-
-  @override
-  String get proFeatureAds => 'Tüm reklamları kaldır';
-
-  @override
-  String get proFeatureCoins => 'Sınırsız puan — sınırsız tarama';
-
-  @override
-  String get proFeatureAll => 'Tüm mevcut ve gelecek özellikler';
-
-  @override
-  String get proUpgradeButton => 'Pro\'ya Yükselt — \$2.99';
-
-  @override
-  String get proRestorePurchases => 'Satın almaları geri yükle';
-
-  @override
-  String get proAlreadyPro => 'Zaten Pro kullanıcısısınız!';
-
-  @override
-  String get proNoHiddenTrial => 'Gizli deneme yok. Otomatik yenileme yok.';
-
-  @override
-  String get batchScanTitle => 'Toplu Tarama';
-
-  @override
   String batchScanPages(int count) {
     return '$count sayfa';
   }
-
-  @override
-  String get batchAutoApprove => 'Otomatik onaylama yakında...';
-
-  @override
-  String get batchApprove => 'Onayla';
-
-  @override
-  String get batchFinish => 'Bitir';
 
   @override
   String get batchReviewTitle => 'Sayfaları gözden geçir';
@@ -293,37 +197,6 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get aiCleanHint =>
       'Orijinali görmek için basılı tut · Sonucu görmek için bırak';
-
-  @override
-  String get earnBalance => 'Mevcut bakiye';
-
-  @override
-  String get earnShortAdTitle => 'Kısa reklam izle (~30 sn)';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return 'Görüntüleme başına +${points}puan';
-  }
-
-  @override
-  String get earnClipTitle => 'Video klip izle (~60 sn)';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return 'Görüntüleme başına +${points}puan';
-  }
-
-  @override
-  String get earnWatchNow => 'Şimdi izle';
-
-  @override
-  String get earnWatchClip => 'Klip izle';
-
-  @override
-  String get earnProUpsellTitle => 'Pro\'ya Yükselt';
-
-  @override
-  String get earnProUpsellSubtitle => 'Sınırsız puan + reklam yok';
 
   @override
   String get exportPdf => 'PDF\'yi dışa aktar';

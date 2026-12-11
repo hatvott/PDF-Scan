@@ -33,35 +33,7 @@ class SettingsScreen extends ConsumerWidget {
             onTap: () => context.push(Routes.languageSelect),
           ),
 
-          // 2. Auto-approve delay (for batch scan)
-          Consumer(builder: (_, ref, __) {
-            final settings = ref.watch(settingsProvider);
-            return ListTile(
-              leading: const Icon(Icons.timer_outlined),
-              title: Text(l10n.settingsAutoApprove),
-              subtitle: Text(l10n.settingsAutoApproveDesc),
-              trailing: SegmentedButton<int>(
-                segments: const [
-                  ButtonSegment(value: 3, label: Text('3s')),
-                  ButtonSegment(value: 4, label: Text('4s')),
-                  ButtonSegment(value: 5, label: Text('5s')),
-                ],
-                selected: {settings.autoApproveDelaySeconds},
-                onSelectionChanged: (s) async {
-                  final box = ref.read(settingsBoxProvider);
-                  final updated = AppSettings(
-                    autoApproveDelaySeconds: s.first,
-                    showEarnStripInCamera: settings.showEarnStripInCamera,
-                    outputQuality: settings.outputQuality,
-                  );
-                  await box.put('settings', updated);
-                  ref.invalidate(settingsProvider);
-                },
-              ),
-            );
-          }),
-
-          // 3. Output quality
+          // 2. Output quality
           Consumer(builder: (_, ref, __) {
             final settings = ref.watch(settingsProvider);
             return ListTile(
@@ -79,8 +51,6 @@ class SettingsScreen extends ConsumerWidget {
                   if (v == null) return;
                   final box = ref.read(settingsBoxProvider);
                   final updated = AppSettings(
-                    autoApproveDelaySeconds: settings.autoApproveDelaySeconds,
-                    showEarnStripInCamera: settings.showEarnStripInCamera,
                     outputQuality: v,
                   );
                   await box.put('settings', updated);

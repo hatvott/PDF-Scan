@@ -10,8 +10,6 @@ import '../../features/review/batch_review_screen.dart';
 import '../../features/export/export_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/premium/remove_ads_screen.dart';
-import '../../features/premium/pro_screen.dart';
-import '../../features/earn/earn_points_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/onboarding/language_select_screen.dart';
 import '../../features/settings/privacy_screen.dart';
@@ -32,8 +30,6 @@ abstract final class Routes {
   static const batchReview = '/batch-review';
   // ignore: constant_identifier_names
   static const export_ = '/export';
-  static const earnPoints = '/earn-points';
-  static const pro = '/pro';
   static const premium = '/premium';
   static const settings = '/settings';
   static const privacy = '/privacy';
@@ -116,16 +112,6 @@ GoRouter router(RouterRef ref) {
           final imagePaths = state.extra as List<String>;
           return ExportScreen(imagePaths: imagePaths);
         },
-      ),
-      GoRoute(
-        path: Routes.earnPoints,
-        name: 'earnPoints',
-        builder: (_, __) => const EarnPointsScreen(),
-      ),
-      GoRoute(
-        path: Routes.pro,
-        name: 'pro',
-        builder: (_, __) => const ProScreen(),
       ),
       GoRoute(
         path: Routes.premium,

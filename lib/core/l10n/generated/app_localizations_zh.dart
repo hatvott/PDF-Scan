@@ -27,58 +27,10 @@ class AppLocalizationsZh extends AppLocalizations {
   String get noDocuments => '扫描您的第一个文件';
 
   @override
-  String get earnPoints => '赚取积分';
-
-  @override
-  String get earnFree => '免费赚取积分';
-
-  @override
-  String get watchAd => '观看广告';
-
-  @override
-  String watchAdPoints(int points) {
-    return '观看广告 · 获得+$points分';
-  }
-
-  @override
-  String get watchClip => '观看视频';
-
-  @override
-  String watchClipPoints(int points) {
-    return '观看视频 · 获得+$points分';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '$points分';
-  }
-
-  @override
-  String get pointsLow => '积分不足 — 请赚取更多';
-
-  @override
-  String get insufficientPoints => '积分不足';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pages页 · −$cost分 · 剩余$remaining分';
-  }
-
-  @override
   String get exportSuccess => 'PDF导出成功！';
 
   @override
   String get noWatermark => '无水印';
-
-  @override
-  String pointsSpent(int cost) {
-    return '已用：−$cost分';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return '剩余：$points分';
-  }
 
   @override
   String get cropImage => '调整图像';
@@ -154,12 +106,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsLanguage => '语言';
 
   @override
-  String get settingsAutoApprove => '自动批准图像';
-
-  @override
-  String get settingsAutoApproveDesc => '自动批准前的等待时间';
-
-  @override
   String get settingsQuality => 'PDF质量';
 
   @override
@@ -224,51 +170,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => '升级Pro';
-
-  @override
-  String get proSubtitle => '一次购买，永久使用。';
-
-  @override
-  String get proFeatureAds => '去除所有广告';
-
-  @override
-  String get proFeatureCoins => '无限积分 — 无限制扫描';
-
-  @override
-  String get proFeatureAll => '所有当前和未来功能';
-
-  @override
-  String get proUpgradeButton => '升级Pro — \$2.99';
-
-  @override
-  String get proRestorePurchases => '恢复购买';
-
-  @override
-  String get proAlreadyPro => '您已是Pro用户！';
-
-  @override
-  String get proNoHiddenTrial => '无隐藏试用。无自动续订。';
-
-  @override
-  String get batchScanTitle => '批量扫描';
-
-  @override
   String batchScanPages(int count) {
     return '$count页';
   }
-
-  @override
-  String get batchAutoApprove => '即将自动批准...';
-
-  @override
-  String get batchApprove => '批准';
-
-  @override
-  String get batchFinish => '完成';
 
   @override
   String get batchReviewTitle => '审阅页面';
@@ -289,37 +193,6 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get aiCleanHint => '按住查看原图 · 松开查看结果';
-
-  @override
-  String get earnBalance => '当前余额';
-
-  @override
-  String get earnShortAdTitle => '观看短广告（约30秒）';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '每次+$points分';
-  }
-
-  @override
-  String get earnClipTitle => '观看视频（约60秒）';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '每次+$points分';
-  }
-
-  @override
-  String get earnWatchNow => '立即观看';
-
-  @override
-  String get earnWatchClip => '观看视频';
-
-  @override
-  String get earnProUpsellTitle => '升级Pro';
-
-  @override
-  String get earnProUpsellSubtitle => '无限积分 + 去广告';
 
   @override
   String get exportPdf => '导出PDF';

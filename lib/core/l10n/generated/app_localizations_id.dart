@@ -27,58 +27,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get noDocuments => 'Pindai dokumen pertama Anda';
 
   @override
-  String get earnPoints => 'Dapatkan poin';
-
-  @override
-  String get earnFree => 'Dapatkan poin gratis';
-
-  @override
-  String get watchAd => 'Tonton iklan';
-
-  @override
-  String watchAdPoints(int points) {
-    return 'Tonton iklan · Dapatkan +${points}poin';
-  }
-
-  @override
-  String get watchClip => 'Tonton video';
-
-  @override
-  String watchClipPoints(int points) {
-    return 'Tonton klip · Dapatkan +${points}poin';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '$points poin';
-  }
-
-  @override
-  String get pointsLow => 'Poin rendah — dapatkan lebih banyak';
-
-  @override
-  String get insufficientPoints => 'Poin tidak cukup';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pages halaman · −${cost}poin · sisa ${remaining}poin';
-  }
-
-  @override
   String get exportSuccess => 'PDF berhasil diekspor!';
 
   @override
   String get noWatermark => 'Tanpa tanda air';
-
-  @override
-  String pointsSpent(int cost) {
-    return 'Digunakan: −${cost}poin';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return 'Sisa: ${points}poin';
-  }
 
   @override
   String get cropImage => 'Sesuaikan gambar';
@@ -157,13 +109,6 @@ class AppLocalizationsId extends AppLocalizations {
   String get settingsLanguage => 'Bahasa';
 
   @override
-  String get settingsAutoApprove => 'Setujui gambar secara otomatis';
-
-  @override
-  String get settingsAutoApproveDesc =>
-      'Waktu tunggu sebelum persetujuan otomatis';
-
-  @override
   String get settingsQuality => 'Kualitas PDF';
 
   @override
@@ -228,52 +173,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => 'Upgrade ke Pro';
-
-  @override
-  String get proSubtitle => 'Beli sekali, gunakan selamanya.';
-
-  @override
-  String get proFeatureAds => 'Hapus semua iklan';
-
-  @override
-  String get proFeatureCoins => 'Poin tak terbatas — pemindaian tak terbatas';
-
-  @override
-  String get proFeatureAll => 'Semua fitur saat ini dan masa depan';
-
-  @override
-  String get proUpgradeButton => 'Upgrade ke Pro — \$2.99';
-
-  @override
-  String get proRestorePurchases => 'Pulihkan pembelian';
-
-  @override
-  String get proAlreadyPro => 'Anda sudah Pro!';
-
-  @override
-  String get proNoHiddenTrial =>
-      'Tanpa uji coba tersembunyi. Tanpa perpanjangan otomatis.';
-
-  @override
-  String get batchScanTitle => 'Pindai massal';
-
-  @override
   String batchScanPages(int count) {
     return '$count halaman';
   }
-
-  @override
-  String get batchAutoApprove => 'Persetujuan otomatis sebentar lagi...';
-
-  @override
-  String get batchApprove => 'Setujui';
-
-  @override
-  String get batchFinish => 'Selesai';
 
   @override
   String get batchReviewTitle => 'Tinjau halaman';
@@ -295,37 +197,6 @@ class AppLocalizationsId extends AppLocalizations {
   @override
   String get aiCleanHint =>
       'Tahan untuk melihat asli · Lepas untuk melihat hasil';
-
-  @override
-  String get earnBalance => 'Saldo saat ini';
-
-  @override
-  String get earnShortAdTitle => 'Tonton iklan singkat (~30 dtk)';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '+${points}poin per penayangan';
-  }
-
-  @override
-  String get earnClipTitle => 'Tonton klip video (~60 dtk)';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '+${points}poin per penayangan';
-  }
-
-  @override
-  String get earnWatchNow => 'Tonton sekarang';
-
-  @override
-  String get earnWatchClip => 'Tonton klip';
-
-  @override
-  String get earnProUpsellTitle => 'Upgrade ke Pro';
-
-  @override
-  String get earnProUpsellSubtitle => 'Poin tak terbatas + tanpa iklan';
 
   @override
   String get exportPdf => 'Ekspor PDF';

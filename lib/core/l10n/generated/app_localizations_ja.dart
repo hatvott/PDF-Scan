@@ -27,58 +27,10 @@ class AppLocalizationsJa extends AppLocalizations {
   String get noDocuments => '最初のドキュメントをスキャン';
 
   @override
-  String get earnPoints => 'ポイントを獲得';
-
-  @override
-  String get earnFree => '無料でポイントを獲得';
-
-  @override
-  String get watchAd => '広告を見る';
-
-  @override
-  String watchAdPoints(int points) {
-    return '広告を見る · +${points}pt獲得';
-  }
-
-  @override
-  String get watchClip => '動画を見る';
-
-  @override
-  String watchClipPoints(int points) {
-    return '動画を見る · +${points}pt獲得';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '${points}pt';
-  }
-
-  @override
-  String get pointsLow => 'ポイントが少なくなっています';
-
-  @override
-  String get insufficientPoints => 'ポイント不足';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pagesページ · −${cost}pt · 残り${remaining}pt';
-  }
-
-  @override
   String get exportSuccess => 'PDFのエクスポートに成功しました！';
 
   @override
   String get noWatermark => '透かしなし';
-
-  @override
-  String pointsSpent(int cost) {
-    return '使用済み：−${cost}pt';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return '残り：${points}pt';
-  }
 
   @override
   String get cropImage => '画像調整';
@@ -154,12 +106,6 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsLanguage => '言語';
 
   @override
-  String get settingsAutoApprove => '画像を自動承認';
-
-  @override
-  String get settingsAutoApproveDesc => '自動承認までの待機時間';
-
-  @override
   String get settingsQuality => 'PDF品質';
 
   @override
@@ -224,51 +170,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => 'Proにアップグレード';
-
-  @override
-  String get proSubtitle => '一度購入して永久に使用。';
-
-  @override
-  String get proFeatureAds => 'すべての広告を削除';
-
-  @override
-  String get proFeatureCoins => '無制限ポイント — 無制限スキャン';
-
-  @override
-  String get proFeatureAll => '現在および将来のすべての機能';
-
-  @override
-  String get proUpgradeButton => 'Proにアップグレード — \$2.99';
-
-  @override
-  String get proRestorePurchases => '購入を復元';
-
-  @override
-  String get proAlreadyPro => 'すでにProユーザーです！';
-
-  @override
-  String get proNoHiddenTrial => '隠れたトライアルなし。自動更新なし。';
-
-  @override
-  String get batchScanTitle => 'バッチスキャン';
-
-  @override
   String batchScanPages(int count) {
     return '$countページ';
   }
-
-  @override
-  String get batchAutoApprove => 'まもなく自動承認...';
-
-  @override
-  String get batchApprove => '承認';
-
-  @override
-  String get batchFinish => '終了';
 
   @override
   String get batchReviewTitle => 'ページを確認';
@@ -289,37 +193,6 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get aiCleanHint => '押し続けてオリジナルを見る · 離して結果を見る';
-
-  @override
-  String get earnBalance => '現在の残高';
-
-  @override
-  String get earnShortAdTitle => '短い広告を見る（約30秒）';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '1回あたり+${points}pt';
-  }
-
-  @override
-  String get earnClipTitle => '動画を見る（約60秒）';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '1回あたり+${points}pt';
-  }
-
-  @override
-  String get earnWatchNow => '今すぐ見る';
-
-  @override
-  String get earnWatchClip => '動画を見る';
-
-  @override
-  String get earnProUpsellTitle => 'Proにアップグレード';
-
-  @override
-  String get earnProUpsellSubtitle => '無制限ポイント + 広告削除';
 
   @override
   String get exportPdf => 'PDFをエクスポート';

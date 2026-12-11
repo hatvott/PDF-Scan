@@ -17,8 +17,6 @@ class AppSettingsAdapter extends TypeAdapter<AppSettings> {
       for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
     };
     return AppSettings(
-      autoApproveDelaySeconds: fields[0] as int,
-      showEarnStripInCamera: fields[1] as bool,
       outputQuality: fields[2] as String,
     );
   }
@@ -26,11 +24,7 @@ class AppSettingsAdapter extends TypeAdapter<AppSettings> {
   @override
   void write(BinaryWriter writer, AppSettings obj) {
     writer
-      ..writeByte(3)
-      ..writeByte(0)
-      ..write(obj.autoApproveDelaySeconds)
       ..writeByte(1)
-      ..write(obj.showEarnStripInCamera)
       ..writeByte(2)
       ..write(obj.outputQuality);
   }

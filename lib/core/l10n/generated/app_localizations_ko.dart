@@ -27,58 +27,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get noDocuments => '첫 번째 문서를 스캔하세요';
 
   @override
-  String get earnPoints => '포인트 적립';
-
-  @override
-  String get earnFree => '무료로 포인트 적립';
-
-  @override
-  String get watchAd => '광고 보기';
-
-  @override
-  String watchAdPoints(int points) {
-    return '광고 보기 · +${points}pt 획득';
-  }
-
-  @override
-  String get watchClip => '동영상 보기';
-
-  @override
-  String watchClipPoints(int points) {
-    return '클립 보기 · +${points}pt 획득';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '${points}pt';
-  }
-
-  @override
-  String get pointsLow => '포인트 부족 — 더 적립하세요';
-
-  @override
-  String get insufficientPoints => '포인트 부족';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pages페이지 · −${cost}pt · 잔여 ${remaining}pt';
-  }
-
-  @override
   String get exportSuccess => 'PDF 내보내기 성공!';
 
   @override
   String get noWatermark => '워터마크 없음';
-
-  @override
-  String pointsSpent(int cost) {
-    return '사용: −${cost}pt';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return '잔여: ${points}pt';
-  }
 
   @override
   String get cropImage => '이미지 조정';
@@ -154,12 +106,6 @@ class AppLocalizationsKo extends AppLocalizations {
   String get settingsLanguage => '언어';
 
   @override
-  String get settingsAutoApprove => '이미지 자동 승인';
-
-  @override
-  String get settingsAutoApproveDesc => '자동 승인 전 대기 시간';
-
-  @override
   String get settingsQuality => 'PDF 품질';
 
   @override
@@ -224,51 +170,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => 'Pro로 업그레이드';
-
-  @override
-  String get proSubtitle => '한 번 구매, 영구 사용.';
-
-  @override
-  String get proFeatureAds => '모든 광고 제거';
-
-  @override
-  String get proFeatureCoins => '무제한 포인트 — 무제한 스캔';
-
-  @override
-  String get proFeatureAll => '현재 및 미래의 모든 기능';
-
-  @override
-  String get proUpgradeButton => 'Pro 업그레이드 — \$2.99';
-
-  @override
-  String get proRestorePurchases => '구매 복원';
-
-  @override
-  String get proAlreadyPro => '이미 Pro 사용자입니다!';
-
-  @override
-  String get proNoHiddenTrial => '숨겨진 체험판 없음. 자동 갱신 없음.';
-
-  @override
-  String get batchScanTitle => '일괄 스캔';
-
-  @override
   String batchScanPages(int count) {
     return '$count페이지';
   }
-
-  @override
-  String get batchAutoApprove => '곧 자동 승인됩니다...';
-
-  @override
-  String get batchApprove => '승인';
-
-  @override
-  String get batchFinish => '완료';
 
   @override
   String get batchReviewTitle => '페이지 검토';
@@ -289,37 +193,6 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get aiCleanHint => '누르고 있으면 원본 · 떼면 결과 보기';
-
-  @override
-  String get earnBalance => '현재 잔액';
-
-  @override
-  String get earnShortAdTitle => '짧은 광고 보기 (~30초)';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '1회당 +${points}pt';
-  }
-
-  @override
-  String get earnClipTitle => '동영상 보기 (~60초)';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '1회당 +${points}pt';
-  }
-
-  @override
-  String get earnWatchNow => '지금 보기';
-
-  @override
-  String get earnWatchClip => '클립 보기';
-
-  @override
-  String get earnProUpsellTitle => 'Pro 업그레이드';
-
-  @override
-  String get earnProUpsellSubtitle => '무제한 포인트 + 광고 제거';
 
   @override
   String get exportPdf => 'PDF 내보내기';

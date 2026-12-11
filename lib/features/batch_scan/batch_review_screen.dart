@@ -1,19 +1,17 @@
 // lib/features/batch_scan/batch_review_screen.dart
 import 'dart:io';
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
-import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 
-class BatchReviewScreen extends ConsumerStatefulWidget {
+class BatchReviewScreen extends StatefulWidget {
   const BatchReviewScreen({super.key, required this.pages});
   final List<String> pages;
-  @override ConsumerState<BatchReviewScreen> createState() => _BatchReviewScreenState();
+  @override State<BatchReviewScreen> createState() => _BatchReviewScreenState();
 }
 
-class _BatchReviewScreenState extends ConsumerState<BatchReviewScreen> {
+class _BatchReviewScreenState extends State<BatchReviewScreen> {
   late List<String> _pages;
 
   @override void initState() { super.initState(); _pages = List.from(widget.pages); }
@@ -31,11 +29,6 @@ class _BatchReviewScreenState extends ConsumerState<BatchReviewScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final rc = ref.watch(remoteConfigProvider);
-    final points = ref.watch(pointsProvider);
-    final isPro = ref.watch(isProProvider);
-    final cost = _pages.length * rc.pageCost;
-    final remaining = points - cost;
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
@@ -46,36 +39,6 @@ class _BatchReviewScreenState extends ConsumerState<BatchReviewScreen> {
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
       ),
       body: Column(children: [
-        // Cost preview strip
-        if (!isPro)
-          Container(
-            margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: remaining < 0 ? const Color(0xFFFEF2F2) : const Color(0xFFECFDF5),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(children: [
-              const Icon(Icons.info_outline, size: 16),
-              const SizedBox(width: 8),
-              Text(
-                l10n.deductPreview(_pages.length, cost, remaining < 0 ? 0 : remaining),
-                style: TextStyle(
-                  color: remaining < 0 ? const Color(0xFFDC2626) : const Color(0xFF065F46),
-                  fontWeight: FontWeight.w600, fontSize: 13,
-                ),
-              ),
-              if (remaining < 0) ...[
-                const Spacer(),
-                GestureDetector(
-                  onTap: () => context.push(Routes.earnPoints),
-                  child: Text('${l10n.earnPoints} →',
-                    style: const TextStyle(color: Color(0xFFDC2626), fontWeight: FontWeight.w700, fontSize: 12)),
-                ),
-              ],
-            ]),
-          ),
-
         // Page grid
         Expanded(
           child: GridView.builder(
@@ -118,10 +81,10 @@ class _BatchReviewScreenState extends ConsumerState<BatchReviewScreen> {
             width: double.infinity, height: 52,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: remaining < 0 && !isPro ? Colors.grey : const Color(0xFF14B8A6),
+                backgroundColor: const Color(0xFF14B8A6),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               ),
-              onPressed: remaining < 0 && !isPro ? null : _export,
+              onPressed: _export,
               child: Text(l10n.batchExportButton(_pages.length),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             ),

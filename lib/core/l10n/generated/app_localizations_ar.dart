@@ -27,58 +27,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get noDocuments => 'امسح مستندك الأول';
 
   @override
-  String get earnPoints => 'كسب النقاط';
-
-  @override
-  String get earnFree => 'اكسب نقاطاً مجاناً';
-
-  @override
-  String get watchAd => 'مشاهدة إعلان';
-
-  @override
-  String watchAdPoints(int points) {
-    return 'مشاهدة إعلان · احصل على +$pointsنقطة';
-  }
-
-  @override
-  String get watchClip => 'مشاهدة مقطع';
-
-  @override
-  String watchClipPoints(int points) {
-    return 'مشاهدة مقطع · احصل على +$pointsنقطة';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '$points نقطة';
-  }
-
-  @override
-  String get pointsLow => 'النقاط منخفضة — اكسب المزيد';
-
-  @override
-  String get insufficientPoints => 'نقاط غير كافية';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    return '$pages صفحات · −$costنقطة · متبقٍّ $remainingنقطة';
-  }
-
-  @override
   String get exportSuccess => 'تم تصدير PDF بنجاح!';
 
   @override
   String get noWatermark => 'بدون علامة مائية';
-
-  @override
-  String pointsSpent(int cost) {
-    return 'المُنفق: −$costنقطة';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return 'المتبقي: $pointsنقطة';
-  }
 
   @override
   String get cropImage => 'ضبط الصورة';
@@ -157,12 +109,6 @@ class AppLocalizationsAr extends AppLocalizations {
   String get settingsLanguage => 'اللغة';
 
   @override
-  String get settingsAutoApprove => 'الموافقة التلقائية على الصور';
-
-  @override
-  String get settingsAutoApproveDesc => 'وقت الانتظار قبل الموافقة التلقائية';
-
-  @override
   String get settingsQuality => 'جودة PDF';
 
   @override
@@ -227,51 +173,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get delete => 'Delete';
 
   @override
-  String get pageCaptured => 'Page captured';
-
-  @override
-  String get proTitle => 'الترقية إلى Pro';
-
-  @override
-  String get proSubtitle => 'شراء لمرة واحدة، استخدام إلى الأبد.';
-
-  @override
-  String get proFeatureAds => 'إزالة جميع الإعلانات';
-
-  @override
-  String get proFeatureCoins => 'نقاط غير محدودة — مسح غير محدود';
-
-  @override
-  String get proFeatureAll => 'جميع الميزات الحالية والمستقبلية';
-
-  @override
-  String get proUpgradeButton => 'الترقية إلى Pro — \$2.99';
-
-  @override
-  String get proRestorePurchases => 'استعادة المشتريات';
-
-  @override
-  String get proAlreadyPro => 'أنت بالفعل مستخدم Pro!';
-
-  @override
-  String get proNoHiddenTrial => 'لا تجربة مخفية. لا تجديد تلقائي.';
-
-  @override
-  String get batchScanTitle => 'المسح الدفعي';
-
-  @override
   String batchScanPages(int count) {
     return '$count صفحات';
   }
-
-  @override
-  String get batchAutoApprove => 'موافقة تلقائية قريباً...';
-
-  @override
-  String get batchApprove => 'موافقة';
-
-  @override
-  String get batchFinish => 'إنهاء';
 
   @override
   String get batchReviewTitle => 'مراجعة الصفحات';
@@ -292,37 +196,6 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get aiCleanHint => 'اضغط مطولاً لرؤية الأصل · اترك لرؤية النتيجة';
-
-  @override
-  String get earnBalance => 'الرصيد الحالي';
-
-  @override
-  String get earnShortAdTitle => 'مشاهدة إعلان قصير (~30 ثانية)';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '+$pointsنقطة لكل مشاهدة';
-  }
-
-  @override
-  String get earnClipTitle => 'مشاهدة مقطع فيديو (~60 ثانية)';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '+$pointsنقطة لكل مشاهدة';
-  }
-
-  @override
-  String get earnWatchNow => 'شاهد الآن';
-
-  @override
-  String get earnWatchClip => 'شاهد المقطع';
-
-  @override
-  String get earnProUpsellTitle => 'الترقية إلى Pro';
-
-  @override
-  String get earnProUpsellSubtitle => 'نقاط غير محدودة + بدون إعلانات';
 
   @override
   String get exportPdf => 'تصدير PDF';

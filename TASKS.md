@@ -12,8 +12,8 @@ Phương án: [[PA_20261211_2341]] — chọn 1a (thêm A và B), 2a (kiểm tr�
 - [ ] Build APK debug, kiểm trên điện thoại thật: 10 trang, tự chụp liên tiếp, cắt mép, ra PDF
 
 ### Mục tiêu: M2 Bỏ điểm — đạt khi: không còn chữ/luồng nào về điểm, analyze và test sạch
-- [ ] Gỡ điểm khỏi luồng quét/xuất/home/cài đặt/onboarding/pro; xóa màn kiếm điểm, quảng cáo đổi điểm, tự duyệt, test và chữ liên quan
-- [ ] Giữ quảng cáo sau xuất (từ lần 2, cách >= 3 phút) và gói gỡ quảng cáo; kiểm lại analyze/test
+- [x] Gỡ điểm khỏi luồng quét/xuất/home/cài đặt/onboarding/pro; xóa màn kiếm điểm, quảng cáo đổi điểm, tự duyệt, test và chữ liên quan — 12/12/2026, xóa cả màn Pro cũ (không còn lối vào)
+- [x] Giữ quảng cáo sau xuất (từ lần 2, cách >= 3 phút) và gói gỡ quảng cáo; kiểm lại analyze/test — 12/12/2026, luật quảng cáo giữ nguyên trong AdManager, analyze sạch, 18/18 test (14 test của phần đã xóa bỏ đi)
 
 ### Mục tiêu: M3 Tách file và nén theo dung lượng — đạt khi: quét 10 trang, tách ở trang 4, ra 2 PDF mỗi file dưới 2 MB, không watermark
 - [ ] A: tách tài liệu giữa 2 trang ở màn xem lại, xuất nhiều PDF 1 lần (en+vi, có test)

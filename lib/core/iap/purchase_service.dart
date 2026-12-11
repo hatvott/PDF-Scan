@@ -28,7 +28,7 @@ class PurchaseService extends ChangeNotifier {
       if (package == null) return false;
       final result = await Purchases.purchasePackage(package);
       if (result.entitlements.active.containsKey(_entitlementId)) {
-        // Pro is active — both ads and points gate are bypassed
+        // Pro is active — ads are removed
         return true;
       }
       return false;
@@ -50,7 +50,7 @@ class PurchaseService extends ChangeNotifier {
     }
   }
 
-  /// Pro unlocks: (1) all ads removed, (2) unlimited scan points.
+  /// Pro unlocks: all ads removed.
   bool get isProUser => _isPro;
 
   /// Keep isAdFree as alias for backwards compatibility in existing screens.

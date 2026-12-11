@@ -164,66 +164,6 @@ abstract class AppLocalizations {
   /// **'Scan your first document'**
   String get noDocuments;
 
-  /// No description provided for @earnPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Earn Points'**
-  String get earnPoints;
-
-  /// No description provided for @earnFree.
-  ///
-  /// In en, this message translates to:
-  /// **'Earn free points'**
-  String get earnFree;
-
-  /// No description provided for @watchAd.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch ad'**
-  String get watchAd;
-
-  /// No description provided for @watchAdPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch ad · Get +{points}pts'**
-  String watchAdPoints(int points);
-
-  /// No description provided for @watchClip.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch video clip'**
-  String get watchClip;
-
-  /// No description provided for @watchClipPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch clip · Get +{points}pts'**
-  String watchClipPoints(int points);
-
-  /// No description provided for @yourPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'{points} pts'**
-  String yourPoints(int points);
-
-  /// No description provided for @pointsLow.
-  ///
-  /// In en, this message translates to:
-  /// **'Points low — earn more'**
-  String get pointsLow;
-
-  /// No description provided for @insufficientPoints.
-  ///
-  /// In en, this message translates to:
-  /// **'Insufficient points'**
-  String get insufficientPoints;
-
-  /// No description provided for @deductPreview.
-  ///
-  /// In en, this message translates to:
-  /// **'{pages, plural, =1{1 page} other{{pages} pages}} · −{cost}pts · {remaining}pts left'**
-  String deductPreview(int pages, int cost, int remaining);
-
   /// No description provided for @exportSuccess.
   ///
   /// In en, this message translates to:
@@ -235,18 +175,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No watermark added'**
   String get noWatermark;
-
-  /// No description provided for @pointsSpent.
-  ///
-  /// In en, this message translates to:
-  /// **'Spent: −{cost}pts'**
-  String pointsSpent(int cost);
-
-  /// No description provided for @pointsRemaining.
-  ///
-  /// In en, this message translates to:
-  /// **'Remaining: {points}pts'**
-  String pointsRemaining(int points);
 
   /// No description provided for @cropImage.
   ///
@@ -386,18 +314,6 @@ abstract class AppLocalizations {
   /// **'Language'**
   String get settingsLanguage;
 
-  /// No description provided for @settingsAutoApprove.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto-approve images'**
-  String get settingsAutoApprove;
-
-  /// No description provided for @settingsAutoApproveDesc.
-  ///
-  /// In en, this message translates to:
-  /// **'Wait time before auto-approving'**
-  String get settingsAutoApproveDesc;
-
   /// No description provided for @settingsQuality.
   ///
   /// In en, this message translates to:
@@ -518,95 +434,11 @@ abstract class AppLocalizations {
   /// **'Delete'**
   String get delete;
 
-  /// No description provided for @pageCaptured.
-  ///
-  /// In en, this message translates to:
-  /// **'Page captured'**
-  String get pageCaptured;
-
-  /// No description provided for @proTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade to Pro'**
-  String get proTitle;
-
-  /// No description provided for @proSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'One-time purchase, use forever.'**
-  String get proSubtitle;
-
-  /// No description provided for @proFeatureAds.
-  ///
-  /// In en, this message translates to:
-  /// **'Remove all ads'**
-  String get proFeatureAds;
-
-  /// No description provided for @proFeatureCoins.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited points — scan without limits'**
-  String get proFeatureCoins;
-
-  /// No description provided for @proFeatureAll.
-  ///
-  /// In en, this message translates to:
-  /// **'All current and future features'**
-  String get proFeatureAll;
-
-  /// No description provided for @proUpgradeButton.
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade to Pro — \$2.99'**
-  String get proUpgradeButton;
-
-  /// No description provided for @proRestorePurchases.
-  ///
-  /// In en, this message translates to:
-  /// **'Restore purchases'**
-  String get proRestorePurchases;
-
-  /// No description provided for @proAlreadyPro.
-  ///
-  /// In en, this message translates to:
-  /// **'You are already Pro!'**
-  String get proAlreadyPro;
-
-  /// No description provided for @proNoHiddenTrial.
-  ///
-  /// In en, this message translates to:
-  /// **'No hidden trial. No auto-renewal.'**
-  String get proNoHiddenTrial;
-
-  /// No description provided for @batchScanTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Batch Scan'**
-  String get batchScanTitle;
-
   /// No description provided for @batchScanPages.
   ///
   /// In en, this message translates to:
   /// **'{count, plural, =1{1 page} other{{count} pages}}'**
   String batchScanPages(int count);
-
-  /// No description provided for @batchAutoApprove.
-  ///
-  /// In en, this message translates to:
-  /// **'Auto-approving in a moment...'**
-  String get batchAutoApprove;
-
-  /// No description provided for @batchApprove.
-  ///
-  /// In en, this message translates to:
-  /// **'Approve'**
-  String get batchApprove;
-
-  /// No description provided for @batchFinish.
-  ///
-  /// In en, this message translates to:
-  /// **'Finish'**
-  String get batchFinish;
 
   /// No description provided for @batchReviewTitle.
   ///
@@ -643,60 +475,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Hold to see original · Release to see result'**
   String get aiCleanHint;
-
-  /// No description provided for @earnBalance.
-  ///
-  /// In en, this message translates to:
-  /// **'Current balance'**
-  String get earnBalance;
-
-  /// No description provided for @earnShortAdTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch short ad (~30 sec)'**
-  String get earnShortAdTitle;
-
-  /// No description provided for @earnShortAdSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'+{points}pts per view'**
-  String earnShortAdSubtitle(int points);
-
-  /// No description provided for @earnClipTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch video clip (~60 sec)'**
-  String get earnClipTitle;
-
-  /// No description provided for @earnClipSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'+{points}pts per view'**
-  String earnClipSubtitle(int points);
-
-  /// No description provided for @earnWatchNow.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch now'**
-  String get earnWatchNow;
-
-  /// No description provided for @earnWatchClip.
-  ///
-  /// In en, this message translates to:
-  /// **'Watch clip'**
-  String get earnWatchClip;
-
-  /// No description provided for @earnProUpsellTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Upgrade to Pro'**
-  String get earnProUpsellTitle;
-
-  /// No description provided for @earnProUpsellSubtitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Unlimited points + remove ads'**
-  String get earnProUpsellSubtitle;
 
   /// No description provided for @exportPdf.
   ///

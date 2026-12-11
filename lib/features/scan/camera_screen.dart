@@ -3,11 +3,8 @@ import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import 'camera_provider.dart';
-import 'widgets/earn_strip.dart';
-import 'widgets/points_hud.dart';
 import 'widgets/scan_overlay.dart';
 
 class CameraScreen extends ConsumerStatefulWidget {
@@ -49,10 +46,6 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
 
   Future<void> _onShutter() async {
     if (_isCapturing) return;
-    // Check points gate
-    final canScan = ref.read(canScanProvider(1));
-    if (!canScan) { context.push(Routes.earnPoints); return; }
-
     setState(() => _isCapturing = true);
     final paths = await ref.read(cameraSessionProvider.notifier).scanSinglePage();
     if (!mounted) return;
@@ -86,16 +79,10 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
           )),
         ),
 
-        // Points HUD top-right
-        Positioned(top: MediaQuery.of(context).padding.top + 52, right: 16,
-          child: const PointsHud()),
-
         // Bottom area
         Positioned(
           bottom: 0, left: 0, right: 0,
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            // Earn strip (shown when camera is idle)
-            if (camState.status != CaptureStatus.capturing) const EarnStrip(),
             // Bottom toolbar
             _BottomToolbar(
               isCapturing: _isCapturing,

@@ -27,63 +27,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get noDocuments => 'Scan tài liệu đầu tiên của bạn';
 
   @override
-  String get earnPoints => 'Nạp điểm';
-
-  @override
-  String get earnFree => 'Kiếm điểm miễn phí';
-
-  @override
-  String get watchAd => 'Xem quảng cáo';
-
-  @override
-  String watchAdPoints(int points) {
-    return 'Xem quảng cáo · Nhận +$pointsđ';
-  }
-
-  @override
-  String get watchClip => 'Xem video clip';
-
-  @override
-  String watchClipPoints(int points) {
-    return 'Xem clip · Nhận +$pointsđ';
-  }
-
-  @override
-  String yourPoints(int points) {
-    return '$points điểm';
-  }
-
-  @override
-  String get pointsLow => 'Điểm thấp — hãy nạp thêm';
-
-  @override
-  String get insufficientPoints => 'Không đủ điểm';
-
-  @override
-  String deductPreview(int pages, int cost, int remaining) {
-    String _temp0 = intl.Intl.pluralLogic(
-      pages,
-      locale: localeName,
-      other: '$pages trang',
-    );
-    return '$_temp0 · −$costđ · Còn $remainingđ';
-  }
-
-  @override
   String get exportSuccess => 'PDF xuất thành công!';
 
   @override
   String get noWatermark => 'Không có watermark';
-
-  @override
-  String pointsSpent(int cost) {
-    return 'Đã dùng: −$costđ';
-  }
-
-  @override
-  String pointsRemaining(int points) {
-    return 'Còn lại: $pointsđ';
-  }
 
   @override
   String get cropImage => 'Chỉnh ảnh';
@@ -162,12 +109,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsLanguage => 'Ngôn ngữ';
 
   @override
-  String get settingsAutoApprove => 'Tự động duyệt ảnh';
-
-  @override
-  String get settingsAutoApproveDesc => 'Thời gian chờ trước khi tự duyệt';
-
-  @override
   String get settingsQuality => 'Chất lượng PDF';
 
   @override
@@ -232,39 +173,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get delete => 'Xóa';
 
   @override
-  String get pageCaptured => 'Trang đã chụp';
-
-  @override
-  String get proTitle => 'Nâng cấp Pro';
-
-  @override
-  String get proSubtitle => 'Mua một lần, dùng mãi mãi.';
-
-  @override
-  String get proFeatureAds => 'Xóa toàn bộ quảng cáo';
-
-  @override
-  String get proFeatureCoins => 'Điểm vô hạn — scan không giới hạn';
-
-  @override
-  String get proFeatureAll => 'Tất cả tính năng hiện tại và tương lai';
-
-  @override
-  String get proUpgradeButton => 'Nâng cấp Pro — \$2.99';
-
-  @override
-  String get proRestorePurchases => 'Khôi phục giao dịch';
-
-  @override
-  String get proAlreadyPro => 'Bạn đang dùng Pro!';
-
-  @override
-  String get proNoHiddenTrial => 'Không có trial ẩn. Không tự động gia hạn.';
-
-  @override
-  String get batchScanTitle => 'Scan lô';
-
-  @override
   String batchScanPages(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,
@@ -273,15 +181,6 @@ class AppLocalizationsVi extends AppLocalizations {
     );
     return '$_temp0';
   }
-
-  @override
-  String get batchAutoApprove => 'Tự động duyệt sau vài giây...';
-
-  @override
-  String get batchApprove => 'Duyệt';
-
-  @override
-  String get batchFinish => 'Kết thúc';
 
   @override
   String get batchReviewTitle => 'Xem lại trang';
@@ -307,37 +206,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get aiCleanHint => 'Giữ để xem ảnh gốc · Thả để xem kết quả';
-
-  @override
-  String get earnBalance => 'Số điểm hiện tại';
-
-  @override
-  String get earnShortAdTitle => 'Xem quảng cáo ngắn (~30 giây)';
-
-  @override
-  String earnShortAdSubtitle(int points) {
-    return '+$pointsđ mỗi lần';
-  }
-
-  @override
-  String get earnClipTitle => 'Xem video clip (~60 giây)';
-
-  @override
-  String earnClipSubtitle(int points) {
-    return '+$pointsđ mỗi lần';
-  }
-
-  @override
-  String get earnWatchNow => 'Xem ngay';
-
-  @override
-  String get earnWatchClip => 'Xem clip';
-
-  @override
-  String get earnProUpsellTitle => 'Nâng cấp Pro';
-
-  @override
-  String get earnProUpsellSubtitle => 'Điểm vô hạn + bỏ quảng cáo';
 
   @override
   String get exportPdf => 'Xuất PDF';

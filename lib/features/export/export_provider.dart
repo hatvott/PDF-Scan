@@ -80,29 +80,10 @@ class ExportSession extends _$ExportSession {
     if (state.status == ExportStatus.done) return state.pdfPath;
     state = state.copyWith(status: ExportStatus.building);
     try {
-      final isPro = ref.read(isProProvider);
-      if (!isPro) {
-        final canScan = ref.read(canScanProvider(state.imagePaths.length));
-        if (!canScan) {
-          state = state.copyWith(
-            status: ExportStatus.error,
-            errorMessage: 'insufficientPoints',
-          );
-          return null;
-        }
-      }
-
-      // Build PDF first; deduct points only after a successful build so that
-      // a PdfBuilder failure (e.g. disk full, corrupt image) does not
-      // permanently consume points with no document to show for it.
       final path = await PdfBuilder.build(
         imagePaths: state.imagePaths,
         preset: state.preset,
       );
-
-      if (!isPro) {
-        await ref.read(pointsProvider.notifier).deductForScan(state.imagePaths.length);
-      }
 
       // Persist the generated PDF to the Hive DocumentStore so it appears
       // on the HomeScreen document list immediately after export.

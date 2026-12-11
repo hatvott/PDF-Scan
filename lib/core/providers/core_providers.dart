@@ -4,8 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../config/remote_config_service.dart';
-import '../services/points_service.dart';
-import '../services/ads_service.dart';
 import '../services/enhance_service.dart';
 import '../services/language_service.dart';
 import '../storage/document_store.dart';
@@ -25,33 +23,12 @@ final sharedPrefsProvider = Provider<SharedPreferences>(
   (_) => throw UnimplementedError('Override in main()'),
 );
 
-// — Points —
-final pointsProvider = StateNotifierProvider<PointsNotifier, int>((ref) {
-  final prefs = ref.watch(sharedPrefsProvider);
-  final rc = ref.watch(remoteConfigProvider);
-  return PointsNotifier(prefs, rc);
-});
-
 // — IAP / Pro —
 final purchaseServiceProvider =
     ChangeNotifierProvider<PurchaseService>((ref) => PurchaseService());
 
 final isProProvider = Provider<bool>((ref) {
   return ref.watch(purchaseServiceProvider).isProUser;
-});
-
-// — Scan gate —
-final canScanProvider = Provider.family<bool, int>((ref, pages) {
-  if (ref.watch(isProProvider)) return true;
-  final points = ref.watch(pointsProvider);
-  final pageCost = ref.watch(remoteConfigProvider).pageCost;
-  return points >= pages * pageCost;
-});
-
-// — Ads —
-final adsServiceProvider = Provider<AdsService>((ref) {
-  final rc = ref.watch(remoteConfigProvider);
-  return AdsService(rc);
 });
 
 // — Documents —

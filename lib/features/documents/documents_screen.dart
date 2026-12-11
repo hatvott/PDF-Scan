@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
-import '../../core/widgets/points_badge.dart';
 import '../scan/document_detector.dart';
 import 'documents_provider.dart';
 import 'widgets/document_card.dart';
@@ -29,8 +28,6 @@ class HomeScreen extends ConsumerWidget {
           Text('PDF Scanner', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
         ]),
         actions: [
-          const PointsBadge(),
-          const SizedBox(width: 8),
           // Search & notifications are Phase 2 features — the icons are hidden
           // until wired so they don't present a dead, non-functional affordance.
           IconButton(
@@ -43,9 +40,6 @@ class HomeScreen extends ConsumerWidget {
         // Action grid
         _ActionGrid(),
         const SizedBox(height: 24),
-        // Earn section
-        _EarnSection(),
-        const SizedBox(height: 16),
         // Native ad card placeholder
         if (!ref.watch(isProProvider)) const _NativeAdCard(),
         const SizedBox(height: 16),
@@ -132,66 +126,6 @@ class _ActionCard extends StatelessWidget {
           Icon(icon, color: Colors.white, size: 28),
           const Spacer(),
           Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
-        ]),
-      ),
-    ),
-  );
-}
-
-class _EarnSection extends ConsumerWidget {
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final rc = ref.watch(remoteConfigProvider);
-    final l10n = AppLocalizations.of(context);
-    return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-      Text(l10n.earnFree,
-        style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
-      const SizedBox(height: 12),
-      Row(children: [
-        Expanded(child: _EarnCard(
-          icon: '📺', label: l10n.watchAd, points: l10n.earnShortAdSubtitle(rc.shortAdReward),
-          onTap: () async {
-            final ads = ref.read(adsServiceProvider);
-            final pts = ref.read(pointsProvider.notifier);
-            await ads.showRewardedAd(onEarned: (p) => pts.addPoints(p));
-          },
-        )),
-        const SizedBox(width: 12),
-        Expanded(child: _EarnCard(
-          icon: '🎬', label: l10n.watchClip, points: l10n.earnClipSubtitle(rc.clipAdReward),
-          onTap: () async {
-            final ads = ref.read(adsServiceProvider);
-            final pts = ref.read(pointsProvider.notifier);
-            await ads.showClipAd(onEarned: (p) => pts.addPoints(p));
-          },
-        )),
-      ]),
-    ]);
-  }
-}
-
-class _EarnCard extends StatelessWidget {
-  final String icon, label, points;
-  final VoidCallback onTap;
-  const _EarnCard({required this.icon, required this.label, required this.points, required this.onTap});
-
-  @override
-  Widget build(BuildContext context) => Material(
-    color: Colors.white,
-    borderRadius: BorderRadius.circular(12),
-    elevation: 0,
-    child: InkWell(
-      borderRadius: BorderRadius.circular(12),
-      onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.all(14),
-        child: Row(children: [
-          Text(icon, style: const TextStyle(fontSize: 20)),
-          const SizedBox(width: 10),
-          Expanded(child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(label, style: const TextStyle(fontSize: 12, color: Color(0xFF6B7280))),
-            Text(points, style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: Color(0xFF14B8A6))),
-          ])),
         ]),
       ),
     ),

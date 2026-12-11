@@ -18,14 +18,9 @@ void main() {
       svc = RemoteConfigService(mockRc);
     });
 
-    test('installBonus returns remote config value', () {
-      when(mockRc.getInt('points_install_bonus')).thenReturn(200);
-      expect(svc.installBonus, 200);
-    });
-
-    test('pageCost returns remote config value', () {
-      when(mockRc.getInt('points_per_page_cost')).thenReturn(2);
-      expect(svc.pageCost, 2);
+    test('enableBatchScan returns remote config value', () {
+      when(mockRc.getBool('enable_batch_scan')).thenReturn(false);
+      expect(svc.enableBatchScan, false);
     });
 
     test('enableAiClean returns false by default', () {

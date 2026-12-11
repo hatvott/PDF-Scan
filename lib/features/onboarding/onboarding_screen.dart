@@ -26,7 +26,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final rc = ref.watch(remoteConfigProvider);
 
     final slides = [
       _SlideData(
@@ -60,18 +59,6 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
           onPageChanged: (i) => setState(() => _page = i),
           itemBuilder: (_, i) => _SlidePage(
             data: slides[i],
-            clipAdReward: rc.clipAdReward,
-            watchClipLabel: l10n.watchClipPoints(rc.clipAdReward),
-            onWatchClip: i == 2 ? () async {
-              final ads = ref.read(adsServiceProvider);
-              final points = ref.read(pointsProvider.notifier);
-              final shown = await ads.showClipAd(onEarned: (p) => points.addPoints(p));
-              if (!shown && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(content: Text('Không tải được quảng cáo. Vui lòng thử lại sau.')),
-                );
-              }
-            } : null,
           ),
         ),
         // Skip button
@@ -140,15 +127,7 @@ class _SlideData {
 
 class _SlidePage extends StatelessWidget {
   final _SlideData data;
-  final int clipAdReward;
-  final String watchClipLabel;
-  final VoidCallback? onWatchClip;
-  const _SlidePage({
-    required this.data,
-    required this.clipAdReward,
-    required this.watchClipLabel,
-    this.onWatchClip,
-  });
+  const _SlidePage({required this.data});
 
   @override
   Widget build(BuildContext context) {
@@ -166,20 +145,6 @@ class _SlidePage extends StatelessWidget {
         Text(data.body,
           style: TextStyle(fontSize: 16, color: data.dark ? Colors.white70 : const Color(0xFF6B7280)),
           textAlign: TextAlign.center),
-        if (onWatchClip != null) ...[
-          const SizedBox(height: 32),
-          OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(
-              side: const BorderSide(color: Color(0xFF14B8A6)),
-              foregroundColor: const Color(0xFF14B8A6),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 14),
-              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-            ),
-            onPressed: onWatchClip,
-            icon: const Icon(Icons.play_circle_outline),
-            label: Text(watchClipLabel, style: const TextStyle(fontWeight: FontWeight.w700)),
-          ),
-        ],
         if (data.showNativeAd) ...[
           const SizedBox(height: 24),
           const OnboardingNativeAdCard(),

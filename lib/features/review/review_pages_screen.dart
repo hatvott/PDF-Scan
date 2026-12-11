@@ -50,10 +50,6 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    final rc = ref.watch(remoteConfigProvider);
-    final points = ref.watch(pointsProvider);
-    final isPro = ref.watch(isProProvider);
-    final cost = _pages.length * rc.pageCost;
 
     return Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
@@ -75,35 +71,6 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
         ],
       ),
       body: Column(children: [
-        // Points info row
-        if (!isPro)
-          Container(
-            margin: const EdgeInsets.fromLTRB(16, 8, 16, 0),
-            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
-            decoration: BoxDecoration(
-              color: points >= cost ? const Color(0xFFECFDF5) : const Color(0xFFFEF2F2),
-              borderRadius: BorderRadius.circular(10),
-            ),
-            child: Row(children: [
-              const Icon(Icons.info_outline, size: 16),
-              const SizedBox(width: 8),
-              Text(
-                l10n.deductPreview(_pages.length, cost, (points - cost).clamp(0, 99999)),
-                style: TextStyle(
-                  color: points >= cost ? const Color(0xFF065F46) : const Color(0xFFDC2626),
-                  fontWeight: FontWeight.w600, fontSize: 13,
-                ),
-              ),
-              if (points < cost) ...[
-                const Spacer(),
-                GestureDetector(
-                  onTap: () => context.push(Routes.earnPoints),
-                  child: Text('${l10n.earnPoints} →', style: const TextStyle(color: Color(0xFFDC2626), fontWeight: FontWeight.w700, fontSize: 12)),
-                ),
-              ],
-            ]),
-          ),
-
         // Reorderable page grid
         Expanded(
           child: ReorderableListView.builder(
@@ -151,10 +118,10 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
             width: double.infinity, height: 52,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: (points < cost && !isPro) ? Colors.grey : const Color(0xFF14B8A6),
+                backgroundColor: const Color(0xFF14B8A6),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               ),
-              onPressed: (points < cost && !isPro) ? null : () =>
+              onPressed: () =>
                 context.push(Routes.export_, extra: _pages),
               child: Text(l10n.batchExportButton(_pages.length),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
