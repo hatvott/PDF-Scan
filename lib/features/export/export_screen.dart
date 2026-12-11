@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
 import '../../core/ads/ad_manager.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/pdf/pdf_builder.dart';
 import '../../core/providers/core_providers.dart';
+import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/file_size_formatter.dart';
@@ -40,12 +42,12 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
 
     if (pdfPaths == null) {
       ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Export failed. Please try again.')),
+        SnackBar(content: Text(AppLocalizations.of(context).exportFailed)),
       );
       return;
     }
 
-    await showModalBottomSheet<void>(
+    final done = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
       backgroundColor: AppColors.surface,
@@ -58,6 +60,14 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         adManager: _adManager,
       ),
     );
+    // "Done" closes the export screen too; a dismissed sheet leaves it open
+    // so the files can still be shared.
+    if (done == true && mounted) context.go(Routes.home);
+  }
+
+  Future<void> _shareAgain() async {
+    final paths = ref.read(exportSessionProvider).pdfPaths;
+    await Share.shareXFiles([for (final f in paths) XFile(f)]);
   }
 
   @override
@@ -69,13 +79,16 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     final pageCount = widget.groups.fold(0, (n, g) => n + g.length);
     final l10n = AppLocalizations.of(context);
 
-    return Scaffold(
+    return PopScope(
+      // Leaving mid-build would hide the progress of a long batch export.
+      canPop: !isBuilding,
+      child: Scaffold(
       backgroundColor: AppColors.background,
       appBar: AppBar(
         backgroundColor: AppColors.surface,
         foregroundColor: AppColors.textPrimary,
         elevation: 0,
-        title: const Text('Export PDF', style: AppTextStyles.screenTitle),
+        title: Text(l10n.exportPdf, style: AppTextStyles.screenTitle),
       ),
       body: Column(
         children: [
@@ -84,7 +97,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
               padding: const EdgeInsets.all(16),
               children: [
                 // Quality section
-                const Text('Quality', style: AppTextStyles.sectionTitle),
+                Text(l10n.exportQualitySection, style: AppTextStyles.sectionTitle),
                 const SizedBox(height: 12),
                 ...CompressionPreset.values.map((preset) {
                   final isSelected = exportState.preset == preset;
@@ -93,11 +106,15 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                     label: switch (preset) {
                       CompressionPreset.under2mb => l10n.presetUnder2mb,
                       CompressionPreset.under5mb => l10n.presetUnder5mb,
-                      _ => preset.displayName,
+                      CompressionPreset.bestQuality => l10n.presetBest,
+                      CompressionPreset.balanced => l10n.presetBalanced,
+                      CompressionPreset.smallFile => l10n.presetSmall,
+                      CompressionPreset.emailSize => l10n.presetEmail,
                     },
                     caption: cap != null
                         ? l10n.presetCapCaption
-                        : '~${FileSizeFormatter.format(preset.estimatedBytesPerPage * pageCount)} total',
+                        : l10n.presetTotalCaption(FileSizeFormatter.format(
+                            preset.estimatedBytesPerPage * pageCount)),
                     isSelected: isSelected,
                     onTap: () => ref
                         .read(exportSessionProvider.notifier)
@@ -108,9 +125,11 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                 const SizedBox(height: 24),
 
                 // Summary section
-                const Text('Summary', style: AppTextStyles.sectionTitle),
+                Text(l10n.exportSummarySection, style: AppTextStyles.sectionTitle),
                 const SizedBox(height: 12),
                 _SummaryCard(
+                  pagesLabel: l10n.exportPagesLabel,
+                  sizeLabel: l10n.exportEstimatedSize,
                   pageCount: pageCount,
                   estimatedSize: exportState.preset.maxBytes != null
                       ? '≤ ${FileSizeFormatter.format(exportState.preset.maxBytes! * fileCount)}'
@@ -125,8 +144,13 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
           ),
 
           // Bottom bar
-          _BottomBar(isBuilding: isBuilding, isDone: isDone, onTap: _onSaveAndShare),
+          _BottomBar(
+            isBuilding: isBuilding,
+            isDone: isDone,
+            onTap: isDone ? _shareAgain : _onSaveAndShare,
+          ),
         ],
+      ),
       ),
     );
   }
@@ -194,8 +218,12 @@ class _SummaryCard extends StatelessWidget {
   const _SummaryCard({
     required this.pageCount,
     required this.estimatedSize,
+    required this.pagesLabel,
+    required this.sizeLabel,
   });
 
+  final String pagesLabel;
+  final String sizeLabel;
   final int pageCount;
   final String estimatedSize;
 
@@ -211,12 +239,12 @@ class _SummaryCard extends StatelessWidget {
       child: Column(
         children: [
           _SummaryRow(
-            label: 'Pages',
+            label: pagesLabel,
             value: '$pageCount',
           ),
           const SizedBox(height: 8),
           _SummaryRow(
-            label: 'Estimated size',
+            label: sizeLabel,
             value: estimatedSize,
           ),
         ],
@@ -256,7 +284,8 @@ class _BottomBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final isDisabled = isBuilding || isDone;
+    final l10n = AppLocalizations.of(context);
+    final isDisabled = isBuilding;
     return Container(
       color: AppColors.surface,
       padding: EdgeInsets.only(
@@ -278,15 +307,20 @@ class _BottomBar extends StatelessWidget {
           ),
           onPressed: isDisabled ? null : onTap,
           child: isBuilding
-              ? const SizedBox(
-                  height: 20,
-                  width: 20,
-                  child: CircularProgressIndicator(
-                    strokeWidth: 2,
-                    valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+              ? Row(mainAxisAlignment: MainAxisAlignment.center, children: [
+                  const SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: CircularProgressIndicator(
+                      strokeWidth: 2,
+                      valueColor: AlwaysStoppedAnimation<Color>(Colors.white),
+                    ),
                   ),
-                )
-              : const Text('Save & Share', style: AppTextStyles.button),
+                  const SizedBox(width: 12),
+                  Text(l10n.exportBuilding, style: AppTextStyles.button),
+                ])
+              : Text(isDone ? l10n.exportShare : l10n.exportSaveAndShare,
+                  style: AppTextStyles.button),
         ),
       ),
     );
@@ -324,7 +358,7 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
   }
 
   Future<void> _onDone() async {
-    if (mounted) Navigator.of(context).pop();
+    if (mounted) Navigator.of(context).pop(true);
     await widget.adManager.showInterstitialIfEligible();
   }
 

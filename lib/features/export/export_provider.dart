@@ -104,7 +104,8 @@ class ExportSession extends _$ExportSession {
 
       // Persist only after every file was built, so a retry cannot leave
       // half a batch in the document list.
-      for (var i = 0; i < built.length; i++) {
+      // Newest first in the list: save the last part first so part 1 ends on top.
+      for (var i = built.length - 1; i >= 0; i--) {
         final pages = state.groups[i];
         final size = await File(built[i]).length();
         final cap = state.preset.maxBytes;

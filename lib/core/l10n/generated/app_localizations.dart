@@ -518,6 +518,78 @@ abstract class AppLocalizations {
   /// **'Discard'**
   String get discard;
 
+  /// No description provided for @exportQualitySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Quality'**
+  String get exportQualitySection;
+
+  /// No description provided for @exportSummarySection.
+  ///
+  /// In en, this message translates to:
+  /// **'Summary'**
+  String get exportSummarySection;
+
+  /// No description provided for @exportPagesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Pages'**
+  String get exportPagesLabel;
+
+  /// No description provided for @exportEstimatedSize.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated size'**
+  String get exportEstimatedSize;
+
+  /// No description provided for @exportSaveAndShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Save & Share'**
+  String get exportSaveAndShare;
+
+  /// No description provided for @exportBuilding.
+  ///
+  /// In en, this message translates to:
+  /// **'Creating PDF…'**
+  String get exportBuilding;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Export failed. Please try again.'**
+  String get exportFailed;
+
+  /// No description provided for @presetBest.
+  ///
+  /// In en, this message translates to:
+  /// **'Best Quality'**
+  String get presetBest;
+
+  /// No description provided for @presetBalanced.
+  ///
+  /// In en, this message translates to:
+  /// **'Balanced'**
+  String get presetBalanced;
+
+  /// No description provided for @presetSmall.
+  ///
+  /// In en, this message translates to:
+  /// **'Small File'**
+  String get presetSmall;
+
+  /// No description provided for @presetEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Email Size'**
+  String get presetEmail;
+
+  /// No description provided for @presetTotalCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'~{size} total'**
+  String presetTotalCaption(String size);
+
   /// No description provided for @splitHere.
   ///
   /// In en, this message translates to:

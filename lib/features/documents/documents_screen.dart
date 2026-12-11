@@ -61,7 +61,12 @@ class HomeScreen extends ConsumerWidget {
 }
 
 class _ActionGrid extends ConsumerWidget {
+  // Guards against a double tap opening the scanner twice.
+  static bool _scanning = false;
+
   Future<void> _startBatch(BuildContext context) async {
+    if (_scanning) return;
+    _scanning = true;
     final messenger = ScaffoldMessenger.of(context);
     final failed = AppLocalizations.of(context).scanFailed;
     try {
@@ -71,6 +76,8 @@ class _ActionGrid extends ConsumerWidget {
       }
     } catch (_) {
       messenger.showSnackBar(SnackBar(content: Text(failed)));
+    } finally {
+      _scanning = false;
     }
   }
 

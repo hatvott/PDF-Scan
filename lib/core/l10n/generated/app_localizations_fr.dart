@@ -228,6 +228,44 @@ class AppLocalizationsFr extends AppLocalizations {
   String get discard => 'Discard';
 
   @override
+  String get exportQualitySection => 'Quality';
+
+  @override
+  String get exportSummarySection => 'Summary';
+
+  @override
+  String get exportPagesLabel => 'Pages';
+
+  @override
+  String get exportEstimatedSize => 'Estimated size';
+
+  @override
+  String get exportSaveAndShare => 'Save & Share';
+
+  @override
+  String get exportBuilding => 'Creating PDF…';
+
+  @override
+  String get exportFailed => 'Export failed. Please try again.';
+
+  @override
+  String get presetBest => 'Best Quality';
+
+  @override
+  String get presetBalanced => 'Balanced';
+
+  @override
+  String get presetSmall => 'Small File';
+
+  @override
+  String get presetEmail => 'Email Size';
+
+  @override
+  String presetTotalCaption(String size) {
+    return '~$size total';
+  }
+
+  @override
   String get splitHere => 'Split here';
 
   @override

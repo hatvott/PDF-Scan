@@ -236,6 +236,44 @@ class AppLocalizationsVi extends AppLocalizations {
   String get discard => 'Bỏ';
 
   @override
+  String get exportQualitySection => 'Chất lượng';
+
+  @override
+  String get exportSummarySection => 'Tóm tắt';
+
+  @override
+  String get exportPagesLabel => 'Số trang';
+
+  @override
+  String get exportEstimatedSize => 'Dung lượng ước tính';
+
+  @override
+  String get exportSaveAndShare => 'Lưu & Chia sẻ';
+
+  @override
+  String get exportBuilding => 'Đang tạo PDF…';
+
+  @override
+  String get exportFailed => 'Xuất thất bại. Vui lòng thử lại.';
+
+  @override
+  String get presetBest => 'Chất lượng cao nhất';
+
+  @override
+  String get presetBalanced => 'Cân bằng';
+
+  @override
+  String get presetSmall => 'File nhỏ';
+
+  @override
+  String get presetEmail => 'Cỡ gửi email';
+
+  @override
+  String presetTotalCaption(String size) {
+    return '~$size tổng';
+  }
+
+  @override
   String get splitHere => 'Tách tại đây';
 
   @override
