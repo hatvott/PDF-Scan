@@ -301,3 +301,14 @@ error: Color(0xFFEF4444)
 ```
 
 Use system font (`-apple-system` on iOS, `Roboto` on Android via Flutter default). No custom fonts to keep APK/IPA size minimal.
+
+---
+
+## Nguyên tắc & đầu ra
+
+- Key feature: quét theo lô nhanh, tiện và luôn không watermark. Mọi quyết định sản phẩm ưu tiên 2 điểm này.
+- Không có hệ thống điểm: quét và xuất không giới hạn. Thu tiền bằng quảng cáo sau khi xuất và gói gỡ quảng cáo.
+- Quét lô dùng bộ quét nhiều trang Google ML Kit (Android).
+
+### Nhật ký nguyên tắc
+- 12/12/2026 — thêm 3 nguyên tắc trên theo phương án đã duyệt PA_20261211_2341.

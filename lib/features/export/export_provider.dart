@@ -17,31 +17,37 @@ enum ExportStatus { idle, building, done, error }
 
 class ExportState {
   const ExportState({
-    required this.imagePaths,
+    required this.groups,
     required this.preset,
     required this.status,
-    this.pdfPath,
+    this.pdfPaths = const [],
+    this.overLimit = false,
     this.errorMessage,
   });
 
-  final List<String> imagePaths;
+  /// One list of page images per PDF file to produce.
+  final List<List<String>> groups;
   final CompressionPreset preset;
   final ExportStatus status;
-  final String? pdfPath;
+  final List<String> pdfPaths;
+
+  /// True when a size-capped export could not get a file under its cap.
+  final bool overLimit;
   final String? errorMessage;
 
   ExportState copyWith({
-    List<String>? imagePaths,
     CompressionPreset? preset,
     ExportStatus? status,
-    String? pdfPath,
+    List<String>? pdfPaths,
+    bool? overLimit,
     String? errorMessage,
   }) {
     return ExportState(
-      imagePaths: imagePaths ?? this.imagePaths,
+      groups: groups,
       preset: preset ?? this.preset,
       status: status ?? this.status,
-      pdfPath: pdfPath ?? this.pdfPath,
+      pdfPaths: pdfPaths ?? this.pdfPaths,
+      overLimit: overLimit ?? this.overLimit,
       errorMessage: errorMessage ?? this.errorMessage,
     );
   }
@@ -55,18 +61,16 @@ class ExportState {
 class ExportSession extends _$ExportSession {
   @override
   ExportState build() => const ExportState(
-        imagePaths: [],
+        groups: [],
         preset: CompressionPreset.balanced,
         status: ExportStatus.idle,
       );
 
-  void init(List<String> paths) {
+  void init(List<List<String>> groups) {
     state = ExportState(
-      imagePaths: List<String>.from(paths),
+      groups: [for (final g in groups) List<String>.from(g)],
       preset: state.preset,
       status: ExportStatus.idle,
-      pdfPath: null,
-      errorMessage: null,
     );
   }
 
@@ -74,38 +78,50 @@ class ExportSession extends _$ExportSession {
     state = state.copyWith(preset: preset);
   }
 
-  /// Builds the PDF and returns the saved file path, or null on error.
-  Future<String?> buildPdf() async {
+  /// Builds one PDF per group and returns the saved paths, or null on error.
+  Future<List<String>?> buildPdfs() async {
     // Prevent re-export if already done in this session.
-    if (state.status == ExportStatus.done) return state.pdfPath;
+    if (state.status == ExportStatus.done) return state.pdfPaths;
     state = state.copyWith(status: ExportStatus.building);
+    final built = <String>[];
     try {
-      final path = await PdfBuilder.build(
-        imagePaths: state.imagePaths,
-        preset: state.preset,
-      );
+      var overLimit = false;
+      for (final pages in state.groups) {
+        final path = await PdfBuilder.build(
+          imagePaths: pages,
+          preset: state.preset,
+        );
+        built.add(path);
+      }
 
-      // Persist the generated PDF to the Hive DocumentStore so it appears
-      // on the HomeScreen document list immediately after export.
-      final fileSizeBytes = await File(path).length();
-      final now = DateTime.now();
-      final docName = p.basenameWithoutExtension(path);
-      final doc = ScannedDocument(
-        id: now.millisecondsSinceEpoch.toString(),
-        name: docName,
-        pdfPath: path,
-        thumbPaths: List<String>.from(state.imagePaths),
-        pageCount: state.imagePaths.length,
-        createdAt: now,
-        fileSizeBytes: fileSizeBytes,
-      );
-      await ref.read(documentStoreProvider).save(doc);
-      // Invalidate the documents list so HomeScreen rebuilds with the new entry.
+      // Persist only after every file was built, so a retry cannot leave
+      // half a batch in the document list.
+      for (var i = 0; i < built.length; i++) {
+        final pages = state.groups[i];
+        final size = await File(built[i]).length();
+        final cap = state.preset.maxBytes;
+        if (cap != null && size > cap) overLimit = true;
+        final now = DateTime.now();
+        await ref.read(documentStoreProvider).save(ScannedDocument(
+              id: '${now.millisecondsSinceEpoch}_$i',
+              name: p.basenameWithoutExtension(built[i]),
+              pdfPath: built[i],
+              thumbPaths: List<String>.from(pages),
+              pageCount: pages.length,
+              createdAt: now,
+              fileSizeBytes: size,
+            ));
+      }
       ref.invalidate(documentsProvider);
 
-      state = state.copyWith(status: ExportStatus.done, pdfPath: path);
-      return path;
+      state = state.copyWith(
+          status: ExportStatus.done, pdfPaths: built, overLimit: overLimit);
+      return built;
     } catch (e) {
+      for (final path in built) {
+        final file = File(path);
+        if (file.existsSync()) file.deleteSync();
+      }
       state = state.copyWith(
         status: ExportStatus.error,
         errorMessage: e.toString(),

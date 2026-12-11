@@ -221,4 +221,33 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get scanFailed => 'Quét không thành công. Vui lòng thử lại.';
+
+  @override
+  String get splitHere => 'Tách tại đây';
+
+  @override
+  String get splitNewFile => 'File mới bắt đầu từ đây';
+
+  @override
+  String exportFiles(int count) {
+    return 'Xuất $count file PDF';
+  }
+
+  @override
+  String pdfFileCount(int count) {
+    return '$count file PDF';
+  }
+
+  @override
+  String get presetUnder2mb => 'Dưới 2 MB';
+
+  @override
+  String get presetUnder5mb => 'Dưới 5 MB';
+
+  @override
+  String get presetCapCaption => 'Giới hạn cho mỗi file';
+
+  @override
+  String get sizeLimitMissed =>
+      'Quá nhiều trang để đạt giới hạn dung lượng. Hãy tách thành nhiều file.';
 }

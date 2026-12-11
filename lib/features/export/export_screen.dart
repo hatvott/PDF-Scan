@@ -12,9 +12,9 @@ import '../../core/utils/file_size_formatter.dart';
 import 'export_provider.dart';
 
 class ExportScreen extends ConsumerStatefulWidget {
-  const ExportScreen({super.key, required this.imagePaths});
+  const ExportScreen({super.key, required this.groups});
 
-  final List<String> imagePaths;
+  final List<List<String>> groups;
 
   @override
   ConsumerState<ExportScreen> createState() => _ExportScreenState();
@@ -28,17 +28,17 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     super.initState();
     _adManager.setAdFree(ref.read(isProProvider));
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      ref.read(exportSessionProvider.notifier).init(widget.imagePaths);
+      ref.read(exportSessionProvider.notifier).init(widget.groups);
     });
   }
 
   Future<void> _onSaveAndShare() async {
-    final pdfPath =
-        await ref.read(exportSessionProvider.notifier).buildPdf();
+    final pdfPaths =
+        await ref.read(exportSessionProvider.notifier).buildPdfs();
 
     if (!mounted) return;
 
-    if (pdfPath == null) {
+    if (pdfPaths == null) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Export failed. Please try again.')),
       );
@@ -53,7 +53,8 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         borderRadius: BorderRadius.vertical(top: Radius.circular(20)),
       ),
       builder: (_) => _ExportSuccessSheet(
-        pdfPath: pdfPath,
+        pdfPaths: pdfPaths,
+        overLimit: ref.read(exportSessionProvider).overLimit,
         adManager: _adManager,
       ),
     );
@@ -64,7 +65,9 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     final exportState = ref.watch(exportSessionProvider);
     final isBuilding = exportState.status == ExportStatus.building;
     final isDone = exportState.status == ExportStatus.done;
-    final pageCount = widget.imagePaths.length;
+    final fileCount = widget.groups.length;
+    final pageCount = widget.groups.fold(0, (n, g) => n + g.length);
+    final l10n = AppLocalizations.of(context);
 
     return Scaffold(
       backgroundColor: AppColors.background,
@@ -85,11 +88,16 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                 const SizedBox(height: 12),
                 ...CompressionPreset.values.map((preset) {
                   final isSelected = exportState.preset == preset;
-                  final estimatedTotal =
-                      preset.estimatedBytesPerPage * pageCount;
+                  final cap = preset.maxBytes;
                   return _PresetTile(
-                    preset: preset,
-                    estimatedSize: FileSizeFormatter.format(estimatedTotal),
+                    label: switch (preset) {
+                      CompressionPreset.under2mb => l10n.presetUnder2mb,
+                      CompressionPreset.under5mb => l10n.presetUnder5mb,
+                      _ => preset.displayName,
+                    },
+                    caption: cap != null
+                        ? l10n.presetCapCaption
+                        : '~${FileSizeFormatter.format(preset.estimatedBytesPerPage * pageCount)} total',
                     isSelected: isSelected,
                     onTap: () => ref
                         .read(exportSessionProvider.notifier)
@@ -104,11 +112,14 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                 const SizedBox(height: 12),
                 _SummaryCard(
                   pageCount: pageCount,
-                  estimatedSize: FileSizeFormatter.format(
-                    exportState.preset.estimatedBytesPerPage * pageCount,
-                  ),
+                  estimatedSize: exportState.preset.maxBytes != null
+                      ? '≤ ${FileSizeFormatter.format(exportState.preset.maxBytes! * fileCount)}'
+                      : '~${FileSizeFormatter.format(exportState.preset.estimatedBytesPerPage * pageCount)}',
                 ),
-
+                if (fileCount > 1) ...[
+                  const SizedBox(height: 8),
+                  Text(l10n.pdfFileCount(fileCount), style: AppTextStyles.body),
+                ],
               ],
             ),
           ),
@@ -127,14 +138,14 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
 
 class _PresetTile extends StatelessWidget {
   const _PresetTile({
-    required this.preset,
-    required this.estimatedSize,
+    required this.label,
+    required this.caption,
     required this.isSelected,
     required this.onTap,
   });
 
-  final CompressionPreset preset;
-  final String estimatedSize;
+  final String label;
+  final String caption;
   final bool isSelected;
   final VoidCallback onTap;
 
@@ -159,12 +170,9 @@ class _PresetTile extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(preset.displayName, style: AppTextStyles.body),
+                  Text(label, style: AppTextStyles.body),
                   const SizedBox(height: 2),
-                  Text(
-                    '~$estimatedSize total',
-                    style: AppTextStyles.caption,
-                  ),
+                  Text(caption, style: AppTextStyles.caption),
                 ],
               ),
             ),
@@ -209,7 +217,7 @@ class _SummaryCard extends StatelessWidget {
           const SizedBox(height: 8),
           _SummaryRow(
             label: 'Estimated size',
-            value: '~$estimatedSize',
+            value: estimatedSize,
           ),
         ],
       ),
@@ -291,11 +299,13 @@ class _BottomBar extends StatelessWidget {
 
 class _ExportSuccessSheet extends StatefulWidget {
   const _ExportSuccessSheet({
-    required this.pdfPath,
+    required this.pdfPaths,
+    required this.overLimit,
     required this.adManager,
   });
 
-  final String pdfPath;
+  final List<String> pdfPaths;
+  final bool overLimit;
   final AdManager adManager;
 
   @override
@@ -310,7 +320,7 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
   }
 
   Future<void> _onShare() async {
-    await Share.shareXFiles([XFile(widget.pdfPath)]);
+    await Share.shareXFiles([for (final f in widget.pdfPaths) XFile(f)]);
   }
 
   Future<void> _onDone() async {
@@ -376,6 +386,17 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
             ),
             const SizedBox(height: 16),
 
+            if (widget.pdfPaths.length > 1) ...[
+              const SizedBox(height: 8),
+              Text(l10n.pdfFileCount(widget.pdfPaths.length),
+                  style: AppTextStyles.body),
+            ],
+            if (widget.overLimit) ...[
+              const SizedBox(height: 8),
+              Text(l10n.sizeLimitMissed,
+                  textAlign: TextAlign.center,
+                  style: const TextStyle(color: AppColors.warning, fontSize: 13)),
+            ],
             const SizedBox(height: 12),
 
             // Share button

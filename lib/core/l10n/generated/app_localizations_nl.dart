@@ -212,4 +212,33 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get scanFailed => 'Scan failed. Please try again.';
+
+  @override
+  String get splitHere => 'Split here';
+
+  @override
+  String get splitNewFile => 'New file starts here';
+
+  @override
+  String exportFiles(int count) {
+    return 'Export $count PDF files';
+  }
+
+  @override
+  String pdfFileCount(int count) {
+    return '$count PDF files';
+  }
+
+  @override
+  String get presetUnder2mb => 'Under 2 MB';
+
+  @override
+  String get presetUnder5mb => 'Under 5 MB';
+
+  @override
+  String get presetCapCaption => 'Limit per file';
+
+  @override
+  String get sizeLimitMissed =>
+      'Too many pages to fit the size limit. Split into more files.';
 }

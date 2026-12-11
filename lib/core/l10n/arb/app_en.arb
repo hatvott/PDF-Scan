@@ -68,5 +68,15 @@
   "exportShare": "Share",
   "exportSave": "Save to device",
   "minOnePage": "Must have at least 1 page",
-  "scanFailed": "Scan failed. Please try again."
+  "scanFailed": "Scan failed. Please try again.",
+  "splitHere": "Split here",
+  "splitNewFile": "New file starts here",
+  "exportFiles": "Export {count} PDF files",
+  "@exportFiles": {"placeholders": {"count": {"type": "int"}}},
+  "pdfFileCount": "{count} PDF files",
+  "@pdfFileCount": {"placeholders": {"count": {"type": "int"}}},
+  "presetUnder2mb": "Under 2 MB",
+  "presetUnder5mb": "Under 5 MB",
+  "presetCapCaption": "Limit per file",
+  "sizeLimitMissed": "Too many pages to fit the size limit. Split into more files."
 }

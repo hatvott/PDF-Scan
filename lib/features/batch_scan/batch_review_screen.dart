@@ -3,6 +3,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/pdf/split_pages.dart';
 import '../../core/router/app_router.dart';
 
 class BatchReviewScreen extends StatefulWidget {
@@ -13,6 +14,7 @@ class BatchReviewScreen extends StatefulWidget {
 
 class _BatchReviewScreenState extends State<BatchReviewScreen> {
   late List<String> _pages;
+  Set<int> _breaks = {};
 
   @override void initState() { super.initState(); _pages = List.from(widget.pages); }
 
@@ -22,10 +24,18 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
         SnackBar(content: Text(AppLocalizations.of(context).minOnePage)));
       return;
     }
-    setState(() => _pages.removeAt(index));
+    setState(() {
+      _pages.removeAt(index);
+      _breaks = breaksAfterDelete(_breaks, index, _pages.length);
+    });
   }
 
-  void _export() => context.push(Routes.export_, extra: _pages);
+  void _export() =>
+      context.push(Routes.export_, extra: splitPages(_pages, _breaks));
+
+  void _toggleBreak(int index) => setState(() {
+        if (!_breaks.remove(index)) _breaks.add(index);
+      });
 
   @override
   Widget build(BuildContext context) {
@@ -39,38 +49,39 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
       ),
       body: Column(children: [
-        // Page grid
+        // Page list: tap between two pages to start a new document there.
         Expanded(
-          child: GridView.builder(
+          child: ListView.separated(
             padding: const EdgeInsets.all(16),
-            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-              crossAxisCount: 3, mainAxisSpacing: 8, crossAxisSpacing: 8, childAspectRatio: 0.75),
             itemCount: _pages.length,
-            itemBuilder: (_, i) => Stack(children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: Image.file(File(_pages[i]), fit: BoxFit.cover, width: double.infinity, height: double.infinity),
-              ),
-              Positioned(
-                top: 4, left: 4,
-                child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
-                  decoration: BoxDecoration(color: Colors.black54, borderRadius: BorderRadius.circular(10)),
-                  child: Text('${i + 1}', style: const TextStyle(color: Colors.white, fontSize: 11)),
-                ),
-              ),
-              Positioned(
-                top: 4, right: 4,
-                child: GestureDetector(
-                  onTap: () => _deletePage(i),
-                  child: Container(
-                    padding: const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(color: Colors.black54, shape: BoxShape.circle),
-                    child: const Icon(Icons.close, color: Colors.white, size: 14),
+            separatorBuilder: (_, i) => _SplitDivider(
+              active: _breaks.contains(i + 1),
+              label: _breaks.contains(i + 1) ? l10n.splitNewFile : l10n.splitHere,
+              onTap: () => _toggleBreak(i + 1),
+            ),
+            itemBuilder: (_, i) => Material(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(12),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: Row(children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: Image.file(File(_pages[i]),
+                        width: 72, height: 96, fit: BoxFit.cover, cacheWidth: 216),
                   ),
-                ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: Text(l10n.pageN(i + 1),
+                        style: const TextStyle(fontWeight: FontWeight.w600)),
+                  ),
+                  IconButton(
+                    icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+                    onPressed: () => _deletePage(i),
+                  ),
+                ]),
               ),
-            ]),
+            ),
           ),
         ),
 
@@ -85,12 +96,46 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               ),
               onPressed: _export,
-              child: Text(l10n.batchExportButton(_pages.length),
+              child: Text(
+                  _breaks.isEmpty
+                      ? l10n.batchExportButton(_pages.length)
+                      : l10n.exportFiles(_breaks.length + 1),
                 style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700)),
             ),
           ),
         ),
       ]),
+    );
+  }
+}
+
+class _SplitDivider extends StatelessWidget {
+  const _SplitDivider(
+      {required this.active, required this.label, required this.onTap});
+  final bool active;
+  final String label;
+  final VoidCallback onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final color = active ? const Color(0xFF147D64) : const Color(0xFF9CA3AF);
+    final line = Expanded(child: Divider(color: color, thickness: active ? 2 : 1));
+    return InkWell(
+      onTap: onTap,
+      child: SizedBox(
+        height: 44,
+        child: Row(children: [
+          line,
+          const SizedBox(width: 8),
+          Icon(Icons.content_cut, size: 16, color: color),
+          const SizedBox(width: 6),
+          Text(label,
+              style: TextStyle(
+                  color: color, fontSize: 12, fontWeight: FontWeight.w600)),
+          const SizedBox(width: 8),
+          line,
+        ]),
+      ),
     );
   }
 }

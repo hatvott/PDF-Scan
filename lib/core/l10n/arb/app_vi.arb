@@ -62,5 +62,15 @@
   "exportShare": "Chia sẻ",
   "exportSave": "Lưu vào thiết bị",
   "minOnePage": "Phải có ít nhất 1 trang",
-  "scanFailed": "Quét không thành công. Vui lòng thử lại."
+  "scanFailed": "Quét không thành công. Vui lòng thử lại.",
+  "splitHere": "Tách tại đây",
+  "splitNewFile": "File mới bắt đầu từ đây",
+  "exportFiles": "Xuất {count} file PDF",
+  "@exportFiles": {"placeholders": {"count": {"type": "int"}}},
+  "pdfFileCount": "{count} file PDF",
+  "@pdfFileCount": {"placeholders": {"count": {"type": "int"}}},
+  "presetUnder2mb": "Dưới 2 MB",
+  "presetUnder5mb": "Dưới 5 MB",
+  "presetCapCaption": "Giới hạn cho mỗi file",
+  "sizeLimitMissed": "Quá nhiều trang để đạt giới hạn dung lượng. Hãy tách thành nhiều file."
 }

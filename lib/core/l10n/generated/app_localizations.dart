@@ -505,6 +505,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan failed. Please try again.'**
   String get scanFailed;
+
+  /// No description provided for @splitHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Split here'**
+  String get splitHere;
+
+  /// No description provided for @splitNewFile.
+  ///
+  /// In en, this message translates to:
+  /// **'New file starts here'**
+  String get splitNewFile;
+
+  /// No description provided for @exportFiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Export {count} PDF files'**
+  String exportFiles(int count);
+
+  /// No description provided for @pdfFileCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} PDF files'**
+  String pdfFileCount(int count);
+
+  /// No description provided for @presetUnder2mb.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 2 MB'**
+  String get presetUnder2mb;
+
+  /// No description provided for @presetUnder5mb.
+  ///
+  /// In en, this message translates to:
+  /// **'Under 5 MB'**
+  String get presetUnder5mb;
+
+  /// No description provided for @presetCapCaption.
+  ///
+  /// In en, this message translates to:
+  /// **'Limit per file'**
+  String get presetCapCaption;
+
+  /// No description provided for @sizeLimitMissed.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many pages to fit the size limit. Split into more files.'**
+  String get sizeLimitMissed;
 }
 
 class _AppLocalizationsDelegate

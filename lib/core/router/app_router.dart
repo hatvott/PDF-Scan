@@ -109,8 +109,12 @@ GoRouter router(RouterRef ref) {
         path: Routes.export_,
         name: 'export',
         builder: (context, state) {
-          final imagePaths = state.extra as List<String>;
-          return ExportScreen(imagePaths: imagePaths);
+          // Batch review passes one list per file; other flows pass one list.
+          final extra = state.extra!;
+          return ExportScreen(
+              groups: extra is List<List<String>>
+                  ? extra
+                  : [extra as List<String>]);
         },
       ),
       GoRoute(
