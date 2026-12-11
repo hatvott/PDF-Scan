@@ -1755,3 +1755,8 @@ Tổng mở Round 20: P1 0, P2 4, P3 12.
 
 ### Round 20 — đã sửa (12/12/2026, fb5710e)
 - R20P2-01..04: đã sửa; flutter analyze sạch, 22/22 test; chưa kiểm lại trên máy thật. P3 để đợt sau.
+
+### Round 21 — chạy thử APK release trên máy ảo Pixel_7, Android 17 (12/12/2026, fb5710e)
+Kết quả: không crash, không lỗi flutter trong logcat. Đạt: chọn ngôn ngữ, onboarding, Home; Scan lô mở bộ quét ML Kit (lần đầu tải module Google Play services, lần 1 máy ảo tải lỗi "Something went wrong" rồi app về Home bình thường, lần 2 tải được); chụp 2 trang bằng camera ảo, cắt mép, sang màn xem lại; hỏi "Bỏ 2 trang đã quét?" khi Back; Tách tại đây -> "Xuất 2 file PDF"; xuất 2 PDF, hiện "Không có watermark"; danh sách tài liệu có file mới. Ảnh: docs/qa/shots/qa_*.png.
+Giới hạn: máy ảo, camera ảo, chỉ 2 trang (không phải 10), không kiểm tự chụp liên tiếp, kéo sắp xếp, chia sẻ, quảng cáo thật. Việc M1 trên điện thoại thật vẫn còn.
+P3 mới: R21P3-01 bấm "Xong" ở sheet xuất không rời màn xuất (nút Lưu & Chia sẻ xám, phải bấm Back 2 lần); R21P3-02 ngày ở danh sách theo kiểu Anh ("Dec 12, 2026") trong bản tiếng Việt; R21P3-03 Gallery/AI Clean viết cứng tiếng Anh, bấm chỉ báo "coming soon".
