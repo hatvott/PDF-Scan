@@ -1760,3 +1760,6 @@ Tổng mở Round 20: P1 0, P2 4, P3 12.
 Kết quả: không crash, không lỗi flutter trong logcat. Đạt: chọn ngôn ngữ, onboarding, Home; Scan lô mở bộ quét ML Kit (lần đầu tải module Google Play services, lần 1 máy ảo tải lỗi "Something went wrong" rồi app về Home bình thường, lần 2 tải được); chụp 2 trang bằng camera ảo, cắt mép, sang màn xem lại; hỏi "Bỏ 2 trang đã quét?" khi Back; Tách tại đây -> "Xuất 2 file PDF"; xuất 2 PDF, hiện "Không có watermark"; danh sách tài liệu có file mới. Ảnh: docs/qa/shots/qa_*.png.
 Giới hạn: máy ảo, camera ảo, chỉ 2 trang (không phải 10), không kiểm tự chụp liên tiếp, kéo sắp xếp, chia sẻ, quảng cáo thật. Việc M1 trên điện thoại thật vẫn còn.
 P3 mới: R21P3-01 bấm "Xong" ở sheet xuất không rời màn xuất (nút Lưu & Chia sẻ xám, phải bấm Back 2 lần); R21P3-02 ngày ở danh sách theo kiểu Anh ("Dec 12, 2026") trong bản tiếng Việt; R21P3-03 Gallery/AI Clean viết cứng tiếng Anh, bấm chỉ báo "coming soon".
+
+### Round 22 — sửa P3 (12/12/2026, 5890d4c)
+R20P3-01..05, R21P3-01 đã sửa; kiểm lại màn xuất tiếng Việt và nút Xong trên máy ảo (docs/qa/shots/qa_20, qa_21). Còn mở: R20P3-06..12, R21P3-02..03 (có từ trước, ngoài luồng quét lô).
