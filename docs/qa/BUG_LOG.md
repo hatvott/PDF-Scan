@@ -1752,3 +1752,6 @@ Có từ trước:
 - **R20P3-12** Home không có tài liệu thì không hiện "Scan your first document" (không dùng EmptyState).
 
 Tổng mở Round 20: P1 0, P2 4, P3 12.
+
+### Round 20 — đã sửa (12/12/2026, fb5710e)
+- R20P2-01..04: đã sửa; flutter analyze sạch, 22/22 test; chưa kiểm lại trên máy thật. P3 để đợt sau.
