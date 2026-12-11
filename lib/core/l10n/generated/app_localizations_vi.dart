@@ -223,6 +223,19 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanFailed => 'Quét không thành công. Vui lòng thử lại.';
 
   @override
+  String discardBatchTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Bỏ $count trang đã quét?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discard => 'Bỏ';
+
+  @override
   String get splitHere => 'Tách tại đây';
 
   @override

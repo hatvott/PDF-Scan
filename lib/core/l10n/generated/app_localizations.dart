@@ -506,6 +506,18 @@ abstract class AppLocalizations {
   /// **'Scan failed. Please try again.'**
   String get scanFailed;
 
+  /// No description provided for @discardBatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =1{Discard 1 scanned page?} other{Discard {count} scanned pages?}}'**
+  String discardBatchTitle(int count);
+
+  /// No description provided for @discard.
+  ///
+  /// In en, this message translates to:
+  /// **'Discard'**
+  String get discard;
+
   /// No description provided for @splitHere.
   ///
   /// In en, this message translates to:

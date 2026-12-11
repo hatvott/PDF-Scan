@@ -30,6 +30,33 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
     });
   }
 
+  /// ReorderableListView reports the target index before removal. Split points
+  /// stay at their positions; pages move across them.
+  void _reorder(int from, int to) => setState(() {
+        if (to > from) to--;
+        _pages.insert(to, _pages.removeAt(from));
+      });
+
+  /// Leaving this screen loses the whole scanned batch, so ask first.
+  Future<void> _confirmDiscard() async {
+    final l10n = AppLocalizations.of(context);
+    final discard = await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(l10n.discardBatchTitle(_pages.length)),
+        actions: [
+          TextButton(
+              onPressed: () => Navigator.of(dialog).pop(false),
+              child: Text(l10n.cancel)),
+          TextButton(
+              onPressed: () => Navigator.of(dialog).pop(true),
+              child: Text(l10n.discard)),
+        ],
+      ),
+    );
+    if (discard == true && mounted) context.pop();
+  }
+
   void _export() =>
       context.push(Routes.export_, extra: splitPages(_pages, _breaks));
 
@@ -41,47 +68,64 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
 
-    return Scaffold(
+    return PopScope(
+      canPop: false,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop) _confirmDiscard();
+      },
+      child: Scaffold(
       backgroundColor: const Color(0xFFF7F8FA),
       appBar: AppBar(
         backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
         title: Text(l10n.batchScanPages(_pages.length), style: const TextStyle(fontWeight: FontWeight.w700)),
-        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
+        leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: _confirmDiscard),
       ),
       body: Column(children: [
         // Page list: tap between two pages to start a new document there.
         Expanded(
-          child: ListView.separated(
+          child: ReorderableListView.builder(
             padding: const EdgeInsets.all(16),
+            buildDefaultDragHandles: false,
             itemCount: _pages.length,
-            separatorBuilder: (_, i) => _SplitDivider(
-              active: _breaks.contains(i + 1),
-              label: _breaks.contains(i + 1) ? l10n.splitNewFile : l10n.splitHere,
-              onTap: () => _toggleBreak(i + 1),
-            ),
-            itemBuilder: (_, i) => Material(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(12),
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: Row(children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: Image.file(File(_pages[i]),
-                        width: 72, height: 96, fit: BoxFit.cover, cacheWidth: 216),
-                  ),
-                  const SizedBox(width: 12),
-                  Expanded(
-                    child: Text(l10n.pageN(i + 1),
-                        style: const TextStyle(fontWeight: FontWeight.w600)),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
-                    onPressed: () => _deletePage(i),
-                  ),
-                ]),
+            onReorder: _reorder,
+            itemBuilder: (_, i) => Column(key: ValueKey(_pages[i]), children: [
+              Material(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: Row(children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: Image.file(File(_pages[i]),
+                          width: 72, height: 96, fit: BoxFit.cover, cacheWidth: 216),
+                    ),
+                    const SizedBox(width: 12),
+                    Expanded(
+                      child: Text(l10n.pageN(i + 1),
+                          style: const TextStyle(fontWeight: FontWeight.w600)),
+                    ),
+                    IconButton(
+                      icon: const Icon(Icons.delete_outline, color: Color(0xFFEF4444)),
+                      onPressed: () => _deletePage(i),
+                    ),
+                    ReorderableDragStartListener(
+                      index: i,
+                      child: const Padding(
+                        padding: EdgeInsets.all(8),
+                        child: Icon(Icons.drag_handle, color: Color(0xFF9CA3AF)),
+                      ),
+                    ),
+                  ]),
+                ),
               ),
-            ),
+              if (i < _pages.length - 1)
+                _SplitDivider(
+                  active: _breaks.contains(i + 1),
+                  label: _breaks.contains(i + 1) ? l10n.splitNewFile : l10n.splitHere,
+                  onTap: () => _toggleBreak(i + 1),
+                ),
+            ]),
           ),
         ),
 
@@ -105,6 +149,7 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
           ),
         ),
       ]),
+      ),
     );
   }
 }

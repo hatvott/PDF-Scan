@@ -1715,3 +1715,40 @@ New ARB keys (en+vi; other 15 locales fall back to EN): settingsPreferences, set
 Verification: `flutter analyze lib/features/{settings,documents,batch_scan}` → **No issues found!** Device: Settings/Delete-dialog/Batch-badge/Finish/ApprovalCard/Batch-review-grid all render English; DocumentDetail renders the real PDF page. No crashes/RangeError.
 
 **All 8 Round-18 P3s CLOSED. No open P1/P2/P3 remain across Rounds 12–19. Remaining pre-release work is credentials only (RevenueCat key + iOS Firebase).**
+
+---
+
+## Round 20 — QA toàn luồng quét lô, nhánh feat/batch-mlkit (12/12/2026)
+
+Kết luận: CHƯA ĐẠT (P1 = 0, P2 = 4; trong đó 1 lỗi thuộc luồng mới của nhánh, 3 lỗi có từ trước).
+
+Phạm vi: so với main (d10b444, b15d1f8, 597377f). Đọc mã tĩnh; `flutter analyze` sạch; `flutter test` 22/22; thêm test tạm ngoài repo 3/3 (xuất 2 file, rời màn khi đang xuất, 50 trang dưới 2 MB). Chưa kiểm trên máy thật hay máy ảo (adb không thấy thiết bị): quét ML Kit thật, giao diện, chia sẻ, quảng cáo, APK release.
+
+Đã đạt (mã và test): không còn luồng/chữ về điểm trong lib; PDF không watermark; tách file ra đúng số PDF, tên không trùng, mỗi file có 1 mục tài liệu; dưới 2 MB đạt với 50 trang nhiễu (2.012.968 / 2.097.152 byte, 55 giây trên PC); interstitial chỉ gọi từ sheet xuất thành công, từ lần xuất thứ 2, cách >= 3 phút; chuỗi mới có en+vi; hủy quét ML Kit không báo lỗi; rời màn khi đang xuất không mất dữ liệu (PDF và mục tài liệu vẫn được lưu).
+
+### P2
+
+- **R20P2-01 (luồng mới của nhánh; hành vi main tương tự)** — `lib/features/review/batch_review_screen.dart` (không có PopScope; nút back ở AppBar). Quét tới 50 trang, ở màn xem lại bấm Back hoặc vuốt back: mất toàn bộ trang, không hỏi. Sửa: PopScope + hộp xác nhận "Bỏ N trang đã quét?" (en+vi), dùng chung cho nút AppBar.
+- **R20P2-02 (có từ trước)** — cùng file, danh sách trang: không sắp xếp lại được trang trong lô, trong khi PRD (dòng 304, 832) yêu cầu. Sửa: ReorderableListView, giữ đúng vị trí điểm tách.
+- **R20P2-03 (có từ trước)** — `lib/features/settings/settings_screen.dart` mục "PDF Quality" chỉ ghi `outputQuality`, không nơi nào đọc; `lib/features/export/export_provider.dart` luôn mặc định Balanced. Chọn "Nhỏ gọn" rồi xuất vẫn ra Balanced. Sửa: khởi tạo preset từ cài đặt, hoặc bỏ mục này.
+- **R20P2-04 (có từ trước)** — `lib/features/onboarding/onboarding_screen.dart` + `widgets/onboarding_native_ad_card.dart`: tải native ad AdMob ở 2 slide đầu, trước lần quét đầu tiên, không kiểm gói gỡ quảng cáo, chưa UMP. Trái quy tắc "quảng cáo chỉ sau xuất". Sửa: bỏ thẻ quảng cáo khỏi onboarding.
+
+### P3
+
+Do nhánh này:
+- **R20P3-01** Xuất lô lớn chỉ có vòng xoay, không tiến độ, không chặn back (50 trang dưới 2 MB: 55 giây trên PC); rời màn thì file lưu ngầm.
+- **R20P3-02** Xuất nhiều file: đóng sheet thành công là không chia sẻ lại cả bộ được (nút Save & Share đã khóa), phải chia sẻ từng file.
+- **R20P3-03** Danh sách tài liệu xếp file tách ngược thứ tự (phần 2 nằm trên phần 1).
+- **R20P3-04** Bấm nhanh 2 lần "Scan lô" gọi bộ quét 2 lần (`documents_screen.dart`, `_startBatch` không khóa).
+
+Có từ trước:
+- **R20P3-05** Màn xuất viết cứng tiếng Anh, bản vi bị lẫn ngôn ngữ ("Dưới 2 MB" cạnh "Balanced").
+- **R20P3-06** `document_card.dart`: menu giữ lâu, đổi tên, xóa viết cứng tiếng Anh.
+- **R20P3-07** Camera và thẻ quảng cáo onboarding viết cứng tiếng Việt.
+- **R20P3-08** Bộ đếm lần xuất không lưu: "từ lần 2" tính lại mỗi lần mở app (`ad_frequency_controller.dart`).
+- **R20P3-09** Interstitial tải xong mới hiện, có thể bật khi người dùng đã sang thao tác khác (`ad_manager.dart`).
+- **R20P3-10** Sau xuất chỉ có Chia sẻ, không có "Lưu vào thiết bị" (khóa `exportSave` chưa dùng).
+- **R20P3-11** Mã sản phẩm `pro_lifetime` khác CLAUDE.md `remove_ads_lifetime` (`purchase_service.dart`).
+- **R20P3-12** Home không có tài liệu thì không hiện "Scan your first document" (không dùng EmptyState).
+
+Tổng mở Round 20: P1 0, P2 4, P3 12.

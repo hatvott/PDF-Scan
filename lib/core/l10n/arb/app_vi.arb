@@ -63,6 +63,8 @@
   "exportSave": "Lưu vào thiết bị",
   "minOnePage": "Phải có ít nhất 1 trang",
   "scanFailed": "Quét không thành công. Vui lòng thử lại.",
+  "discardBatchTitle": "{count, plural, other{Bỏ {count} trang đã quét?}}",
+  "discard": "Bỏ",
   "splitHere": "Tách tại đây",
   "splitNewFile": "File mới bắt đầu từ đây",
   "exportFiles": "Xuất {count} file PDF",

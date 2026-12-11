@@ -214,6 +214,20 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanFailed => 'Scan failed. Please try again.';
 
   @override
+  String discardBatchTitle(int count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Discard $count scanned pages?',
+      one: 'Discard 1 scanned page?',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get discard => 'Discard';
+
+  @override
   String get splitHere => 'Split here';
 
   @override

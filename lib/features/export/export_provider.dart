@@ -60,16 +60,24 @@ class ExportState {
 @riverpod
 class ExportSession extends _$ExportSession {
   @override
-  ExportState build() => const ExportState(
-        groups: [],
-        preset: CompressionPreset.balanced,
+  ExportState build() => ExportState(
+        groups: const [],
+        preset: _defaultPreset(),
         status: ExportStatus.idle,
       );
+
+  /// The "PDF quality" choice from Settings.
+  CompressionPreset _defaultPreset() =>
+      switch (ref.read(settingsProvider).outputQuality) {
+        'compact' => CompressionPreset.smallFile,
+        'best' => CompressionPreset.bestQuality,
+        _ => CompressionPreset.balanced,
+      };
 
   void init(List<List<String>> groups) {
     state = ExportState(
       groups: [for (final g in groups) List<String>.from(g)],
-      preset: state.preset,
+      preset: _defaultPreset(),
       status: ExportStatus.idle,
     );
   }

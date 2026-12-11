@@ -5,7 +5,6 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
-import 'widgets/onboarding_native_ad_card.dart';
 
 class OnboardingScreen extends ConsumerStatefulWidget {
   const OnboardingScreen({super.key});
@@ -33,21 +32,18 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
         body: l10n.onboardingSlide1Body,
         icon: Icons.document_scanner_rounded,
         dark: false,
-        showNativeAd: true,
       ),
       _SlideData(
         title: l10n.onboardingSlide2Title,
         body: l10n.onboardingSlide2Body,
         icon: Icons.auto_fix_high_rounded,
         dark: false,
-        showNativeAd: true,
       ),
       _SlideData(
         title: l10n.onboardingSlide3Title,
         body: l10n.onboardingSlide3Body,
         icon: Icons.verified_rounded,
         dark: true,
-        showNativeAd: false,
       ),
     ];
 
@@ -115,13 +111,11 @@ class _SlideData {
   final String title, body;
   final IconData icon;
   final bool dark;
-  final bool showNativeAd;
   const _SlideData({
     required this.title,
     required this.body,
     required this.icon,
     required this.dark,
-    required this.showNativeAd,
   });
 }
 
@@ -145,10 +139,6 @@ class _SlidePage extends StatelessWidget {
         Text(data.body,
           style: TextStyle(fontSize: 16, color: data.dark ? Colors.white70 : const Color(0xFF6B7280)),
           textAlign: TextAlign.center),
-        if (data.showNativeAd) ...[
-          const SizedBox(height: 24),
-          const OnboardingNativeAdCard(),
-        ],
       ]),
     );
   }
