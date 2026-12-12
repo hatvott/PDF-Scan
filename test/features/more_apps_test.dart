@@ -57,7 +57,7 @@ void main() {
     await t.pumpWidget(_wrap(MoreAppsScreen(loader: () async => []), 'en'));
     await t.pumpAndSettle();
     expect(find.byKey(const Key('moreAppsEmpty')), findsOneWidget);
-    expect(find.text('Free apps from VHS'), findsOneWidget);
+    expect(find.text('More apps from VHS'), findsOneWidget);
   });
 
   testWidgets('lists other app with vi description', (t) async {
@@ -66,7 +66,7 @@ void main() {
     await t.pumpAndSettle();
     expect(find.text('Other'), findsOneWidget);
     expect(find.text('Chữ vi'), findsOneWidget);
-    expect(find.text('Ứng dụng miễn phí từ VHS'), findsOneWidget);
+    expect(find.text('Ứng dụng khác từ VHS'), findsOneWidget);
   });
 
   testWidgets('card hidden when list empty', (t) async {

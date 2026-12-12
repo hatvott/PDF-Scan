@@ -584,11 +584,11 @@ class AppLocalizationsTh extends AppLocalizations {
   String get settingsLaunchSection => 'When the app opens';
 
   @override
-  String get moreAppsTitle => 'Free apps from VHS';
+  String get moreAppsTitle => 'More apps from VHS';
 
   @override
   String get moreAppsIntro =>
-      'TrayScan is made by VHS. We build free apps for everyday work. Here are the others.';
+      'TrayScan is made by VHS. Here are the other VHS apps.';
 
   @override
   String get moreAppsEmpty => 'More apps are coming soon.';
@@ -597,14 +597,14 @@ class AppLocalizationsTh extends AppLocalizations {
   String get moreAppsOpen => 'Open';
 
   @override
-  String get settingsMoreApps => 'Free apps from VHS';
+  String get settingsMoreApps => 'More apps from VHS';
 
   @override
   String get communityTitle => 'Spread the word';
 
   @override
   String get communityBody =>
-      'VHS makes free apps for everyday work. Share TrayScan with a friend or leave a rating to help others find it.';
+      'Share TrayScan with a friend or leave a rating to help others find it.';
 
   @override
   String get communityShare => 'Share TrayScan';

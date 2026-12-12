@@ -370,7 +370,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutText =>
-      'TrayScan miễn phí các tính năng cơ bản: mọi PDF xuất ra không có watermark, tài liệu ở lại trên máy bạn. Nếu app hữu ích, bạn có thể ủng hộ tác giả, không bắt buộc. Sau này có thể có gói nâng cao với công cụ AI chạy trên máy; chúng tôi sẽ báo trong app trước. Nhà phát triển: VHS. Nhà phát triển: VHS.';
+      'TrayScan miễn phí các tính năng cơ bản: mọi PDF xuất ra không có watermark, tài liệu ở lại trên máy bạn. Nếu app hữu ích, bạn có thể ủng hộ tác giả, không bắt buộc. Sau này có thể có gói nâng cao với công cụ AI chạy trên máy; chúng tôi sẽ báo trong app trước. Nhà phát triển: VHS.';
 
   @override
   String get privacyTitle => 'Chính sách bảo mật';
@@ -591,11 +591,11 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsLaunchSection => 'Khi mở app';
 
   @override
-  String get moreAppsTitle => 'Ứng dụng miễn phí từ VHS';
+  String get moreAppsTitle => 'Ứng dụng khác từ VHS';
 
   @override
   String get moreAppsIntro =>
-      'TrayScan do VHS phát triển. Chúng tôi làm các ứng dụng miễn phí cho công việc hằng ngày. Đây là những ứng dụng khác.';
+      'TrayScan do VHS phát triển. Đây là các ứng dụng khác của VHS.';
 
   @override
   String get moreAppsEmpty => 'Sắp có thêm ứng dụng.';
@@ -604,14 +604,14 @@ class AppLocalizationsVi extends AppLocalizations {
   String get moreAppsOpen => 'Mở';
 
   @override
-  String get settingsMoreApps => 'Ứng dụng miễn phí từ VHS';
+  String get settingsMoreApps => 'Ứng dụng khác từ VHS';
 
   @override
   String get communityTitle => 'Cùng lan tỏa';
 
   @override
   String get communityBody =>
-      'VHS làm các ứng dụng miễn phí cho công việc hằng ngày. Chia sẻ TrayScan cho bạn bè hoặc đánh giá để nhiều người biết đến.';
+      'Chia sẻ TrayScan cho bạn bè hoặc đánh giá để nhiều người biết đến.';
 
   @override
   String get communityShare => 'Chia sẻ TrayScan';

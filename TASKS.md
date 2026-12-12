@@ -178,6 +178,6 @@ Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. T
 - [x] (13/12/2026: khối "Cùng lan tỏa" trong màn Ứng dụng từ VHS; communityUrl/shareUrl trong vhs_apps.json đang để trống nên nút cộng đồng ẩn; analyze sạch, 69/69 test) Nút chia sẻ app (share_plus), đánh giá 5 sao, link cộng đồng theo cờ (ẩn khi chưa có link) + test
 
 ### Mục tiêu: M4 Nghiệm thu — đạt khi: analyze, test sạch, pháp lý xác nhận, có APK thử
-- [ ] Rà pháp lý (nv:security-phapche), cập nhật bảng App Privacy, QA ghi BUG_LOG
-- [ ] Build APK thử, cập nhật NOTES.md và TASKS.md
+- [x] (13/12/2026: docs/qa/PHAP_LY_GIOI_THIEU_CHEO_20261213.md, Round 27 P1=0 P2=0; làm khác phương án: bỏ thẻ ở màn xuất theo khuyến nghị pháp lý, giữ mục Cài đặt) Rà pháp lý (nv:security-phapche), cập nhật bảng App Privacy, QA ghi BUG_LOG
+- [x] (13/12/2026: APK thử output/2026-12/FreePDFScanner_thu_vhs_20261213.apk, 90 MB; NOTES.md đã cập nhật) Build APK thử, cập nhật NOTES.md và TASKS.md
 - [ ] (chờ: bạn cung cấp tên pháp nhân VHS, email chung, danh sách app VHS khác kèm link cửa hàng, link cộng đồng)

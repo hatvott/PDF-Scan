@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import '../crosspromo/more_apps_card.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
@@ -456,7 +455,6 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
             if (widget.showDonate) ...[
               const DonateCard(),
               const SizedBox(height: 12),
-              const MoreAppsCard(),
             ],
 
             // Share button

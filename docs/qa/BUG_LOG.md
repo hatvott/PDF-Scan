@@ -1797,3 +1797,8 @@ Tổng mở Round 23: P1 0, P2 0, P3 4 (cộng P3 cũ R20P3-06..12, R21P3-03).
 ## Round 26 — 12/12/2026 (máy ảo Pixel_7, APK release từ HEAD)
 - Đạt: Home > Batch Scan mở bộ quét ML Kit (tự chụp/thủ công), chụp, cắt (Apply), Next -> màn xem lại 1 trang -> màn xuất (mức nén, "Dưới 2 MB/5 MB") -> Lưu & Chia sẻ -> "PDF exported successfully!" + "No watermark added". Không crash. Ảnh qa_26_*.png.
 - Chưa kiểm: nhiều trang (camera ảo chỉ 1 cảnh), tách tài liệu, thẻ ủng hộ, Điều khoản (thao tác adb bằng tay lệch ở bước cuối). Không có P1/P2 mới.
+
+## Round 27 — 13/12/2026 (QA tĩnh: chủ thể VHS, giới thiệu chéo, cộng đồng)
+- analyze sạch, 69/69 test (thêm 6 test: phân tích cấu hình, màn Ứng dụng khác en+vi, khối cộng đồng ẩn/hiện nút tham gia). Chưa chạy trên máy ảo.
+- Pháp lý (docs/qa/PHAP_LY_GIOI_THIEU_CHEO_20261213.md): không đổi khai App Privacy/Data Safety. Theo khuyến nghị: bỏ thẻ giới thiệu ở màn xuất (tránh nhãn "Contains ads"), giữ mục trong Cài đặt; đổi chữ "miễn phí" thành "khác"; sửa câu "Nhà phát triển: VHS" bị lặp (app_vi.arb).
+- P1 0, P2 0. P3 mới: R27P3-01 tên "Free PDF Scanner" trong Điều khoản dự thảo chưa khớp TrayScan; R27P3-02 15 ngôn ngữ phụ rơi về bản en ở màn Ứng dụng khác và khối cộng đồng.

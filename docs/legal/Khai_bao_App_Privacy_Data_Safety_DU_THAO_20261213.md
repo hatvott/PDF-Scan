@@ -28,6 +28,10 @@ Trạng thái: dự thảo soạn từ danh sách SDK trong pubspec.yaml; chưa 
 - Quyền: CAMERA (quét), READ_EXTERNAL_STORAGE (nhập ảnh, kiểm lại nếu còn dùng).
 - Không có quảng cáo: khai "Contains ads = No".
 
+## Ghi chú 13/12/2026 (tính năng giới thiệu chéo app VHS và "Cùng lan tỏa")
+- Không đổi khai dữ liệu: không thêm SDK, không thu, không gửi dữ liệu. `url_launcher` (mở link cửa hàng/cộng đồng) không thu dữ liệu, bổ sung vào nhóm "Không thu".
+- "Contains ads = No" chỉ đúng nếu thẻ giới thiệu app VHS ở màn xuất thành công bị bỏ (chỉ giữ mục trong Cài đặt). Nếu giữ thẻ, Google Play coi là quảng bá app khác, phải khai "Yes". Chờ quyết định; xem `docs/qa/PHAP_LY_GIOI_THIEU_CHEO_20261213.md`.
+
 ## Việc còn lại trước khi nộp
 - Chốt Crashlytics mặc định bật hay tắt.
 - Kiểm quyền READ_EXTERNAL_STORAGE còn cần không (đã bỏ READ_MEDIA_IMAGES).

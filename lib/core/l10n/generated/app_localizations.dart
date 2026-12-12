@@ -1139,13 +1139,13 @@ abstract class AppLocalizations {
   /// No description provided for @moreAppsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Free apps from VHS'**
+  /// **'More apps from VHS'**
   String get moreAppsTitle;
 
   /// No description provided for @moreAppsIntro.
   ///
   /// In en, this message translates to:
-  /// **'TrayScan is made by VHS. We build free apps for everyday work. Here are the others.'**
+  /// **'TrayScan is made by VHS. Here are the other VHS apps.'**
   String get moreAppsIntro;
 
   /// No description provided for @moreAppsEmpty.
@@ -1163,7 +1163,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsMoreApps.
   ///
   /// In en, this message translates to:
-  /// **'Free apps from VHS'**
+  /// **'More apps from VHS'**
   String get settingsMoreApps;
 
   /// No description provided for @communityTitle.
@@ -1175,7 +1175,7 @@ abstract class AppLocalizations {
   /// No description provided for @communityBody.
   ///
   /// In en, this message translates to:
-  /// **'VHS makes free apps for everyday work. Share TrayScan with a friend or leave a rating to help others find it.'**
+  /// **'Share TrayScan with a friend or leave a rating to help others find it.'**
   String get communityBody;
 
   /// No description provided for @communityShare.
