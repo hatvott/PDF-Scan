@@ -207,7 +207,7 @@
   "presetCapCaption": "Limit per file",
   "sizeLimitMissed": "Too many pages to fit the size limit. Split into more files.",
   "settingsAbout": "About",
-  "settingsAboutText": "TrayScan is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.",
+  "settingsAboutText": "TrayScan is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first. Developer: VHS.",
   "privacyTitle": "Privacy Policy",
   "privacyCard1Title": "Your documents stay on your device",
   "privacyCard1Body": "Scans and PDFs are stored on your device. We do not upload them to a server and we do not analyse their content. A document leaves your device only when you tap Share.",

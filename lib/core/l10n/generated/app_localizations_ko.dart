@@ -359,7 +359,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsAboutText =>
-      'TrayScan is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.';
+      'TrayScan is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first. Developer: VHS.';
 
   @override
   String get privacyTitle => 'Privacy Policy';

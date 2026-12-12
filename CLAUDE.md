@@ -312,7 +312,10 @@ Use system font (`-apple-system` on iOS, `Roboto` on Android via Flutter default
 
 - Cập nhật 12/12/2026 (PA_20261212_1931): bỏ thẻ nhà tài trợ; thay bằng ủng hộ tác giả 2/5/10/20 USD (consumable tip_2/5/10/20, không mở khóa gì). Xuất lần 1 hiện đánh giá 5 sao, từ lần 2 mời ủng hộ (PromptPolicy). Bản free = tính năng cơ bản; gói nâng cao 20 USD/năm, dùng thử 7 ngày, tự gia hạn (cờ paywallEnabled).
 
+- Chủ thể (13/12/2026): app thuộc VHS (không phải OSP); bên kiểm soát dữ liệu ghi VHS, tên pháp nhân đầy đủ chờ xác nhận. App có module giới thiệu chéo app VHS và khối cộng đồng.
+
 ### Nhật ký nguyên tắc
 - 12/12/2026 — thêm 3 nguyên tắc trên theo phương án đã duyệt PA_20261211_2341.
 - 12/12/2026 — đổi mô hình thu tiền: miễn phí có tài trợ, sau đó AI thu phí (PA_20261212_1852).
 - 12/12/2026 — đổi nhà tài trợ thành ủng hộ tác giả và chốt gói nâng cao 20 USD/năm (PA_20261212_1931).
+- 13/12/2026 — đổi chủ thể sang VHS, thêm giới thiệu chéo và cộng đồng (PA_20261213_0053).

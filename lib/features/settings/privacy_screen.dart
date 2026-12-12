@@ -26,7 +26,7 @@ class PrivacyScreen extends StatelessWidget {
       (
         l.privacySec10Title,
         [
-          if (kLegalEntityName != null) l.privacyController(kLegalEntityName!),
+          l.privacyController(kLegalEntityName),
           l.privacySec10Body(kPrivacyContactEmail),
         ].join('\n'),
       ),

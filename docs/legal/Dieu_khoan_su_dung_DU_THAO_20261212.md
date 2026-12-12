@@ -10,7 +10,7 @@ Trạng thái: dự thảo. Cần luật sư xem, điền tên pháp nhân, emai
 5. Không bảo đảm. Ứng dụng cung cấp "như hiện có"; chúng tôi cố gắng bảo đảm chất lượng quét nhưng không bảo đảm không lỗi. Bạn nên sao lưu tài liệu quan trọng.
 6. Giới hạn trách nhiệm. Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm cho thiệt hại gián tiếp hoặc mất dữ liệu do thiết bị.
 7. Thay đổi. Chúng tôi có thể cập nhật điều khoản; thay đổi quan trọng được thông báo trong ứng dụng.
-8. Luật áp dụng: pháp luật Việt Nam. Liên hệ: [email liên hệ — cần xác nhận], [tên pháp nhân — cần điền].
+8. Luật áp dụng: pháp luật Việt Nam. Liên hệ: [email liên hệ — cần xác nhận], VHS (tên pháp nhân đầy đủ — cần xác nhận).
 
 ## English
 1. Service. Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. It is currently free and may invite you to tip the author (voluntary 2/5/10/20 USD gift, unlocks nothing, not a charity donation). Paid features may be added later, with notice in the app.

@@ -63,7 +63,7 @@ Chính sách (`app_vi.arb:165-184`) đã sửa 2 lỗi lớn của báo cáo tr�
 
 1. Bên xử lý: `privacySec5Body` chỉ nêu Google. Thêm RevenueCat (nhận giao dịch mua và mã ẩn danh, máy chủ có thể ngoài Việt Nam) và Apple/Google (thanh toán).
 2. `privacySec6Body`: nói "chúng tôi không nhận thông tin thanh toán" là đúng, nhưng nên nói thêm RevenueCat nhận lịch sử mua và mã ẩn danh. Câu "sau này có thể có gói nâng cao... sẽ được cập nhật" phải sửa khi bật cờ.
-3. Bên kiểm soát: tên pháp nhân, địa chỉ chưa có (Luật 91 Điều 9 khoản 2, theo báo cáo trước) [Cần kiểm: `{email}` do OSP kiểm soát chưa?].
+3. Bên kiểm soát: tên pháp nhân, địa chỉ chưa có (Luật 91 Điều 9 khoản 2, theo báo cáo trước) [Cần kiểm: `{email}` do VHS kiểm soát chưa?].
 4. Căn cứ đồng ý với Crashlytics (phương án A của báo cáo trước): chưa thấy ARB cho hộp đồng ý, [Cần kiểm] xem Dev đã làm chưa.
 5. Chuyển xuyên biên giới (Luật 91 Điều 20): thêm RevenueCat vào hồ sơ đánh giá nếu luật sư xác định có dữ liệu cá nhân.
 6. Bản en của Chính sách và URL công khai cho cả hai cửa hàng: [Cần kiểm] hiện trạng.

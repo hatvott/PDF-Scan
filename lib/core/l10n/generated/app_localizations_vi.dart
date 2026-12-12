@@ -370,7 +370,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutText =>
-      'TrayScan miễn phí các tính năng cơ bản: mọi PDF xuất ra không có watermark, tài liệu ở lại trên máy bạn. Nếu app hữu ích, bạn có thể ủng hộ tác giả, không bắt buộc. Sau này có thể có gói nâng cao với công cụ AI chạy trên máy; chúng tôi sẽ báo trong app trước.';
+      'TrayScan miễn phí các tính năng cơ bản: mọi PDF xuất ra không có watermark, tài liệu ở lại trên máy bạn. Nếu app hữu ích, bạn có thể ủng hộ tác giả, không bắt buộc. Sau này có thể có gói nâng cao với công cụ AI chạy trên máy; chúng tôi sẽ báo trong app trước. Nhà phát triển: VHS. Nhà phát triển: VHS.';
 
   @override
   String get privacyTitle => 'Chính sách bảo mật';

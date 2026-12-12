@@ -749,7 +749,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutText.
   ///
   /// In en, this message translates to:
-  /// **'TrayScan is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.'**
+  /// **'TrayScan is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first. Developer: VHS.'**
   String get settingsAboutText;
 
   /// No description provided for @privacyTitle.

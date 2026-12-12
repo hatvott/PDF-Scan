@@ -26,7 +26,7 @@ Khoảng trống: ít app vừa miễn phí vừa không watermark vừa quét l
 - Một thẻ tĩnh ở Home và màn xuất thành công, có nhãn "Tài trợ".
 - Không chặn thao tác, không hiện trước máy ảnh, giữa các trang, trước khi lưu hay đè lên bản xem trước.
 - Không mạng quảng cáo, không theo dõi, không gửi dữ liệu người dùng cho nhà tài trợ.
-- Nội dung cấu hình ở 1 chỗ; bán trực tiếp, hợp đồng do OSP quyết định.
+- Nội dung cấu hình ở 1 chỗ; bán trực tiếp, hợp đồng do VHS quyết định.
 
 ## Rủi ro
 - Không hứa "miễn phí mãi mãi" trong mô tả cửa hàng, vì giai đoạn 2 có thu phí.

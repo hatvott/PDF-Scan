@@ -139,7 +139,7 @@ Phương án: [[PA_20261212_2328]]. Dừng ở S2 để người dùng chọn A/
 - [x] Áp vào 3 màn chính (quét lô, xem lại, xuất xong) — 12/12/2026, thay màu cứng bằng AppColors, nút chụp lớn 76px màu nhấn; chưa kiểm bằng ảnh chụp thật
 - [x] Áp vào các màn còn lại — 12/12/2026, thay hết màu cứng ở documents, camera, scan, thẻ tài liệu; analyze sạch
 ### Mục tiêu: S4 nghiệm thu — đạt khi: ảnh chụp thật gửi người dùng, build lại APK và ipa
-- [ ] Chụp màn thật, build APK và ipa cùng M5
+- [ ] Chụp màn thật, build APK và ipa cùng M5 (13/12/2026: đã build APK mới output/2026-12/FreePDFScanner_thu_47f1ebf_20261213.apk, 90 MB, gồm xem trước PDF cuộn và nút Scan lô; còn chụp màn thật, ipa và icon chờ bạn chốt)
 
 ## Kế hoạch: Quét nhanh, tự xoay thẳng, tự mở khi mở app (duyệt 12/12/2026)
 Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text Recognition cho 180°, (b) vẫn hiện xem lại với nút Xuất PDF nổi bật, (c) khay hỏi sau chọn ngôn ngữ.
@@ -157,6 +157,27 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 - [x] Nối vào luồng quét lô và quét lẻ — 13/12/2026, màn xem lại tự cân từng trang nền sau khi vào (cả 2 luồng cùng đi qua màn này)
 ### Mục tiêu: M4 nghiệm thu — đạt khi: analyze và test qua, có báo cáo kiểm, build APK/ipa cùng M5
 - [x] Báo cáo docs/qa/Quet_nhanh_kiem_tra_20261212.md — 13/12/2026, 10 ảnh giả lập đạt, số chạm 8 -> 3; chưa có ảnh thật
-- [x] Build lại APK — 13/12/2026, output/2026-12/FreePDFScanner_thu_c9c73cc_20261213.apk, 90 MB (tăng từ 62 MB do ML Kit Text; thêm proguard-rules cho R8) (ipa cần chạy GitHub Actions/Mac, chưa build)
+- [x] Build lại APK — 13/12/2026, output/2026-12/FreePDFScanner_thu_c9c73cc_20261213.apk, 90 MB (tăng từ 62 MB do ML Kit Text; thêm proguard-rules cho R8) (ipa: output/2026-12/TrayScan_ios_unsigned_20261213.ipa, build GitHub Actions run 49003646502, chưa ký)
 - [ ] Kiểm 10 ảnh chụp thật và đo thời gian trên máy (chờ: cắm điện thoại Android hoặc gửi 10 ảnh chụp tài liệu nghiêng/ngang/ngược; gợi ý: gửi ảnh qua Telegram)
-- [ ] Gộp nhánh song-song/par1-1213-000521 (1 commit; việc song song «Cho phép xem preview file pdf đã scan trước đó, dễ dang chia sẻ qua cac nền tảng…») vào nhánh đang làm: xem diff, chạy test, merge; xong thì git worktree remove D:\1.OSP\PDF Scan\.claude\worktrees\par1-1213-000521 và xóa nhánh
+- [x] Gộp nhánh song-song/par1-1213-000521 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
+- [x] Gộp nhánh song-song/par1-1213-003529 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
+- [ ] Gộp nhánh song-song/par1-1213-004236 (1 commit; việc song song «Triển khai nốt đầy đủ các tính năng nhớ là có phân ra tính năng premium nhé, cũn…») vào nhánh đang làm: xem diff, chạy test, merge; xong thì git worktree remove D:\1.OSP\PDF Scan\.claude\worktrees\par1-1213-004236 và xóa nhánh
+
+## Kế hoạch: Đồng bộ chủ thể VHS, giới thiệu chéo app và cộng đồng (duyệt 13/12/2026)
+Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. Tên pháp nhân đầy đủ, danh sách app khác, link cộng đồng chưa có: dùng cờ ẩn và để chờ.
+
+### Mục tiêu: M1 Đồng bộ chủ thể VHS — đạt khi: không còn chữ OSP trong app và docs (trừ đường dẫn thư mục máy), màn Giới thiệu ghi VHS
+- [x] (13/12/2026: docs/qa/Dong_bo_chu_the_VHS_20261213.md; kLegalEntityName='VHS' tạm; analyze sạch, 63/63 test) Rà và sửa 4 file docs (ASO, Chien_luoc, PHAP_LY, PHAP_LY_UNGHO) + Điều khoản/Chính sách/App Privacy ghi chủ thể VHS; báo cáo docs/qa/Dong_bo_chu_the_VHS_20261213.md
+- [x] (13/12/2026: en+vi ở settingsAboutText) Màn Giới thiệu ghi "Nhà phát triển: VHS" (en+vi); ghi QUYET_DINH.md và CLAUDE.md project
+
+### Mục tiêu: M2 Module giới thiệu chéo — đạt khi: màn "Ứng dụng miễn phí từ VHS" chạy en+vi từ file cấu hình, không crash khi danh sách rỗng
+- [ ] Model + assets/config/vhs_apps.json (chỉ TrayScan, tự ẩn app hiện tại) + màn more_apps_screen.dart
+- [ ] Nối vào Cài đặt và thẻ nhỏ ở màn xuất thành công; test widget en+vi
+
+### Mục tiêu: M3 Khối cộng đồng — đạt khi: 3 nút chia sẻ, đánh giá, cộng đồng chạy; cờ ẩn hoạt động
+- [ ] Nút chia sẻ app (share_plus), đánh giá 5 sao, link cộng đồng theo cờ (ẩn khi chưa có link) + test
+
+### Mục tiêu: M4 Nghiệm thu — đạt khi: analyze, test sạch, pháp lý xác nhận, có APK thử
+- [ ] Rà pháp lý (nv:security-phapche), cập nhật bảng App Privacy, QA ghi BUG_LOG
+- [ ] Build APK thử, cập nhật NOTES.md và TASKS.md
+- [ ] (chờ: bạn cung cấp tên pháp nhân VHS, email chung, danh sách app VHS khác kèm link cửa hàng, link cộng đồng)
