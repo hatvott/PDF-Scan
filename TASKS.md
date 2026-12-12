@@ -100,3 +100,15 @@ Phương án: [[PA_20261212_1931]]. Giả định theo gợi ý: ủng hộ qua 
 - [ ] Kiểm tiêu chí "10 trang quét trong 1 phiên" trên máy thật là điều kiện đạt mục tiêu quét lô (chờ: cắm điện thoại Android, bật Gỡ lỗi USB; gợi ý: nếu không có máy thật, chấp nhận kiểm 10 trang trên máy ảo và ghi rõ giới hạn)
 - [x] (12/12/2026: Round 26 đạt quét lô->xuất PDF không watermark; chưa kiểm tách tài liệu, ủng hộ, Điều khoản; không xóa app khác trên máy ảo, đủ chạy được) Giải phóng bộ nhớ máy ảo Pixel_7 (xóa app thừa hoặc wipe data), rồi chạy lại trên APK mới: quét lô nhiều trang -> tách -> xuất 2 PDF, màn ủng hộ, Điều khoản; ghi Round 26 vào BUG_LOG (Round 25 chưa phủ các luồng này)
 - [x] (12/12/2026: thay bằng 3 test widget mới — tách tài liệu, Điều khoản en+vi; ủng hộ đã có donate_sheet_test/prompt_policy_test; không bấm adb) Bổ sung kiểm máy ảo: tách tài liệu ở màn xem lại, thẻ ủng hộ sau lần xuất 2, Cài đặt > Điều khoản; nên viết integration test thay vì bấm adb tay
+
+## Kế hoạch: Build iOS bằng GitHub Actions (duyệt 12/12/2026)
+Phương án: [[PA_20261212_2149]]. Nhánh feat/ios-subscription.
+### Mục tiêu: M1 viết workflow — đạt khi: file .github/workflows/ios-build.yml hợp lệ
+- [x] Viết ios-build.yml (macos-latest, analyze, test, build ios --no-codesign, artifact) — 12/12/2026
+### Mục tiêu: M2 chạy lần đầu — đạt khi: workflow chạy xanh trên GitHub
+- [ ] Push nhánh feat/ios-subscription lên origin (chờ: duyệt push; repo hatvott/PDF-Scan gh không thấy, cần xác nhận repo đã tạo và đăng nhập gh)
+- [ ] Chạy workflow (workflow_dispatch) và xem kết quả
+### Mục tiêu: M3 sửa lỗi build — đạt khi: flutter build ios xong, có Runner-unsigned.zip
+- [ ] Sửa lỗi build iOS nếu có (Swift/VisionKit/pod)
+### Mục tiêu: M4 TestFlight — đạt khi: bản trên TestFlight
+- [ ] Thêm ký + fastlane + secrets (chờ: tài khoản Apple Developer)

@@ -1,0 +1,32 @@
+name: iOS build (no codesign)
+
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: ['lib/**', 'ios/**', 'pubspec.yaml', '.github/workflows/ios-build.yml']
+
+jobs:
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: flutter pub get
+      - run: flutter gen-l10n
+      - run: flutter analyze
+      - run: flutter test
+      - run: flutter build ios --release --no-codesign
+      - name: Package Runner.app
+        run: |
+          mkdir -p out/Payload
+          cp -R build/ios/iphoneos/Runner.app out/Payload/
+          cd out && zip -qr Runner-unsigned.zip Payload
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Runner-unsigned
+          path: out/Runner-unsigned.zip
+          retention-days: 7
