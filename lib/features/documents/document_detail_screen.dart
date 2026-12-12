@@ -77,7 +77,22 @@ class DocumentDetailScreen extends ConsumerWidget {
             : const Center(child: Icon(Icons.picture_as_pdf, size: 80, color: AppColors.primary)),
         ),
 
-        const SizedBox(height: 16),
+        if (doc.pdfPath != null)
+          SafeArea(
+            top: false,
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(16, 4, 16, 12),
+              child: SizedBox(
+                width: double.infinity,
+                height: 52,
+                child: FilledButton.icon(
+                  icon: const Icon(Icons.share),
+                  label: Text(l10n.exportShare),
+                  onPressed: () => Share.shareXFiles([XFile(doc.pdfPath!)]),
+                ),
+              ),
+            ),
+          ),
       ]),
     );
   }
@@ -119,8 +134,9 @@ class DocumentDetailScreen extends ConsumerWidget {
   }
 }
 
-// Renders the first PDF page via the `printing` plugin (pdfium). Falls back to
-// a PDF icon on error. Cached per path by the FutureBuilder's future.
+// Renders every page of the PDF via the `printing` plugin (pdfium) and shows
+// them as one continuous vertical scroll (whole file, not page by page).
+// Pages are appended as they rasterize; falls back to a PDF icon on error.
 class _PdfPreview extends StatefulWidget {
   final String pdfPath;
   const _PdfPreview({required this.pdfPath});
@@ -130,50 +146,58 @@ class _PdfPreview extends StatefulWidget {
 }
 
 class _PdfPreviewState extends State<_PdfPreview> {
-  late final Future<Uint8List?> _firstPage = _renderFirstPage(widget.pdfPath);
+  final List<Uint8List> _pages = [];
+  bool _done = false;
+  bool _failed = false;
 
-  static Future<Uint8List?> _renderFirstPage(String path) async {
+  @override
+  void initState() {
+    super.initState();
+    _render();
+  }
+
+  Future<void> _render() async {
     try {
-      final bytes = await File(path).readAsBytes();
-      await for (final page in Printing.raster(bytes, pages: [0], dpi: 96)) {
+      final bytes = await File(widget.pdfPath).readAsBytes();
+      await for (final page in Printing.raster(bytes, dpi: 110)) {
         final png = await page.toPng();
-        return png;
+        if (!mounted) return;
+        setState(() => _pages.add(png));
       }
     } catch (_) {
-      // Fall through to the icon fallback below.
+      if (mounted && _pages.isEmpty) _failed = true;
     }
-    return null;
+    if (mounted) setState(() => _done = true);
   }
 
   @override
-  Widget build(BuildContext context) => Container(
-    margin: const EdgeInsets.all(16),
-    decoration: BoxDecoration(
-      color: AppColors.surface, borderRadius: BorderRadius.circular(12),
-      boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 12)],
-    ),
-    child: ClipRRect(
-      borderRadius: BorderRadius.circular(12),
-      child: FutureBuilder<Uint8List?>(
-        future: _firstPage,
-        builder: (context, snap) {
-          if (snap.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator(color: AppColors.primary));
-          }
-          final png = snap.data;
-          if (png == null) {
-            return const Center(
-              child: Icon(Icons.picture_as_pdf, size: 64, color: AppColors.primary),
-            );
-          }
-          return Center(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Image.memory(png, fit: BoxFit.contain),
-            ),
+  Widget build(BuildContext context) {
+    if (_pages.isEmpty) {
+      return Center(
+        child: (_done || _failed)
+            ? const Icon(Icons.picture_as_pdf, size: 64, color: AppColors.primary)
+            : const CircularProgressIndicator(color: AppColors.primary),
+      );
+    }
+    return ListView.separated(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+      itemCount: _pages.length + (_done ? 0 : 1),
+      separatorBuilder: (_, __) => const SizedBox(height: 12),
+      itemBuilder: (_, i) {
+        if (i >= _pages.length) {
+          return const Padding(
+            padding: EdgeInsets.all(16),
+            child: Center(child: CircularProgressIndicator(color: AppColors.primary)),
           );
-        },
-      ),
-    ),
-  );
+        }
+        return Container(
+          decoration: BoxDecoration(
+            color: AppColors.surface,
+            boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.12), blurRadius: 8)],
+          ),
+          child: Image.memory(_pages[i], fit: BoxFit.fitWidth),
+        );
+      },
+    );
+  }
 }
