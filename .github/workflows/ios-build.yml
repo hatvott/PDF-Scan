@@ -2,6 +2,9 @@ name: iOS build (no codesign)
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/ios-subscription]
+    paths: ['ios/**', '.github/workflows/ios-build.yml']
   pull_request:
     paths: ['lib/**', 'ios/**', 'pubspec.yaml', '.github/workflows/ios-build.yml']
 
