@@ -38,7 +38,7 @@ Phương án: [[PA_20261212_1837]]. Nhánh feat/ios-subscription (không push).
 - [ ] Màn Điều khoản sử dụng (Apple yêu cầu cho thuê bao) + rà lại Chính sách bảo mật
 - [ ] Chỉ tính trang dùng thử khi người dùng xác nhận lô, không tính khi bỏ lô
 - [x] Chạy lại APK trên máy ảo Pixel_7, QA ghi BUG_LOG — 12/12/2026, Round 23 (e55bec1): P1=0, P2=0, 4 P3; analyze sạch, 50/50 test, quét 2 trang -> xuất PDF đạt
-- [ ] Kiểm plugin google_mlkit_document_scanner có làm hỏng build iOS không (chờ: cần Mac/Codemagic)
+- [x] Kiểm plugin google_mlkit_document_scanner trên iOS — 12/12/2026, plugin 0.1.0 chỉ có stub iOS (.m, phụ thuộc Flutter, podspec iOS 12, app đặt 13), không kéo ML Kit iOS nên không làm hỏng build; build thật vẫn cần Mac
 - [ ] Thay khóa RevenueCat giữ chỗ (chờ: bạn cung cấp khóa và mã sản phẩm thật trên App Store Connect)
 
 ## Kế hoạch: Miễn phí có tài trợ, sau đó AI thu phí (duyệt 12/12/2026)
