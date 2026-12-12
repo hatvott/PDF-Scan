@@ -6,6 +6,9 @@ import '../providers/core_providers.dart';
 /// Free trial allowance in scanned pages. Change it here only.
 const kTrialPages = 50;
 
+/// Pages one scanner session can capture (ML Kit batch limit).
+const kScanSessionMax = 50;
+
 const kTrialPagesUsedKey = 'trial_pages_used';
 
 /// Counts scanned pages against [kTrialPages]. Subscribers are never
@@ -39,6 +42,6 @@ final trialQuotaProvider = StateNotifierProvider<TrialQuota, int>(
 int scanBudget({
   required bool isPro,
   required int remaining,
-  int sessionMax = 50,
+  int sessionMax = kScanSessionMax,
 }) =>
     isPro ? sessionMax : remaining.clamp(0, sessionMax);

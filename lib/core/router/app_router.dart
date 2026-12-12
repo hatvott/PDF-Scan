@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import '../config/app_flags.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/documents/documents_screen.dart';
@@ -41,6 +42,10 @@ GoRouter router(RouterRef ref) {
   return GoRouter(
     initialLocation: Routes.home,
     redirect: (context, state) async {
+      if (!ref.read(paywallEnabledProvider) &&
+          state.uri.path == Routes.premium) {
+        return Routes.home;
+      }
       final prefs = await SharedPreferences.getInstance();
       final firstLaunch = prefs.getBool('first_launch') ?? true;
       if (firstLaunch && state.uri.path == '/') {

@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../core/config/app_flags.dart';
 import '../core/config/remote_config_service.dart';
 import '../core/iap/purchase_service.dart';
 import '../core/providers/core_providers.dart';
@@ -53,18 +54,22 @@ Future<List<Override>> initializeApp() async {
   // Errors are swallowed so a missing API key (dev build) does not crash
   // launch; purchase calls will fail gracefully at the call site.
   final purchaseService = PurchaseService();
-  try {
-    await PurchaseService.initialize();
-    // Sync pro status from RevenueCat so _isPro reflects the persisted
-    // entitlement on every restart (fixes R3P2-04: pro lost on relaunch).
-    // Cap the wait to 3 s: with placeholder/invalid API keys the SDK still
-    // dispatches a network request whose DNS failure takes ~10 s to propagate
-    // back through the platform channel, blocking runApp() (R4P1-01).
-    await purchaseService
-        .refresh()
-        .timeout(const Duration(seconds: 3), onTimeout: () {});
-  } catch (e) {
-    debugPrint('[app_startup] RevenueCat init skipped: $e');
+  // Skipped while the paywall is off: no purchase SDK traffic at all.
+  if (paywallEnabled) {
+    try {
+      await PurchaseService.initialize();
+      // Sync pro status from RevenueCat so _isPro reflects the persisted
+      // entitlement on every restart (fixes R3P2-04: pro lost on relaunch).
+      // Cap the wait to 3 s: with placeholder/invalid API keys the SDK still
+      // dispatches a network request whose DNS failure takes ~10 s to
+      // propagate back through the platform channel, blocking runApp()
+      // (R4P1-01).
+      await purchaseService
+          .refresh()
+          .timeout(const Duration(seconds: 3), onTimeout: () {});
+    } catch (e) {
+      debugPrint('[app_startup] RevenueCat init skipped: $e');
+    }
   }
 
   return [
