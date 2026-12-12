@@ -32,7 +32,7 @@ Phương án: [[PA_20261212_1837]]. Nhánh feat/ios-subscription (không push).
 - [x] M1: khảo sát giá — 12/12/2026, dự thảo docs/phuong_an/Gia_thue_bao_20261212.md (đề xuất 34,99 USD/năm, 3,99 USD/tháng; Codex lỗi model, giá 4 app chưa kiểm)
 - [x] M2: gỡ quảng cáo, thuê bao pro_yearly, dùng thử 50 trang, màn mua en+vi — 12/12/2026, 9f30431, analyze sạch, 38/38 test (chưa chạy lại trên máy ảo)
 - [x] M3: kênh iOS VisionKit (Swift + Dart) — 12/12/2026, c208b93, CHƯA build được (cần Mac)
-- [ ] M4: QA + pháp lý (privacy label, điều khoản thuê bao), cập nhật BUG_LOG
+- [x] M4: QA + pháp lý (privacy label, điều khoản thuê bao), cập nhật BUG_LOG — 12/12/2026, đã làm qua Round 23 và rà pháp lý PHAP_LY_20261212, màn Điều khoản
 - [ ] M5: TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, App Store Connect, khóa RevenueCat; chưa có thì dừng ở bản chạy thử)
 - [x] (đã làm 12/12/2026 ở mục Nguyên tắc & đầu ra) Sửa CLAUDE.md project: thay "quảng cáo + gỡ quảng cáo" bằng "thuê bao năm + dùng thử 50 trang" sau khi M2 xong
 - [x] Màn Điều khoản sử dụng (Apple yêu cầu cho thuê bao) + rà lại Chính sách bảo mật — 12/12/2026, màn Điều khoản en+vi trong Cài đặt > Pháp lý (bản nháp, chưa qua luật sư, chưa có mục thuê bao); analyze sạch, 53/53 test; chính sách bảo mật đã rà ở mục pháp lý
