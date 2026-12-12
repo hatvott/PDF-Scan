@@ -605,4 +605,24 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsMoreApps => 'Ứng dụng miễn phí từ VHS';
+
+  @override
+  String get communityTitle => 'Cùng lan tỏa';
+
+  @override
+  String get communityBody =>
+      'VHS làm các ứng dụng miễn phí cho công việc hằng ngày. Chia sẻ TrayScan cho bạn bè hoặc đánh giá để nhiều người biết đến.';
+
+  @override
+  String get communityShare => 'Chia sẻ TrayScan';
+
+  @override
+  String get communityRate => 'Đánh giá ứng dụng';
+
+  @override
+  String get communityJoin => 'Tham gia cộng đồng VHS';
+
+  @override
+  String get communityShareText =>
+      'TrayScan: quét PDF miễn phí của VHS, không watermark.';
 }

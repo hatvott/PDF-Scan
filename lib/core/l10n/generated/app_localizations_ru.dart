@@ -598,4 +598,24 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsMoreApps => 'Free apps from VHS';
+
+  @override
+  String get communityTitle => 'Spread the word';
+
+  @override
+  String get communityBody =>
+      'VHS makes free apps for everyday work. Share TrayScan with a friend or leave a rating to help others find it.';
+
+  @override
+  String get communityShare => 'Share TrayScan';
+
+  @override
+  String get communityRate => 'Rate the app';
+
+  @override
+  String get communityJoin => 'Join the VHS community';
+
+  @override
+  String get communityShareText =>
+      'TrayScan: free PDF scanner by VHS, no watermark.';
 }

@@ -290,5 +290,11 @@
   "moreAppsIntro": "TrayScan is made by VHS. We build free apps for everyday work. Here are the others.",
   "moreAppsEmpty": "More apps are coming soon.",
   "moreAppsOpen": "Open",
-  "settingsMoreApps": "Free apps from VHS"
+  "settingsMoreApps": "Free apps from VHS",
+  "communityTitle": "Spread the word",
+  "communityBody": "VHS makes free apps for everyday work. Share TrayScan with a friend or leave a rating to help others find it.",
+  "communityShare": "Share TrayScan",
+  "communityRate": "Rate the app",
+  "communityJoin": "Join the VHS community",
+  "communityShareText": "TrayScan: free PDF scanner by VHS, no watermark."
 }

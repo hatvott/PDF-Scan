@@ -62,3 +62,30 @@ Future<List<VhsApp>> loadVhsApps() async {
     return const [];
   }
 }
+
+/// Community link and share link from the config. Empty string = not set.
+class VhsLinks {
+  const VhsLinks({this.community = '', this.share = ''});
+  final String community;
+  final String share;
+}
+
+VhsLinks parseVhsLinks(String source) {
+  try {
+    final d = jsonDecode(source) as Map<String, dynamic>;
+    return VhsLinks(
+      community: ((d['communityUrl'] ?? '') as String).trim(),
+      share: ((d['shareUrl'] ?? '') as String).trim(),
+    );
+  } catch (_) {
+    return const VhsLinks();
+  }
+}
+
+Future<VhsLinks> loadVhsLinks() async {
+  try {
+    return parseVhsLinks(await rootBundle.loadString('assets/config/vhs_apps.json'));
+  } catch (_) {
+    return const VhsLinks();
+  }
+}

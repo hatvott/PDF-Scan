@@ -1165,6 +1165,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free apps from VHS'**
   String get settingsMoreApps;
+
+  /// No description provided for @communityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread the word'**
+  String get communityTitle;
+
+  /// No description provided for @communityBody.
+  ///
+  /// In en, this message translates to:
+  /// **'VHS makes free apps for everyday work. Share TrayScan with a friend or leave a rating to help others find it.'**
+  String get communityBody;
+
+  /// No description provided for @communityShare.
+  ///
+  /// In en, this message translates to:
+  /// **'Share TrayScan'**
+  String get communityShare;
+
+  /// No description provided for @communityRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate the app'**
+  String get communityRate;
+
+  /// No description provided for @communityJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the VHS community'**
+  String get communityJoin;
+
+  /// No description provided for @communityShareText.
+  ///
+  /// In en, this message translates to:
+  /// **'TrayScan: free PDF scanner by VHS, no watermark.'**
+  String get communityShareText;
 }
 
 class _AppLocalizationsDelegate

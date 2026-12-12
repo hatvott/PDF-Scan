@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:in_app_review/in_app_review.dart';
+import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../../core/l10n/generated/app_localizations.dart';
@@ -8,9 +10,14 @@ import 'vhs_apps.dart';
 
 /// "Free apps from VHS": lists the other VHS apps, opens their store page.
 class MoreAppsScreen extends StatelessWidget {
-  const MoreAppsScreen({super.key, this.loader = loadVhsApps});
+  const MoreAppsScreen({
+    super.key,
+    this.loader = loadVhsApps,
+    this.linksLoader = loadVhsLinks,
+  });
 
   final Future<List<VhsApp>> Function() loader;
+  final Future<VhsLinks> Function() linksLoader;
 
   @override
   Widget build(BuildContext context) {
@@ -49,10 +56,65 @@ class MoreAppsScreen extends StatelessWidget {
                           ),
                   ),
                 ),
+              const SizedBox(height: 24),
+              _CommunityBlock(linksLoader: linksLoader),
             ],
           );
         },
       ),
+    );
+  }
+}
+
+/// Share, rate and community buttons. The community button only shows when a
+/// link is configured.
+class _CommunityBlock extends StatelessWidget {
+  const _CommunityBlock({required this.linksLoader});
+  final Future<VhsLinks> Function() linksLoader;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = AppLocalizations.of(context);
+    return FutureBuilder<VhsLinks>(
+      future: linksLoader(),
+      builder: (context, snap) {
+        final links = snap.data ?? const VhsLinks();
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.communityTitle,
+                style: AppTextStyles.body.copyWith(fontWeight: FontWeight.w700)),
+            const SizedBox(height: 8),
+            Text(l.communityBody, style: AppTextStyles.body),
+            const SizedBox(height: 12),
+            OutlinedButton.icon(
+              key: const Key('communityShare'),
+              icon: const Icon(Icons.share_outlined),
+              label: Text(l.communityShare),
+              onPressed: () => Share.share(
+                  [l.communityShareText, if (links.share.isNotEmpty) links.share]
+                      .join('\n')),
+            ),
+            OutlinedButton.icon(
+              key: const Key('communityRate'),
+              icon: const Icon(Icons.star_outline),
+              label: Text(l.communityRate),
+              onPressed: () async {
+                final r = InAppReview.instance;
+                if (await r.isAvailable()) await r.requestReview();
+              },
+            ),
+            if (links.community.isNotEmpty)
+              OutlinedButton.icon(
+                key: const Key('communityJoin'),
+                icon: const Icon(Icons.groups_outlined),
+                label: Text(l.communityJoin),
+                onPressed: () => launchUrl(Uri.parse(links.community),
+                    mode: LaunchMode.externalApplication),
+              ),
+          ],
+        );
+      },
     );
   }
 }

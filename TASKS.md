@@ -175,7 +175,7 @@ Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. T
 - [x] (13/12/2026: route /more-apps, mục trong Cài đặt, MoreAppsCard tự ẩn khi rỗng; 4 test mới, analyze sạch, 67/67 test) Nối vào Cài đặt và thẻ nhỏ ở màn xuất thành công; test widget en+vi
 
 ### Mục tiêu: M3 Khối cộng đồng — đạt khi: 3 nút chia sẻ, đánh giá, cộng đồng chạy; cờ ẩn hoạt động
-- [ ] Nút chia sẻ app (share_plus), đánh giá 5 sao, link cộng đồng theo cờ (ẩn khi chưa có link) + test
+- [x] (13/12/2026: khối "Cùng lan tỏa" trong màn Ứng dụng từ VHS; communityUrl/shareUrl trong vhs_apps.json đang để trống nên nút cộng đồng ẩn; analyze sạch, 69/69 test) Nút chia sẻ app (share_plus), đánh giá 5 sao, link cộng đồng theo cờ (ẩn khi chưa có link) + test
 
 ### Mục tiêu: M4 Nghiệm thu — đạt khi: analyze, test sạch, pháp lý xác nhận, có APK thử
 - [ ] Rà pháp lý (nv:security-phapche), cập nhật bảng App Privacy, QA ghi BUG_LOG

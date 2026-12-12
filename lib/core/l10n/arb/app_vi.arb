@@ -238,5 +238,11 @@
   "moreAppsIntro": "TrayScan do VHS phát triển. Chúng tôi làm các ứng dụng miễn phí cho công việc hằng ngày. Đây là những ứng dụng khác.",
   "moreAppsEmpty": "Sắp có thêm ứng dụng.",
   "moreAppsOpen": "Mở",
-  "settingsMoreApps": "Ứng dụng miễn phí từ VHS"
+  "settingsMoreApps": "Ứng dụng miễn phí từ VHS",
+  "communityTitle": "Cùng lan tỏa",
+  "communityBody": "VHS làm các ứng dụng miễn phí cho công việc hằng ngày. Chia sẻ TrayScan cho bạn bè hoặc đánh giá để nhiều người biết đến.",
+  "communityShare": "Chia sẻ TrayScan",
+  "communityRate": "Đánh giá ứng dụng",
+  "communityJoin": "Tham gia cộng đồng VHS",
+  "communityShareText": "TrayScan: quét PDF miễn phí của VHS, không watermark."
 }
