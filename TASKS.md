@@ -153,7 +153,7 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 - [x] Xuất một chạm (mức nén mặc định trong Cài đặt, tên tự động, lưu và chia sẻ) — 13/12/2026, nút Xuất PDF ở màn xem lại chạy thẳng (export?auto=1), thêm nút 'Tùy chọn xuất' mở màn chọn mức nén; chạm sau khi chụp: 1; chưa thử máy
 ### Mục tiêu: M3 tự xoay thẳng — đạt khi: cân nghiêng ≤15° sai số ≤2°, 90° và 180° đúng trên 10 ảnh mẫu
 - [x] auto_straighten: bake EXIF, cân nghiêng, xoay 90° (Dart, compute) + test — 13/12/2026, lib/core/image/auto_straighten.dart; test ảnh giả lập nghiêng 3/8/-12° sai số ≤2°, nhận trang nằm ngang (chưa phân biệt chiều 90° trái/phải; chưa thử ảnh thật)
-- [ ] Xoay 180° bằng ML Kit Text Recognition
+- [x] Xoay 180° bằng ML Kit Text Recognition — 13/12/2026, lib/core/image/upside_down.dart (so lượng chữ đọc được 2 chiều; chỉ Android/iOS); analyze sạch, 62/62 test, APK debug build được; chưa thử ảnh thật
 - [x] Nối vào luồng quét lô và quét lẻ — 13/12/2026, màn xem lại tự cân từng trang nền sau khi vào (cả 2 luồng cùng đi qua màn này)
 ### Mục tiêu: M4 nghiệm thu — đạt khi: analyze và test qua, có báo cáo kiểm, build APK/ipa cùng M5
 - [ ] Báo cáo docs/qa/Quet_nhanh_kiem_tra_20261212.md (10 ảnh mẫu, số chạm trước/sau)
