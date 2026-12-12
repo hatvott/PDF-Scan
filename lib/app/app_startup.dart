@@ -20,6 +20,9 @@ Future<List<Override>> initializeApp() async {
   // not crash the isolate before runApp() is called.
   bool firebaseReady = false;
   try {
+    if (DefaultFirebaseOptions.currentPlatform.appId.startsWith('REPLACE_')) {
+      throw StateError('placeholder Firebase options');
+    }
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
     FlutterError.onError =

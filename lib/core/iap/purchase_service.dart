@@ -21,11 +21,17 @@ class PurchaseService extends ChangeNotifier {
   /// True while the yearly subscription is active.
   bool get isProUser => _isPro;
 
+  /// True once RevenueCat was configured with a real key. Calling any
+  /// Purchases method before that crashes the native iOS SDK.
+  static bool configured = false;
+
   static Future<void> initialize() async {
     final apiKey = defaultTargetPlatform == TargetPlatform.android
         ? _androidKey
         : _iosKey;
+    if (apiKey.startsWith('REPLACE_')) return;
     await Purchases.configure(PurchasesConfiguration(apiKey));
+    configured = true;
   }
 
   static bool _hasPro(CustomerInfo info) =>
@@ -40,6 +46,7 @@ class PurchaseService extends ChangeNotifier {
   /// Yearly package with its store price, or null when the store offering
   /// cannot be loaded (offline, not configured).
   Future<Package?> loadYearlyPackage() async {
+    if (!configured) return null;
     try {
       final offerings = await Purchases.getOfferings();
       final packages = offerings.current?.availablePackages ?? const [];
@@ -55,6 +62,7 @@ class PurchaseService extends ChangeNotifier {
   /// Buys [package]. Returns true when the entitlement is active afterwards.
   /// A user cancel returns false without error.
   Future<bool> purchase(Package package) async {
+    if (!configured) return false;
     try {
       final info = await Purchases.purchasePackage(package);
       final ok = _hasPro(info);
@@ -69,6 +77,7 @@ class PurchaseService extends ChangeNotifier {
 
   /// Restores earlier purchases (required by App Store review).
   Future<bool> restore() async {
+    if (!configured) return false;
     try {
       final ok = _hasPro(await Purchases.restorePurchases());
       _setPro(ok);
@@ -81,6 +90,7 @@ class PurchaseService extends ChangeNotifier {
   /// Sync with RevenueCat on startup and follow later changes (renewal,
   /// expiry). RevenueCat keeps its own offline cache of the entitlement.
   Future<void> refresh() async {
+    if (!configured) return;
     Purchases.addCustomerInfoUpdateListener((info) => _setPro(_hasPro(info)));
     try {
       _setPro(_hasPro(await Purchases.getCustomerInfo()));

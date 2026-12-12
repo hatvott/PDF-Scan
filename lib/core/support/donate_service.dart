@@ -1,6 +1,8 @@
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+import '../iap/purchase_service.dart';
+
 /// Tip amounts in USD and their consumable product ids (same ids in App Store
 /// Connect, Google Play and RevenueCat). A tip unlocks nothing.
 const kDonateTiers = <int, String>{
@@ -15,6 +17,7 @@ enum DonateResult { thanks, cancelled, unavailable }
 /// Buys a tip through the store (in-app purchase, as Apple and Google require).
 class DonateService {
   Future<DonateResult> donate(String productId) async {
+    if (!PurchaseService.configured) return DonateResult.unavailable;
     try {
       final products = await Purchases.getProducts([productId],
           productCategory: ProductCategory.nonSubscription);
