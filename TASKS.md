@@ -112,3 +112,17 @@ Phương án: [[PA_20261212_2149]]. Nhánh feat/ios-subscription.
 - [x] Sửa lỗi build iOS — 12/12/2026, lỗi header non-modular của firebase_crashlytics 3.5.7, sửa bằng nâng firebase_core 5.2, crashlytics 6.1, remote_config 7.1 (kèm ios/Podfile, analyze sạch)
 ### Mục tiêu: M4 TestFlight — đạt khi: bản trên TestFlight
 - [ ] Thêm ký + fastlane + secrets (chờ: tài khoản Apple Developer)
+
+## Kế hoạch: Tên, icon và ASO cho app (duyệt 12/12/2026)
+Phương án: [[PA_20261212_2308]]. Dừng ở M4 để người dùng chọn tên và icon.
+### Mục tiêu: M1 nhân viên nv:brand-aso — đạt khi: gọi được ở lượt sau
+- [x] Tạo nv:brand-aso — 12/12/2026, 00_Nhan_vien/agents/brand-aso.md, gọi được từ lượt sau
+### Mục tiêu: M2 tên ứng viên — đạt khi: 3 tên đã tra trùng Google Play, App Store, tên miền, nhãn hiệu, ghi ngày tra
+- [x] Lập 10 tên, tra trùng, chọn 3 tên — 12/12/2026, docs/aso/Ten_va_ASO_20261212.md (TrayScan 17/20, ReamScan, ScanStax; nhãn hiệu mới tra Mỹ, WIPO bị CAPTCHA)
+### Mục tiêu: M3 icon — đạt khi: 3 phương án icon xem trước 1024 px, đọc rõ ở 48 px
+- [x] Dựng 3 phương án icon SVG, png xem trước — 12/12/2026, output/2026-12/icon/xem_truoc_3_phuong_an.png (A chồng giấy, B khay, C khung quét)
+### Mục tiêu: M4 nội dung cửa hàng — đạt khi: có mô tả, từ khóa en+vi và người dùng chọn tên, icon
+- [x] Viết phụ đề, từ khóa iOS, mô tả en+vi — 12/12/2026, trong file ASO
+- [ ] Chọn tên và icon (chờ: bạn chọn; gợi ý TrayScan + icon B khay; cần quyết cách ghi "tính năng cơ bản miễn phí" cho khớp gói 20 USD/năm)
+### Mục tiêu: M5 áp dụng vào app — đạt khi: analyze, test qua, build lại APK và ipa
+- [ ] Sửa label Android, tên iOS, icon, chuỗi l10n, build lại
