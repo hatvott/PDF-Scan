@@ -135,7 +135,8 @@ class _PdfPreviewState extends State<_PdfPreview> {
     try {
       final bytes = await File(path).readAsBytes();
       await for (final page in Printing.raster(bytes, pages: [0], dpi: 96)) {
-        return page.toPng();
+        final png = await page.toPng();
+        return png;
       }
     } catch (_) {
       // Fall through to the icon fallback below.
