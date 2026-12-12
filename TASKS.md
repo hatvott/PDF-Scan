@@ -66,3 +66,7 @@ Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). 
 - [ ] Build iOS và đưa lên TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, môi trường build Mac hoặc Codemagic; chưa có thì dừng ở bản chạy thử)
 - [ ] Đặt nội dung nhà tài trợ thật hoặc kSponsor=null trước khi nộp (chờ: bạn cho tên/câu/link nhà tài trợ; gợi ý: null cho tới khi có hợp đồng)
 - [ ] Xác nhận email nhận yêu cầu dữ liệu, tên pháp nhân và URL công khai chính sách bảo mật (chờ: bạn cung cấp; email hiện là địa chỉ trong Cài đặt)
+
+## Bổ sung sau đối chiếu mục tiêu (12/12/2026, lượt 2)
+- [ ] Build APK thử mới từ HEAD (đã gỡ quảng cáo, có thẻ tài trợ, màn Điều khoản) vào output/2026-12/, chạy lại trên máy ảo Pixel_7, ghi Round 24 vào BUG_LOG (APK hiện có là bản cũ 5890d4c còn quảng cáo)
+- [ ] Cập nhật NOTES.md: Điều khoản đã nối vào app (Cài đặt > Pháp lý), APK mới
