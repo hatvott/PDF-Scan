@@ -107,8 +107,8 @@ Phương án: [[PA_20261212_2149]]. Nhánh feat/ios-subscription.
 - [x] Viết ios-build.yml (macos-latest, analyze, test, build ios --no-codesign, artifact) — 12/12/2026
 ### Mục tiêu: M2 chạy lần đầu — đạt khi: workflow chạy xanh trên GitHub
 - [x] Push nhánh feat/ios-subscription lên origin — 12/12/2026, đã push (kèm trigger push cho nhánh)
-- [ ] Chạy workflow và xem kết quả (chờ: job không khởi động, GitHub báo lỗi thanh toán/hạn mức chi tiêu của tài khoản hatvott; đã thử đọc log bằng token git, run 48987931644. Gợi ý: vào GitHub Settings > Billing, bật hạn mức chi tiêu Actions (repo private, macOS tính phút x10) hoặc đổi repo sang public, rồi báo tôi chạy lại)
+- [x] Chạy workflow và xem kết quả — 12/12/2026, repo đã public; run 48991559660 xanh (analyze, 55 test, build ios --no-codesign, artifact Runner-unsigned)
 ### Mục tiêu: M3 sửa lỗi build — đạt khi: flutter build ios xong, có Runner-unsigned.zip
-- [ ] Sửa lỗi build iOS nếu có (Swift/VisionKit/pod)
+- [x] Sửa lỗi build iOS — 12/12/2026, lỗi header non-modular của firebase_crashlytics 3.5.7, sửa bằng nâng firebase_core 5.2, crashlytics 6.1, remote_config 7.1 (kèm ios/Podfile, analyze sạch)
 ### Mục tiêu: M4 TestFlight — đạt khi: bản trên TestFlight
 - [ ] Thêm ký + fastlane + secrets (chờ: tài khoản Apple Developer)
