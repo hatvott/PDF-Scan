@@ -743,7 +743,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutText.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.'**
+  /// **'TrayScan is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.'**
   String get settingsAboutText;
 
   /// No description provided for @privacyTitle.
@@ -953,7 +953,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSec1Body.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip (2, 5, 10 or 20 USD); it is a voluntary gift to the author, not a charity donation, unlocks nothing, and is non-refundable except as the App Store or Google Play rules provide. An advanced plan (20 USD per year, 7-day free trial) may be added later. If offered, it renews automatically each year unless you cancel at least 24 hours before the period ends in your App Store or Google Play subscription settings; refunds follow the store\'s policy. We will notify you in the app before it starts.'**
+  /// **'TrayScan scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip (2, 5, 10 or 20 USD); it is a voluntary gift to the author, not a charity donation, unlocks nothing, and is non-refundable except as the App Store or Google Play rules provide. An advanced plan (20 USD per year, 7-day free trial) may be added later. If offered, it renews automatically each year unless you cancel at least 24 hours before the period ends in your App Store or Google Play subscription settings; refunds follow the store\'s policy. We will notify you in the app before it starts.'**
   String get termsSec1Body;
 
   /// No description provided for @termsSec2Title.
@@ -1037,13 +1037,13 @@ abstract class AppLocalizations {
   /// No description provided for @donateBody.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is a tip to the developer, not a charitable donation, and it unlocks nothing.'**
+  /// **'TrayScan is made by one person. If it helps you, you can leave a tip. It is a tip to the developer, not a charitable donation, and it unlocks nothing.'**
   String get donateBody;
 
   /// No description provided for @donateCardText.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner is made by one person. If the app helps you, you can tip the author \$2, \$5, \$10 or \$20. Optional, not a charitable donation, unlocks nothing.'**
+  /// **'TrayScan is made by one person. If the app helps you, you can tip the author \$2, \$5, \$10 or \$20. Optional, not a charitable donation, unlocks nothing.'**
   String get donateCardText;
 
   /// No description provided for @donateCardButton.

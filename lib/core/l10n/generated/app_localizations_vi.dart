@@ -367,7 +367,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsAboutText =>
-      'Free PDF Scanner miễn phí các tính năng cơ bản: mọi PDF xuất ra không có watermark, tài liệu ở lại trên máy bạn. Nếu app hữu ích, bạn có thể ủng hộ tác giả, không bắt buộc. Sau này có thể có gói nâng cao với công cụ AI chạy trên máy; chúng tôi sẽ báo trong app trước.';
+      'TrayScan miễn phí các tính năng cơ bản: mọi PDF xuất ra không có watermark, tài liệu ở lại trên máy bạn. Nếu app hữu ích, bạn có thể ủng hộ tác giả, không bắt buộc. Sau này có thể có gói nâng cao với công cụ AI chạy trên máy; chúng tôi sẽ báo trong app trước.';
 
   @override
   String get privacyTitle => 'Chính sách bảo mật';
@@ -488,7 +488,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get termsSec1Body =>
-      'Free PDF Scanner quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Tính năng cơ bản miễn phí. Bạn có thể ủng hộ tự nguyện (2, 5, 10 hoặc 20 USD); đây là khoản tặng tác giả, không phải quyên góp từ thiện, không mở khóa gì thêm và không hoàn lại trừ khi quy định của App Store hoặc Google Play cho phép. Sau này có thể thêm gói nâng cao (20 USD/năm, dùng thử 7 ngày). Nếu có, gói tự động gia hạn mỗi năm trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ kết thúc, trong phần quản lý thuê bao của App Store hoặc Google Play; hoàn tiền theo chính sách của cửa hàng. Chúng tôi sẽ báo trước trong ứng dụng khi bắt đầu.';
+      'TrayScan quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Tính năng cơ bản miễn phí. Bạn có thể ủng hộ tự nguyện (2, 5, 10 hoặc 20 USD); đây là khoản tặng tác giả, không phải quyên góp từ thiện, không mở khóa gì thêm và không hoàn lại trừ khi quy định của App Store hoặc Google Play cho phép. Sau này có thể thêm gói nâng cao (20 USD/năm, dùng thử 7 ngày). Nếu có, gói tự động gia hạn mỗi năm trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ kết thúc, trong phần quản lý thuê bao của App Store hoặc Google Play; hoàn tiền theo chính sách của cửa hàng. Chúng tôi sẽ báo trước trong ứng dụng khi bắt đầu.';
 
   @override
   String get termsSec2Title => 'Tài liệu của bạn';
@@ -536,11 +536,11 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get donateBody =>
-      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả một khoản. Đây là tiền tặng cho nhà phát triển, không phải quyên góp từ thiện, và không mở khóa gì.';
+      'TrayScan do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả một khoản. Đây là tiền tặng cho nhà phát triển, không phải quyên góp từ thiện, và không mở khóa gì.';
 
   @override
   String get donateCardText =>
-      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả 2, 5, 10 hoặc 20 USD. Không bắt buộc, không phải quyên góp từ thiện, không mở khóa gì.';
+      'TrayScan do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả 2, 5, 10 hoặc 20 USD. Không bắt buộc, không phải quyên góp từ thiện, không mở khóa gì.';
 
   @override
   String get donateCardButton => 'Tặng tác giả';

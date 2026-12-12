@@ -123,6 +123,6 @@ Phương án: [[PA_20261212_2308]]. Dừng ở M4 để người dùng chọn t�
 - [x] Dựng 3 phương án icon SVG, png xem trước — 12/12/2026, output/2026-12/icon/xem_truoc_3_phuong_an.png (A chồng giấy, B khay, C khung quét)
 ### Mục tiêu: M4 nội dung cửa hàng — đạt khi: có mô tả, từ khóa en+vi và người dùng chọn tên, icon
 - [x] Viết phụ đề, từ khóa iOS, mô tả en+vi — 12/12/2026, trong file ASO
-- [ ] Chọn tên và icon (chờ: bạn chọn; gợi ý TrayScan + icon B khay; cần quyết cách ghi "tính năng cơ bản miễn phí" cho khớp gói 20 USD/năm)
+- [ ] Chọn tên và icon (đã duyệt 12/12/2026: tên TrayScan; icon chưa chốt, gợi ý B khay; còn quyết cách ghi "tính năng cơ bản miễn phí" cho khớp gói 20 USD/năm)
 ### Mục tiêu: M5 áp dụng vào app — đạt khi: analyze, test qua, build lại APK và ipa
-- [ ] Sửa label Android, tên iOS, icon, chuỗi l10n, build lại
+- [ ] Sửa label Android, tên iOS, icon, chuỗi l10n, build lại (đã đổi tên TrayScan ở Android, iOS, l10n, analyze sạch — 12/12/2026; còn: icon sau khi bạn chốt, build lại APK và ipa)

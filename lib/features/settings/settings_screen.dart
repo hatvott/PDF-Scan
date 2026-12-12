@@ -118,7 +118,7 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           Center(
             child: Text(
-              'Free PDF Scanner\n${l10n.settingsVersion('1.0.0')}',
+              'TrayScan\n${l10n.settingsVersion('1.0.0')}',
               textAlign: TextAlign.center,
               style: AppTextStyles.caption,
             ),
