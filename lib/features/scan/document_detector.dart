@@ -1,7 +1,10 @@
 // lib/features/scan/document_detector.dart
+import 'dart:io' show Platform;
 import 'dart:math';
 import 'package:flutter/services.dart';
 import 'package:google_mlkit_document_scanner/google_mlkit_document_scanner.dart';
+
+import 'platform/ios_scanner_channel.dart';
 
 class DocumentDetector {
   final DocumentScanner _scanner = DocumentScanner(
@@ -29,15 +32,24 @@ class DocumentDetector {
   /// Maximum pages per batch session.
   static const batchPageLimit = 50;
 
-  /// Launches the ML Kit scanner for a multi-page session (auto-crop and
-  /// perspective correction are done by the scanner). Returns [] if the user
-  /// cancels; other failures are rethrown so the UI can report them.
-  static Future<List<String>> scanBatch() async {
+  /// Launches the native multi-page scanner (auto-crop and perspective
+  /// correction are done by the scanner): ML Kit on Android, VisionKit on iOS.
+  /// [pageLimit] caps the pages kept (remaining trial pages). Returns [] if
+  /// the user cancels; other failures are rethrown so the UI can report them.
+  static Future<List<String>> scanBatch({int pageLimit = batchPageLimit}) async {
+    if (Platform.isIOS) {
+      try {
+        return await IosScannerChannel.startScan(maxPages: pageLimit);
+      } on PlatformException catch (e) {
+        if (isCancel(e) || e.code == 'user_cancelled') return [];
+        rethrow;
+      }
+    }
     final scanner = DocumentScanner(
       options: DocumentScannerOptions(
         documentFormat: DocumentFormat.jpeg,
         mode: ScannerMode.full,
-        pageLimit: batchPageLimit,
+        pageLimit: pageLimit.clamp(1, batchPageLimit),
         isGalleryImport: false,
       ),
     );

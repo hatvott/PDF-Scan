@@ -2,14 +2,24 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
+/// Store product id of the yearly subscription (same id in App Store Connect,
+/// Google Play and RevenueCat). The price is never hard-coded: it is read from
+/// the store through RevenueCat.
+const kYearlyProductId = 'pro_yearly';
+
+/// RevenueCat entitlement that the yearly subscription unlocks.
+const kProEntitlementId = 'pro';
+
+/// Wraps RevenueCat for the yearly subscription.
 class PurchaseService extends ChangeNotifier {
-  static const _productId = 'pro_lifetime';
   // TODO: Replace with production RevenueCat API keys
   static const _androidKey = 'REPLACE_REVENUECAT_ANDROID_KEY';
   static const _iosKey = 'REPLACE_REVENUECAT_IOS_KEY';
-  static const _entitlementId = 'pro';
 
   bool _isPro = false;
+
+  /// True while the yearly subscription is active.
+  bool get isProUser => _isPro;
 
   static Future<void> initialize() async {
     final apiKey = defaultTargetPlatform == TargetPlatform.android
@@ -18,80 +28,64 @@ class PurchaseService extends ChangeNotifier {
     await Purchases.configure(PurchasesConfiguration(apiKey));
   }
 
-  static Future<bool> purchaseRemoveAds() async {
+  static bool _hasPro(CustomerInfo info) =>
+      info.entitlements.active.containsKey(kProEntitlementId);
+
+  void _setPro(bool value) {
+    if (value == _isPro) return;
+    _isPro = value;
+    notifyListeners();
+  }
+
+  /// Yearly package with its store price, or null when the store offering
+  /// cannot be loaded (offline, not configured).
+  Future<Package?> loadYearlyPackage() async {
     try {
       final offerings = await Purchases.getOfferings();
-      final package = offerings.current?.availablePackages.firstWhere(
-        (p) => p.storeProduct.identifier == _productId,
-        orElse: () => offerings.current!.availablePackages.first,
-      );
-      if (package == null) return false;
-      final result = await Purchases.purchasePackage(package);
-      if (result.entitlements.active.containsKey(_entitlementId)) {
-        // Pro is active — ads are removed
-        return true;
+      final packages = offerings.current?.availablePackages ?? const [];
+      for (final p in packages) {
+        if (p.storeProduct.identifier == kYearlyProductId) return p;
       }
-      return false;
+      return offerings.current?.annual;
+    } catch (_) {
+      return null;
+    }
+  }
+
+  /// Buys [package]. Returns true when the entitlement is active afterwards.
+  /// A user cancel returns false without error.
+  Future<bool> purchase(Package package) async {
+    try {
+      final info = await Purchases.purchasePackage(package);
+      final ok = _hasPro(info);
+      _setPro(ok);
+      return ok;
     } on PlatformException catch (e) {
       final code = PurchasesErrorHelper.getErrorCode(e);
       if (code == PurchasesErrorCode.purchaseCancelledError) return false;
-      return false;
-    } catch (_) {
-      return false;
+      rethrow;
     }
   }
 
-  static Future<bool> restorePurchases() async {
+  /// Restores earlier purchases (required by App Store review).
+  Future<bool> restore() async {
     try {
-      final info = await Purchases.restorePurchases();
-      return info.entitlements.active.containsKey(_entitlementId);
+      final ok = _hasPro(await Purchases.restorePurchases());
+      _setPro(ok);
+      return ok;
     } catch (_) {
       return false;
     }
   }
 
-  /// Pro unlocks: all ads removed.
-  bool get isProUser => _isPro;
-
-  /// Keep isAdFree as alias for backwards compatibility in existing screens.
-  bool get isAdFree => isProUser;
-
-  static Future<bool> get isAdFreeStatic async {
-    try {
-      final info = await Purchases.getCustomerInfo();
-      return info.entitlements.active.containsKey(_entitlementId);
-    } catch (_) {
-      return false;
-    }
-  }
-
-  /// Instance method — calls RevenueCat, mutates [_isPro], and notifies
-  /// listeners so [isProProvider] re-evaluates synchronously.
-  Future<bool> purchasePro() async {
-    final ok = await PurchaseService.purchaseRemoveAds();
-    if (ok && !_isPro) {
-      _isPro = true;
-      notifyListeners();
-    }
-    return ok;
-  }
-
-  /// Restores purchases and updates local state.
-  Future<bool> restorePro() async {
-    final ok = await PurchaseService.restorePurchases();
-    if (ok && !_isPro) {
-      _isPro = true;
-      notifyListeners();
-    }
-    return ok;
-  }
-
-  /// Sync with RevenueCat on startup — call once after [initialize].
+  /// Sync with RevenueCat on startup and follow later changes (renewal,
+  /// expiry). RevenueCat keeps its own offline cache of the entitlement.
   Future<void> refresh() async {
-    final ok = await isAdFreeStatic;
-    if (ok != _isPro) {
-      _isPro = ok;
-      notifyListeners();
+    Purchases.addCustomerInfoUpdateListener((info) => _setPro(_hasPro(info)));
+    try {
+      _setPro(_hasPro(await Purchases.getCustomerInfo()));
+    } catch (_) {
+      // Offline or not configured: keep the current state.
     }
   }
 }

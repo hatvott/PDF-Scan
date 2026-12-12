@@ -20,12 +20,12 @@ class ScanSession extends _$ScanSession {
   /// Returns the list of scanned image file paths on success.
   /// Returns an empty list when the user cancels.
   /// Sets state to [ScanStatus.error] on unexpected failure.
-  Future<List<String>> scan() async {
+  Future<List<String>> scan({int? maxPages}) async {
     state = ScanStatus.scanning;
     try {
       final paths = Platform.isAndroid
           ? await AndroidScannerChannel.startScan()
-          : await IosScannerChannel.startScan();
+          : await IosScannerChannel.startScan(maxPages: maxPages);
 
       if (paths.isEmpty) {
         // User cancelled — return to idle so the screen stays usable.

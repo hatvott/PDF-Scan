@@ -212,18 +212,6 @@ abstract class AppLocalizations {
   /// **'Page {n}'**
   String pageN(int n);
 
-  /// No description provided for @sponsored.
-  ///
-  /// In en, this message translates to:
-  /// **'Sponsored'**
-  String get sponsored;
-
-  /// No description provided for @adLoading.
-  ///
-  /// In en, this message translates to:
-  /// **'Ad loading...'**
-  String get adLoading;
-
   /// No description provided for @cropRotateLeft.
   ///
   /// In en, this message translates to:
@@ -263,13 +251,13 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSlide3Title.
   ///
   /// In en, this message translates to:
-  /// **'Free forever'**
+  /// **'No watermark, ever'**
   String get onboardingSlide3Title;
 
   /// No description provided for @onboardingSlide3Body.
   ///
   /// In en, this message translates to:
-  /// **'No subscription. No watermark. Documents always stay on your device.'**
+  /// **'Free to try. No watermark on any file. Documents always stay on your device.'**
   String get onboardingSlide3Body;
 
   /// No description provided for @getStarted.
@@ -362,17 +350,119 @@ abstract class AppLocalizations {
   /// **'Support'**
   String get settingsSupport;
 
-  /// No description provided for @settingsRemoveAds.
+  /// No description provided for @settingsSubscription.
   ///
   /// In en, this message translates to:
-  /// **'Remove Ads'**
-  String get settingsRemoveAds;
+  /// **'Subscription'**
+  String get settingsSubscription;
 
-  /// No description provided for @settingsRemoveAdsDesc.
+  /// No description provided for @settingsSubscriptionDesc.
   ///
   /// In en, this message translates to:
-  /// **'One-time purchase · No subscription'**
-  String get settingsRemoveAdsDesc;
+  /// **'Yearly plan · unlimited scans'**
+  String get settingsSubscriptionDesc;
+
+  /// No description provided for @paywallTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan without limits'**
+  String get paywallTitle;
+
+  /// No description provided for @paywallTrialStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'{used} of {total} free pages used'**
+  String paywallTrialStatus(int used, int total);
+
+  /// No description provided for @paywallTrialExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {total} free pages are used up. Your saved documents stay available to view and share.'**
+  String paywallTrialExhausted(int total);
+
+  /// No description provided for @paywallFeatureUnlimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlimited batch scans'**
+  String get paywallFeatureUnlimited;
+
+  /// No description provided for @paywallFeatureNoWatermark.
+  ///
+  /// In en, this message translates to:
+  /// **'No watermark, ever'**
+  String get paywallFeatureNoWatermark;
+
+  /// No description provided for @paywallFeatureOnDevice.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents stay on your device'**
+  String get paywallFeatureOnDevice;
+
+  /// No description provided for @paywallPriceYear.
+  ///
+  /// In en, this message translates to:
+  /// **'{price} per year'**
+  String paywallPriceYear(String price);
+
+  /// No description provided for @paywallSubscribe.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscribe for {price} / year'**
+  String paywallSubscribe(String price);
+
+  /// No description provided for @paywallTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly subscription, billed once a year to your App Store or Google Play account when you confirm. It renews automatically every year at the same price unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in your store account settings.'**
+  String get paywallTerms;
+
+  /// No description provided for @paywallRestore.
+  ///
+  /// In en, this message translates to:
+  /// **'Restore purchases'**
+  String get paywallRestore;
+
+  /// No description provided for @paywallRestored.
+  ///
+  /// In en, this message translates to:
+  /// **'Subscription restored.'**
+  String get paywallRestored;
+
+  /// No description provided for @paywallRestoreNone.
+  ///
+  /// In en, this message translates to:
+  /// **'No active subscription found for this account.'**
+  String get paywallRestoreNone;
+
+  /// No description provided for @paywallPriceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Price unavailable. Check your connection and try again.'**
+  String get paywallPriceUnavailable;
+
+  /// No description provided for @paywallRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get paywallRetry;
+
+  /// No description provided for @paywallPurchaseFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase did not complete. Please try again.'**
+  String get paywallPurchaseFailed;
+
+  /// No description provided for @paywallActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Your yearly subscription is active.'**
+  String get paywallActive;
+
+  /// No description provided for @paywallPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get paywallPrivacy;
 
   /// No description provided for @settingsPrivacyPolicy.
   ///

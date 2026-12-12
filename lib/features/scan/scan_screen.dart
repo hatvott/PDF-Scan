@@ -7,6 +7,7 @@ import '../../core/permissions/permission_service.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
+import '../premium/scan_gate.dart';
 import 'scan_provider.dart';
 
 class ScanScreen extends ConsumerStatefulWidget {
@@ -65,10 +66,16 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   // ---------------------------------------------------------------------------
 
   Future<void> _onScanTapped() async {
+    // Trial used up and no subscription: open the paywall, do not scan.
+    final budget = requestScanBudget(context, ref);
+    if (budget == 0) return;
+
     final hasPermission = await _ensureCameraPermission();
     if (!hasPermission) return;
 
-    final paths = await ref.read(scanSessionProvider.notifier).scan();
+    final paths =
+        await ref.read(scanSessionProvider.notifier).scan(maxPages: budget);
+    await recordScannedPages(ref, paths.length);
 
     if (!mounted) return;
 

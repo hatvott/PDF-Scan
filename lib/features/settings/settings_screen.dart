@@ -63,9 +63,9 @@ class SettingsScreen extends ConsumerWidget {
           const Divider(height: 1),
           _SectionHeader(l10n.settingsPremiumSection),
           _SettingsTile(
-            icon: Icons.block,
-            title: l10n.settingsRemoveAds,
-            subtitle: l10n.settingsRemoveAdsDesc,
+            icon: Icons.workspace_premium_outlined,
+            title: l10n.settingsSubscription,
+            subtitle: l10n.settingsSubscriptionDesc,
             onTap: () => context.push(Routes.premium),
           ),
           const Divider(height: 1),

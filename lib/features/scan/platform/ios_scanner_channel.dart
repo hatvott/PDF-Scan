@@ -5,9 +5,14 @@ class IosScannerChannel {
 
   /// Calls the native VNDocumentCameraViewController via VisionKit.
   /// Returns a list of scanned image file paths.
-  /// Throws [PlatformException] on failure or user cancellation.
-  static Future<List<String>> startScan() async {
+  /// Returns [] when the user cancels. Throws [PlatformException] on failure.
+  /// VisionKit has no page limit, so [maxPages] cuts the result in Dart.
+  static Future<List<String>> startScan({int? maxPages}) async {
     final result = await _channel.invokeListMethod<String>('startScan');
-    return result ?? [];
+    final paths = result ?? <String>[];
+    if (maxPages != null && paths.length > maxPages) {
+      return paths.sublist(0, maxPages);
+    }
+    return paths;
   }
 }

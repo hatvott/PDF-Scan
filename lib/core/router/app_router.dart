@@ -9,7 +9,7 @@ import '../../features/review/review_pages_screen.dart';
 import '../../features/review/batch_review_screen.dart';
 import '../../features/export/export_screen.dart';
 import '../../features/settings/settings_screen.dart';
-import '../../features/premium/remove_ads_screen.dart';
+import '../../features/premium/paywall_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/onboarding/language_select_screen.dart';
 import '../../features/settings/privacy_screen.dart';
@@ -120,7 +120,7 @@ GoRouter router(RouterRef ref) {
       GoRoute(
         path: Routes.premium,
         name: 'premium',
-        builder: (context, state) => const RemoveAdsScreen(),
+        builder: (context, state) => const PaywallScreen(),
       ),
       GoRoute(
         path: Routes.settings,

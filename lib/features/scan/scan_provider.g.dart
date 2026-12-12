@@ -6,7 +6,7 @@ part of 'scan_provider.dart';
 // RiverpodGenerator
 // **************************************************************************
 
-String _$scanSessionHash() => r'9c33753ae6bd6d861e42a6a36710130ad6626ee1';
+String _$scanSessionHash() => r'e787aeded130f1e5c42077f917bb958465de5478';
 
 /// See also [ScanSession].
 @ProviderFor(ScanSession)

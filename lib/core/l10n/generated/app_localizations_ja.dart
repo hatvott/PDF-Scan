@@ -55,12 +55,6 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
-  String get sponsored => 'Sponsored';
-
-  @override
-  String get adLoading => 'Ad loading...';
-
-  @override
   String get cropRotateLeft => '左に回転';
 
   @override
@@ -79,10 +73,11 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingSlide2Body => 'AIが自動でシャープ化、色フィルター、完璧なPDFを生成。';
 
   @override
-  String get onboardingSlide3Title => '永久無料';
+  String get onboardingSlide3Title => 'No watermark, ever';
 
   @override
-  String get onboardingSlide3Body => 'サブスクなし。透かしなし。書類はデバイス上に保存。';
+  String get onboardingSlide3Body =>
+      'Free to try. No watermark on any file. Documents always stay on your device.';
 
   @override
   String get getStarted => '始める';
@@ -130,10 +125,73 @@ class AppLocalizationsJa extends AppLocalizations {
   String get settingsSupport => 'Support';
 
   @override
-  String get settingsRemoveAds => 'Remove Ads';
+  String get settingsSubscription => 'Subscription';
 
   @override
-  String get settingsRemoveAdsDesc => 'One-time purchase · No subscription';
+  String get settingsSubscriptionDesc => 'Yearly plan · unlimited scans';
+
+  @override
+  String get paywallTitle => 'Scan without limits';
+
+  @override
+  String paywallTrialStatus(int used, int total) {
+    return '$used of $total free pages used';
+  }
+
+  @override
+  String paywallTrialExhausted(int total) {
+    return 'Your $total free pages are used up. Your saved documents stay available to view and share.';
+  }
+
+  @override
+  String get paywallFeatureUnlimited => 'Unlimited batch scans';
+
+  @override
+  String get paywallFeatureNoWatermark => 'No watermark, ever';
+
+  @override
+  String get paywallFeatureOnDevice => 'Documents stay on your device';
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price per year';
+  }
+
+  @override
+  String paywallSubscribe(String price) {
+    return 'Subscribe for $price / year';
+  }
+
+  @override
+  String get paywallTerms =>
+      'Yearly subscription, billed once a year to your App Store or Google Play account when you confirm. It renews automatically every year at the same price unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in your store account settings.';
+
+  @override
+  String get paywallRestore => 'Restore purchases';
+
+  @override
+  String get paywallRestored => 'Subscription restored.';
+
+  @override
+  String get paywallRestoreNone =>
+      'No active subscription found for this account.';
+
+  @override
+  String get paywallPriceUnavailable =>
+      'Price unavailable. Check your connection and try again.';
+
+  @override
+  String get paywallRetry => 'Try again';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'The purchase did not complete. Please try again.';
+
+  @override
+  String get paywallActive => 'Your yearly subscription is active.';
+
+  @override
+  String get paywallPrivacy => 'Privacy policy';
 
   @override
   String get settingsPrivacyPolicy => 'Privacy Policy';

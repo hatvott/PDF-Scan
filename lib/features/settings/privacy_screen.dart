@@ -34,13 +34,9 @@ class PrivacyScreen extends StatelessWidget {
         _PolicySection(title: 'Dữ liệu tài liệu', body:
           'Tất cả ảnh scan và PDF được lưu cục bộ trên thiết bị của bạn trong thư mục riêng tư của ứng dụng. '
           'Chúng không được sync lên cloud trừ khi bạn chủ động chia sẻ qua nút Share.'),
-        _PolicySection(title: 'Quảng cáo', body:
-          'Chúng tôi sử dụng Google AdMob để hiển thị quảng cáo. AdMob có thể thu thập dữ liệu thiết bị theo chính sách của Google. '
-          'Người dùng EEA sẽ được yêu cầu đồng ý trước khi hiển thị quảng cáo được cá nhân hóa. '
-          'Nâng cấp Pro sẽ xóa toàn bộ quảng cáo.'),
-        _PolicySection(title: 'Mua hàng trong ứng dụng', body:
-          'Giao dịch mua Pro được xử lý bởi Apple App Store hoặc Google Play. '
-          'Chúng tôi không lưu trữ thông tin thẻ tín dụng. RevenueCat được sử dụng để xác minh mua hàng.'),
+        _PolicySection(title: 'Gói thuê bao', body:
+          'Gói thuê bao năm được xử lý bởi Apple App Store hoặc Google Play và tự động gia hạn cho đến khi bạn hủy trong cài đặt tài khoản cửa hàng. '
+          'Chúng tôi không lưu trữ thông tin thẻ tín dụng. RevenueCat được sử dụng để xác minh quyền sử dụng gói. Ứng dụng không hiển thị quảng cáo.'),
         _PolicySection(title: 'Liên hệ', body:
           'Nếu bạn có câu hỏi về chính sách bảo mật, liên hệ: privacy@freepdfscanner.app'),
         SizedBox(height: 32),

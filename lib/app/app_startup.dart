@@ -3,7 +3,6 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:google_mobile_ads/google_mobile_ads.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/config/remote_config_service.dart';
@@ -67,9 +66,6 @@ Future<List<Override>> initializeApp() async {
   } catch (e) {
     debugPrint('[app_startup] RevenueCat init skipped: $e');
   }
-
-  // 6. AdMob (async, non-blocking)
-  MobileAds.instance.initialize();
 
   return [
     remoteConfigProvider.overrideWithValue(remoteConfig),

@@ -3,10 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../core/ads/ad_manager.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/pdf/pdf_builder.dart';
-import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -23,12 +21,9 @@ class ExportScreen extends ConsumerStatefulWidget {
 }
 
 class _ExportScreenState extends ConsumerState<ExportScreen> {
-  final _adManager = AdManager();
-
   @override
   void initState() {
     super.initState();
-    _adManager.setAdFree(ref.read(isProProvider));
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(exportSessionProvider.notifier).init(widget.groups);
     });
@@ -57,7 +52,6 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       builder: (_) => _ExportSuccessSheet(
         pdfPaths: pdfPaths,
         overLimit: ref.read(exportSessionProvider).overLimit,
-        adManager: _adManager,
       ),
     );
     // "Done" closes the export screen too; a dismissed sheet leaves it open
@@ -335,32 +329,21 @@ class _ExportSuccessSheet extends StatefulWidget {
   const _ExportSuccessSheet({
     required this.pdfPaths,
     required this.overLimit,
-    required this.adManager,
   });
 
   final List<String> pdfPaths;
   final bool overLimit;
-  final AdManager adManager;
 
   @override
   State<_ExportSuccessSheet> createState() => _ExportSuccessSheetState();
 }
 
 class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
-  @override
-  void initState() {
-    super.initState();
-    widget.adManager.recordExport();
-  }
-
   Future<void> _onShare() async {
     await Share.shareXFiles([for (final f in widget.pdfPaths) XFile(f)]);
   }
 
-  Future<void> _onDone() async {
-    if (mounted) Navigator.of(context).pop(true);
-    await widget.adManager.showInterstitialIfEligible();
-  }
+  void _onDone() => Navigator.of(context).pop(true);
 
   @override
   Widget build(BuildContext context) {

@@ -55,12 +55,6 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get sponsored => 'Được tài trợ';
-
-  @override
-  String get adLoading => 'Quảng cáo đang tải...';
-
-  @override
   String get cropRotateLeft => 'Xoay trái';
 
   @override
@@ -81,11 +75,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'AI tự động làm sắc nét, lọc màu, cho ra PDF hoàn hảo.';
 
   @override
-  String get onboardingSlide3Title => 'Miễn phí vĩnh viễn';
+  String get onboardingSlide3Title => 'Luôn không watermark';
 
   @override
   String get onboardingSlide3Body =>
-      'Không subscription. Không watermark. Tài liệu luôn trên máy bạn.';
+      'Dùng thử miễn phí. Không watermark trên mọi file. Tài liệu luôn trên máy bạn.';
 
   @override
   String get getStarted => 'Bắt đầu';
@@ -133,10 +127,73 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsSupport => 'Hỗ trợ';
 
   @override
-  String get settingsRemoveAds => 'Xóa quảng cáo';
+  String get settingsSubscription => 'Gói thuê bao';
 
   @override
-  String get settingsRemoveAdsDesc => 'Mua một lần · Không thuê bao';
+  String get settingsSubscriptionDesc => 'Gói năm · quét không giới hạn';
+
+  @override
+  String get paywallTitle => 'Quét không giới hạn';
+
+  @override
+  String paywallTrialStatus(int used, int total) {
+    return 'Đã dùng $used/$total trang miễn phí';
+  }
+
+  @override
+  String paywallTrialExhausted(int total) {
+    return 'Bạn đã dùng hết $total trang miễn phí. Tài liệu đã lưu vẫn xem và chia sẻ được.';
+  }
+
+  @override
+  String get paywallFeatureUnlimited => 'Quét lô không giới hạn';
+
+  @override
+  String get paywallFeatureNoWatermark => 'Luôn không watermark';
+
+  @override
+  String get paywallFeatureOnDevice => 'Tài liệu luôn nằm trên máy bạn';
+
+  @override
+  String paywallPriceYear(String price) {
+    return '$price mỗi năm';
+  }
+
+  @override
+  String paywallSubscribe(String price) {
+    return 'Đăng ký $price / năm';
+  }
+
+  @override
+  String get paywallTerms =>
+      'Gói thuê bao năm, tính phí một lần mỗi năm vào tài khoản App Store hoặc Google Play của bạn khi xác nhận. Gói tự động gia hạn mỗi năm với cùng mức giá, trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong phần cài đặt tài khoản của cửa hàng.';
+
+  @override
+  String get paywallRestore => 'Khôi phục giao dịch';
+
+  @override
+  String get paywallRestored => 'Đã khôi phục gói thuê bao.';
+
+  @override
+  String get paywallRestoreNone =>
+      'Không tìm thấy gói thuê bao đang hiệu lực cho tài khoản này.';
+
+  @override
+  String get paywallPriceUnavailable =>
+      'Chưa lấy được giá. Kiểm tra kết nối rồi thử lại.';
+
+  @override
+  String get paywallRetry => 'Thử lại';
+
+  @override
+  String get paywallPurchaseFailed =>
+      'Giao dịch chưa hoàn tất. Vui lòng thử lại.';
+
+  @override
+  String get paywallActive => 'Gói thuê bao năm của bạn đang hiệu lực.';
+
+  @override
+  String get paywallPrivacy => 'Chính sách bảo mật';
 
   @override
   String get settingsPrivacyPolicy => 'Chính sách bảo mật';
