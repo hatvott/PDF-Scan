@@ -307,8 +307,9 @@ Use system font (`-apple-system` on iOS, `Roboto` on Android via Flutter default
 ## Nguyên tắc & đầu ra
 
 - Key feature: quét theo lô nhanh, tiện và luôn không watermark. Mọi quyết định sản phẩm ưu tiên 2 điểm này.
-- Không có hệ thống điểm: quét và xuất không giới hạn. Thu tiền bằng quảng cáo sau khi xuất và gói gỡ quảng cáo.
+- Không có hệ thống điểm: quét và xuất không giới hạn. Giai đoạn 1 (12/12/2026): miễn phí, không quảng cáo, chỉ có thẻ nhà tài trợ tĩnh. Giai đoạn 2: thêm AI nâng cao chạy trên máy và thu phí thuê bao (cờ paywallEnabled). Các mục Monetization/AdManager phía trên là cũ, theo mục này.
 - Quét lô dùng bộ quét nhiều trang Google ML Kit (Android).
 
 ### Nhật ký nguyên tắc
 - 12/12/2026 — thêm 3 nguyên tắc trên theo phương án đã duyệt PA_20261211_2341.
+- 12/12/2026 — đổi mô hình thu tiền: miễn phí có tài trợ, sau đó AI thu phí (PA_20261212_1852).

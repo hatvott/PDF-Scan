@@ -40,3 +40,23 @@ Phương án: [[PA_20261212_1837]]. Nhánh feat/ios-subscription (không push).
 - [ ] Chạy lại APK trên máy ảo Pixel_7 sau khi gỡ quảng cáo; ghi BUG_LOG
 - [ ] Kiểm plugin google_mlkit_document_scanner có làm hỏng build iOS không (chờ: cần Mac/Codemagic)
 - [ ] Thay khóa RevenueCat giữ chỗ (chờ: bạn cung cấp khóa và mã sản phẩm thật trên App Store Connect)
+
+## Kế hoạch: Miễn phí có tài trợ, sau đó AI thu phí (duyệt 12/12/2026)
+Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). Giả định chọn theo gợi ý: thẻ tài trợ tĩnh (A), AI chạy trên máy, gói AI giai đoạn 2 khoảng 29,99 USD/năm.
+
+### Mục tiêu: M1 Chốt chiến lược — đạt khi: có file chiến lược gồm bảng đối thủ, gói AI, quy tắc tài trợ
+- [x] Soạn docs/phuong_an/Chien_luoc_mien_phi_tai_tro_20261212.md (bảng đối thủ từ khảo sát, gói AI giai đoạn 2, mốc bật thu phí, quy tắc thẻ tài trợ)
+- [x] Ghi QUYET_DINH.md và sửa mục "Nguyên tắc & đầu ra" trong CLAUDE.md project (miễn phí + tài trợ, AI thu phí sau; bỏ quảng cáo/gỡ quảng cáo)
+
+### Mục tiêu: M2 Đổi mã sang miễn phí có tài trợ — đạt khi: analyze và test sạch, không giới hạn trang, thẻ tài trợ hiện đúng chỗ, bật lại thuê bao bằng 1 cờ
+- [x] Thêm cờ paywallEnabled = false: bỏ giới hạn trang và chặn quét, giữ nguyên mã thuê bao — 12/12/2026, commit 692698d/eddb77d/a2c46f8/81f00eb, analyze sạch, 50/50 test
+- [x] Thẻ nhà tài trợ tĩnh ở Home và màn xuất thành công (en+vi, nội dung cấu hình 1 chỗ, không chặn thao tác) — 12/12/2026, commit 692698d/eddb77d/a2c46f8/81f00eb, analyze sạch, 50/50 test
+- [x] Sửa chữ Cài đặt/Giới thiệu/Chính sách bảo mật theo hướng miễn phí có tài trợ, không hứa "miễn phí mãi mãi" — 12/12/2026, commit 692698d/eddb77d/a2c46f8/81f00eb, analyze sạch, 50/50 test
+- [x] Chỉ tính trang khi xác nhận lô (chuẩn bị cho giai đoạn 2); cập nhật test; analyze + test sạch — 12/12/2026, commit 692698d/eddb77d/a2c46f8/81f00eb, analyze sạch, 50/50 test
+
+### Mục tiêu: M3 Rà pháp lý và QA — đạt khi: P1 = 0 và P2 = 0, privacy label khớp SDK
+- [ ] nv:security-phapche rà mô tả, tài trợ, chính sách bảo mật, App Privacy
+- [ ] Chạy lại APK trên máy ảo Pixel_7, nv:qa-lead ghi BUG_LOG; sửa P1/P2
+
+### Mục tiêu: M4 TestFlight — đạt khi: có bản iOS chạy thử trên TestFlight
+- [ ] Build iOS và đưa lên TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, môi trường build Mac hoặc Codemagic; chưa có thì dừng ở bản chạy thử)
