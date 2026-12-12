@@ -79,7 +79,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingSlide3Body =>
-      'Free to use, supported by sponsors. No watermark on any file. Documents always stay on your device.';
+      'Free to use. No watermark on any file. Documents always stay on your device.';
 
   @override
   String get getStarted => 'Loslegen';
@@ -133,7 +133,7 @@ class AppLocalizationsDe extends AppLocalizations {
   String get settingsSubscriptionDesc => 'Yearly plan · unlimited scans';
 
   @override
-  String get paywallTitle => 'Scan without limits';
+  String get paywallTitle => 'Advanced plan';
 
   @override
   String paywallTrialStatus(int used, int total) {
@@ -146,7 +146,7 @@ class AppLocalizationsDe extends AppLocalizations {
   }
 
   @override
-  String get paywallFeatureUnlimited => 'Unlimited batch scans';
+  String get paywallFeatureUnlimited => 'Advanced AI tools on your device';
 
   @override
   String get paywallFeatureNoWatermark => 'No watermark, ever';
@@ -161,12 +161,12 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String paywallSubscribe(String price) {
-    return 'Subscribe for $price / year';
+    return 'Try free for 7 days, then $price / year';
   }
 
   @override
   String get paywallTerms =>
-      'Yearly subscription, billed once a year to your App Store or Google Play account when you confirm. It renews automatically every year at the same price unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in your store account settings.';
+      '7-day free trial, then a yearly subscription (about \$20 per year; the exact price is shown by your store) billed to your App Store or Google Play account. It renews automatically every year at the same price unless you cancel at least 24 hours before the trial or the current period ends. Manage or cancel any time in your store account settings.';
 
   @override
   String get paywallRestore => 'Restore purchases';
@@ -352,14 +352,11 @@ class AppLocalizationsDe extends AppLocalizations {
       'Too many pages to fit the size limit. Split into more files.';
 
   @override
-  String get sponsorLabel => 'Ad · Sponsored';
-
-  @override
   String get settingsAbout => 'About';
 
   @override
   String get settingsAboutText =>
-      'Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first.';
+      'Free PDF Scanner is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.';
 
   @override
   String get privacyTitle => 'Privacy Policy';
@@ -422,14 +419,14 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get privacySec5Body =>
-      'Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with sponsors.';
+      'Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with third parties for advertising.';
 
   @override
-  String get privacySec6Title => 'Free to use and sponsors';
+  String get privacySec6Title => 'Free to use, tips and the advanced plan';
 
   @override
   String get privacySec6Body =>
-      'The app is free to use and supported by sponsors. The sponsor card is static content (a name, one short line and possibly a link) shown inside the app; it contains no advertising SDK and no data about you is sent to the sponsor. A sponsor\'s link opens your browser only when you tap it. We may add paid features in the future; if so, the app and this policy will be updated and you will be told beforehand.';
+      'The basic features are free. You can leave an optional tip (2, 5, 10 or 20 USD) and unlock nothing in return; the payment is handled by the App Store or Google Play and we do not receive your payment details. An advanced plan may be offered later as a yearly subscription with a 7-day free trial, also handled by the store; if so, the app and this policy will be updated and you will be told beforehand. There is no advertising network in the app.';
 
   @override
   String get privacySec7Title => 'How long we keep data';
@@ -481,7 +478,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get termsSec1Body =>
-      'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. It is currently free and may show a sponsor card. Paid features may be added later, with notice in the app.';
+      'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip, which unlocks nothing. An advanced plan (yearly, with a 7-day free trial) may be added later, with notice in the app.';
 
   @override
   String get termsSec2Title => 'Your documents';
@@ -523,4 +520,35 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get termsSec7Body => 'Vietnam.';
+
+  @override
+  String get donateTitle => 'Support the author';
+
+  @override
+  String get donateBody =>
+      'Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is optional and unlocks nothing.';
+
+  @override
+  String get donateCardText =>
+      'Free PDF Scanner is made by one person. If the app helps you, you can support the author with \$2, \$5, \$10 or \$20. Optional, unlocks nothing.';
+
+  @override
+  String get donateCardButton => 'Support the author';
+
+  @override
+  String get donateNotNow => 'Not now';
+
+  @override
+  String get donateThanks => 'Thank you for your support!';
+
+  @override
+  String get donateUnavailable =>
+      'Support is not available right now. Please try again later.';
+
+  @override
+  String get settingsDonate => 'Support the author';
+
+  @override
+  String get paywallIntro =>
+      'The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device.';
 }

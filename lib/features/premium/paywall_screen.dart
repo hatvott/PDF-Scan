@@ -3,7 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
-import '../../core/iap/trial_quota.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
@@ -60,7 +59,6 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     final isPro = ref.watch(isProProvider);
-    final used = ref.watch(trialQuotaProvider);
     final package = ref.watch(yearlyPackageProvider);
 
     return Scaffold(
@@ -71,15 +69,8 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
           children: [
             Text(l10n.paywallTitle, style: AppTextStyles.screenTitle),
             const SizedBox(height: 8),
-            if (isPro)
-              Text(l10n.paywallActive, style: AppTextStyles.body)
-            else
-              Text(
-                used >= kTrialPages
-                    ? l10n.paywallTrialExhausted(kTrialPages)
-                    : l10n.paywallTrialStatus(used, kTrialPages),
-                style: AppTextStyles.body,
-              ),
+            Text(isPro ? l10n.paywallActive : l10n.paywallIntro,
+                style: AppTextStyles.body),
             const SizedBox(height: 24),
             _FeatureRow(
                 icon: Icons.burst_mode_rounded,

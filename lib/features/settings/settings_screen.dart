@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../support/donate_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -77,6 +78,12 @@ class SettingsScreen extends ConsumerWidget {
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: Text(l10n.settingsAboutText, style: AppTextStyles.body),
+          ),
+          const Divider(height: 1),
+          _SettingsTile(
+            icon: Icons.favorite_border,
+            title: l10n.settingsDonate,
+            onTap: () => showDonateSheet(context),
           ),
           const Divider(height: 1),
           _SectionHeader(l10n.settingsLegal),

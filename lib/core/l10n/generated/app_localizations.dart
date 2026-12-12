@@ -257,7 +257,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSlide3Body.
   ///
   /// In en, this message translates to:
-  /// **'Free to use, supported by sponsors. No watermark on any file. Documents always stay on your device.'**
+  /// **'Free to use. No watermark on any file. Documents always stay on your device.'**
   String get onboardingSlide3Body;
 
   /// No description provided for @getStarted.
@@ -365,7 +365,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallTitle.
   ///
   /// In en, this message translates to:
-  /// **'Scan without limits'**
+  /// **'Advanced plan'**
   String get paywallTitle;
 
   /// No description provided for @paywallTrialStatus.
@@ -383,7 +383,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallFeatureUnlimited.
   ///
   /// In en, this message translates to:
-  /// **'Unlimited batch scans'**
+  /// **'Advanced AI tools on your device'**
   String get paywallFeatureUnlimited;
 
   /// No description provided for @paywallFeatureNoWatermark.
@@ -407,13 +407,13 @@ abstract class AppLocalizations {
   /// No description provided for @paywallSubscribe.
   ///
   /// In en, this message translates to:
-  /// **'Subscribe for {price} / year'**
+  /// **'Try free for 7 days, then {price} / year'**
   String paywallSubscribe(String price);
 
   /// No description provided for @paywallTerms.
   ///
   /// In en, this message translates to:
-  /// **'Yearly subscription, billed once a year to your App Store or Google Play account when you confirm. It renews automatically every year at the same price unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in your store account settings.'**
+  /// **'7-day free trial, then a yearly subscription (about \$20 per year; the exact price is shown by your store) billed to your App Store or Google Play account. It renews automatically every year at the same price unless you cancel at least 24 hours before the trial or the current period ends. Manage or cancel any time in your store account settings.'**
   String get paywallTerms;
 
   /// No description provided for @paywallRestore.
@@ -728,12 +728,6 @@ abstract class AppLocalizations {
   /// **'Too many pages to fit the size limit. Split into more files.'**
   String get sizeLimitMissed;
 
-  /// No description provided for @sponsorLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Ad · Sponsored'**
-  String get sponsorLabel;
-
   /// No description provided for @settingsAbout.
   ///
   /// In en, this message translates to:
@@ -743,7 +737,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAboutText.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first.'**
+  /// **'Free PDF Scanner is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.'**
   String get settingsAboutText;
 
   /// No description provided for @privacyTitle.
@@ -851,19 +845,19 @@ abstract class AppLocalizations {
   /// No description provided for @privacySec5Body.
   ///
   /// In en, this message translates to:
-  /// **'Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with sponsors.'**
+  /// **'Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with third parties for advertising.'**
   String get privacySec5Body;
 
   /// No description provided for @privacySec6Title.
   ///
   /// In en, this message translates to:
-  /// **'Free to use and sponsors'**
+  /// **'Free to use, tips and the advanced plan'**
   String get privacySec6Title;
 
   /// No description provided for @privacySec6Body.
   ///
   /// In en, this message translates to:
-  /// **'The app is free to use and supported by sponsors. The sponsor card is static content (a name, one short line and possibly a link) shown inside the app; it contains no advertising SDK and no data about you is sent to the sponsor. A sponsor\'s link opens your browser only when you tap it. We may add paid features in the future; if so, the app and this policy will be updated and you will be told beforehand.'**
+  /// **'The basic features are free. You can leave an optional tip (2, 5, 10 or 20 USD) and unlock nothing in return; the payment is handled by the App Store or Google Play and we do not receive your payment details. An advanced plan may be offered later as a yearly subscription with a 7-day free trial, also handled by the store; if so, the app and this policy will be updated and you will be told beforehand. There is no advertising network in the app.'**
   String get privacySec6Body;
 
   /// No description provided for @privacySec7Title.
@@ -953,7 +947,7 @@ abstract class AppLocalizations {
   /// No description provided for @termsSec1Body.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. It is currently free and may show a sponsor card. Paid features may be added later, with notice in the app.'**
+  /// **'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip, which unlocks nothing. An advanced plan (yearly, with a 7-day free trial) may be added later, with notice in the app.'**
   String get termsSec1Body;
 
   /// No description provided for @termsSec2Title.
@@ -1027,6 +1021,60 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Vietnam.'**
   String get termsSec7Body;
+
+  /// No description provided for @donateTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the author'**
+  String get donateTitle;
+
+  /// No description provided for @donateBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is optional and unlocks nothing.'**
+  String get donateBody;
+
+  /// No description provided for @donateCardText.
+  ///
+  /// In en, this message translates to:
+  /// **'Free PDF Scanner is made by one person. If the app helps you, you can support the author with \$2, \$5, \$10 or \$20. Optional, unlocks nothing.'**
+  String get donateCardText;
+
+  /// No description provided for @donateCardButton.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the author'**
+  String get donateCardButton;
+
+  /// No description provided for @donateNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get donateNotNow;
+
+  /// No description provided for @donateThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thank you for your support!'**
+  String get donateThanks;
+
+  /// No description provided for @donateUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Support is not available right now. Please try again later.'**
+  String get donateUnavailable;
+
+  /// No description provided for @settingsDonate.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the author'**
+  String get settingsDonate;
+
+  /// No description provided for @paywallIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device.'**
+  String get paywallIntro;
 }
 
 class _AppLocalizationsDelegate

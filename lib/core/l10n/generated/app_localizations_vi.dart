@@ -79,7 +79,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboardingSlide3Body =>
-      'Miễn phí sử dụng, có nhà tài trợ đồng hành. Không watermark trên mọi file. Tài liệu luôn trên máy bạn.';
+      'Miễn phí. Không watermark trên mọi file. Tài liệu luôn nằm trên máy bạn.';
 
   @override
   String get getStarted => 'Bắt đầu';
@@ -133,7 +133,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get settingsSubscriptionDesc => 'Gói năm · quét không giới hạn';
 
   @override
-  String get paywallTitle => 'Quét không giới hạn';
+  String get paywallTitle => 'Gói nâng cao';
 
   @override
   String paywallTrialStatus(int used, int total) {
@@ -146,7 +146,7 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
-  String get paywallFeatureUnlimited => 'Quét lô không giới hạn';
+  String get paywallFeatureUnlimited => 'Công cụ AI nâng cao ngay trên máy';
 
   @override
   String get paywallFeatureNoWatermark => 'Luôn không watermark';
@@ -161,12 +161,12 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String paywallSubscribe(String price) {
-    return 'Đăng ký $price / năm';
+    return 'Dùng thử 7 ngày miễn phí, sau đó $price / năm';
   }
 
   @override
   String get paywallTerms =>
-      'Gói thuê bao năm, tính phí một lần mỗi năm vào tài khoản App Store hoặc Google Play của bạn khi xác nhận. Gói tự động gia hạn mỗi năm với cùng mức giá, trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ hiện tại kết thúc. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong phần cài đặt tài khoản của cửa hàng.';
+      'Dùng thử miễn phí 7 ngày, sau đó là gói thuê bao năm (khoảng 20 USD mỗi năm; giá chính xác do cửa hàng hiển thị) tính vào tài khoản App Store hoặc Google Play của bạn. Gói tự động gia hạn mỗi năm với cùng mức giá, trừ khi bạn hủy ít nhất 24 giờ trước khi hết dùng thử hoặc kỳ hiện tại. Bạn có thể quản lý hoặc hủy bất cứ lúc nào trong cài đặt tài khoản của cửa hàng.';
 
   @override
   String get paywallRestore => 'Khôi phục giao dịch';
@@ -360,14 +360,11 @@ class AppLocalizationsVi extends AppLocalizations {
       'Quá nhiều trang để đạt giới hạn dung lượng. Hãy tách thành nhiều file.';
 
   @override
-  String get sponsorLabel => 'Quảng cáo · Tài trợ';
-
-  @override
   String get settingsAbout => 'Giới thiệu';
 
   @override
   String get settingsAboutText =>
-      'Free PDF Scanner dùng miễn phí và có nhà tài trợ đồng hành. Mọi PDF xuất ra đều không watermark, tài liệu nằm trên máy bạn. Sau này chúng tôi có thể thêm tính năng trả phí và sẽ báo trước trong ứng dụng.';
+      'Free PDF Scanner miễn phí các tính năng cơ bản: mọi PDF xuất ra không có watermark, tài liệu ở lại trên máy bạn. Nếu app hữu ích, bạn có thể ủng hộ tác giả, không bắt buộc. Sau này có thể có gói nâng cao với công cụ AI chạy trên máy; chúng tôi sẽ báo trong app trước.';
 
   @override
   String get privacyTitle => 'Chính sách bảo mật';
@@ -429,14 +426,14 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacySec5Body =>
-      'Google (Firebase Crashlytics và Remote Config) xử lý các dữ liệu kỹ thuật nêu trên thay mặt chúng tôi. Máy chủ của Google có thể ở ngoài Việt Nam. Chúng tôi không dùng mạng quảng cáo và không chia sẻ dữ liệu cho nhà tài trợ.';
+      'Google (Firebase Crashlytics và Remote Config) xử lý các dữ liệu kỹ thuật nêu trên thay mặt chúng tôi. Máy chủ của Google có thể ở ngoài Việt Nam. Chúng tôi không dùng mạng quảng cáo và không chia sẻ dữ liệu cho bên thứ ba để quảng cáo.';
 
   @override
-  String get privacySec6Title => 'Miễn phí và nhà tài trợ';
+  String get privacySec6Title => 'Miễn phí, ủng hộ và gói nâng cao';
 
   @override
   String get privacySec6Body =>
-      'Ứng dụng miễn phí sử dụng và có nhà tài trợ đồng hành. Thẻ tài trợ là nội dung tĩnh (tên, một câu ngắn, có thể kèm liên kết) nằm trong ứng dụng; không có SDK quảng cáo và không có dữ liệu nào về bạn được gửi cho nhà tài trợ. Liên kết của nhà tài trợ chỉ mở trình duyệt khi bạn chạm vào. Chúng tôi có thể bổ sung tính năng trả phí trong tương lai; khi đó ứng dụng và chính sách này sẽ được cập nhật và báo trước cho bạn.';
+      'Tính năng cơ bản miễn phí. Bạn có thể ủng hộ tự nguyện (2, 5, 10 hoặc 20 USD) và không nhận thêm quyền lợi nào; thanh toán do App Store hoặc Google Play xử lý, chúng tôi không nhận thông tin thanh toán của bạn. Sau này có thể có gói nâng cao dạng thuê bao năm, dùng thử 7 ngày, cũng do cửa hàng xử lý; khi đó ứng dụng và chính sách này sẽ được cập nhật và bạn được báo trước. Ứng dụng không dùng mạng quảng cáo.';
 
   @override
   String get privacySec7Title => 'Thời hạn lưu dữ liệu';
@@ -488,7 +485,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get termsSec1Body =>
-      'Free PDF Scanner quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Hiện tại ứng dụng miễn phí, có thể hiển thị thẻ nhà tài trợ. Chúng tôi có thể thêm tính năng trả phí sau này và sẽ thông báo trước trong ứng dụng.';
+      'Free PDF Scanner quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Tính năng cơ bản miễn phí. Bạn có thể ủng hộ tự nguyện, không mở khóa gì thêm. Sau này có thể thêm gói nâng cao (thuê bao năm, dùng thử 7 ngày), sẽ báo trước trong ứng dụng.';
 
   @override
   String get termsSec2Title => 'Tài liệu của bạn';
@@ -530,4 +527,35 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get termsSec7Body => 'Pháp luật Việt Nam.';
+
+  @override
+  String get donateTitle => 'Ủng hộ tác giả';
+
+  @override
+  String get donateBody =>
+      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể ủng hộ. Không bắt buộc và không mở khóa thêm gì.';
+
+  @override
+  String get donateCardText =>
+      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể ủng hộ tác giả 2, 5, 10 hoặc 20 USD. Không bắt buộc, không mở khóa gì thêm.';
+
+  @override
+  String get donateCardButton => 'Ủng hộ tác giả';
+
+  @override
+  String get donateNotNow => 'Để sau';
+
+  @override
+  String get donateThanks => 'Cảm ơn bạn đã ủng hộ!';
+
+  @override
+  String get donateUnavailable =>
+      'Hiện chưa ủng hộ được. Vui lòng thử lại sau.';
+
+  @override
+  String get settingsDonate => 'Ủng hộ tác giả';
+
+  @override
+  String get paywallIntro =>
+      'Tính năng cơ bản vẫn miễn phí: quét lô, tách file, nén, không watermark. Gói nâng cao thêm công cụ AI chạy trên máy bạn.';
 }

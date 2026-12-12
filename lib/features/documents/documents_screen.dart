@@ -5,9 +5,7 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
-import '../../core/config/sponsor_config.dart';
 import '../premium/scan_gate.dart';
-import '../sponsor/sponsor_card.dart';
 import '../scan/document_detector.dart';
 import 'documents_provider.dart';
 import 'widgets/document_card.dart';
@@ -42,10 +40,6 @@ class HomeScreen extends ConsumerWidget {
       body: ListView(padding: const EdgeInsets.all(16), children: [
         // Action grid
         _ActionGrid(),
-        if (kSponsor != null) ...[
-          const SizedBox(height: 16),
-          const SponsorCard(),
-        ],
         const SizedBox(height: 24),
         // Recent docs
         Text(AppLocalizations.of(context).recentDocs,

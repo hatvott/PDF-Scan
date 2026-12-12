@@ -3,7 +3,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../../core/config/sponsor_config.dart';
+import '../../core/providers/core_providers.dart';
+import '../../core/support/prompt_policy.dart';
+import '../support/donate_sheet.dart';
+import 'package:in_app_review/in_app_review.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/pdf/pdf_builder.dart';
 import '../../core/router/app_router.dart';
@@ -11,7 +14,6 @@ import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/file_size_formatter.dart';
 import '../premium/scan_gate.dart';
-import '../sponsor/sponsor_card.dart';
 import 'export_provider.dart';
 
 class ExportScreen extends ConsumerStatefulWidget {
@@ -55,6 +57,19 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       if (!mounted) return;
     }
 
+    final prompt =
+        await PromptPolicy(ref.read(sharedPrefsProvider)).onExportSuccess();
+    if (!mounted) return;
+    if (prompt == SupportPrompt.rate) {
+      try {
+        final review = InAppReview.instance;
+        if (await review.isAvailable()) await review.requestReview();
+      } catch (_) {
+        // Review dialog is optional; never block the export.
+      }
+      if (!mounted) return;
+    }
+
     final done = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -65,6 +80,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
       builder: (_) => _ExportSuccessSheet(
         pdfPaths: pdfPaths,
         overLimit: ref.read(exportSessionProvider).overLimit,
+        showDonate: prompt == SupportPrompt.donate,
       ),
     );
     // "Done" closes the export screen too; a dismissed sheet leaves it open
@@ -342,10 +358,12 @@ class _ExportSuccessSheet extends StatefulWidget {
   const _ExportSuccessSheet({
     required this.pdfPaths,
     required this.overLimit,
+    this.showDonate = false,
   });
 
   final List<String> pdfPaths;
   final bool overLimit;
+  final bool showDonate;
 
   @override
   State<_ExportSuccessSheet> createState() => _ExportSuccessSheetState();
@@ -429,9 +447,10 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
             ],
             const SizedBox(height: 12),
 
-            // Static sponsor card (hidden when no sponsor is configured).
-            const SponsorCard(),
-            if (kSponsor != null) const SizedBox(height: 12),
+            if (widget.showDonate) ...[
+              const DonateCard(),
+              const SizedBox(height: 12),
+            ],
 
             // Share button
             SizedBox(

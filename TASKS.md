@@ -70,3 +70,23 @@ Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). 
 ## Bổ sung sau đối chiếu mục tiêu (12/12/2026, lượt 2)
 - [ ] Build APK thử mới từ HEAD (đã gỡ quảng cáo, có thẻ tài trợ, màn Điều khoản) vào output/2026-12/, chạy lại trên máy ảo Pixel_7, ghi Round 24 vào BUG_LOG (APK hiện có là bản cũ 5890d4c còn quảng cáo)
 - [ ] Cập nhật NOTES.md: Điều khoản đã nối vào app (Cài đặt > Pháp lý), APK mới
+
+## Kế hoạch: Ủng hộ tác giả, đánh giá 5 sao, gói nâng cao 20 USD (duyệt 12/12/2026)
+Phương án: [[PA_20261212_1931]]. Giả định theo gợi ý: ủng hộ qua giao dịch trong ứng dụng (tip_2/5/10/20), cả Android và iOS; tính năng nâng cao = AI chạy trên máy; nhắc ủng hộ từ lần xuất thứ 2, cách >= 7 ngày và >= 5 lần xuất.
+
+### Mục tiêu: M1 Thẻ ủng hộ thay thẻ tài trợ — đạt khi: thẻ ủng hộ hiện ở màn xuất thành công và Cài đặt, màn chọn mức 2/5/10/20 USD, en+vi, có test
+- [x] Xem mã sponsor hiện có, thay bằng DonateCard + màn chọn mức (mã giả khi chưa có khóa RevenueCat), nối vào màn xuất và Cài đặt
+- [x] Chữ en+vi, test widget, analyze sạch
+
+### Mục tiêu: M2 Đánh giá 5 sao và tần suất nhắc — đạt khi: 5 sao hiện 1 lần ở lần xuất đầu, ủng hộ từ lần 2, có test 3 tình huống
+- [x] Thêm in_app_review, logic PromptPolicy (lần 1: rate; từ lần 2: donate, cách >= 7 ngày và >= 5 lần xuất), lưu SharedPreferences
+- [x] Test lần 1, lần 2, trong thời gian chờ
+
+### Mục tiêu: M3 Màn thuê bao nâng cao — đạt khi: 20 USD/năm, dùng thử 7 ngày, tự gia hạn, cách hủy, khóa bằng cờ
+- [x] Chỉnh PaywallScreen en+vi theo giá và thời gian thử, giữ cờ paywallEnabled=false
+
+### Mục tiêu: M4 Văn bản, pháp lý, QA — đạt khi: P1=0, P2=0, tài liệu khớp mô hình mới
+- [x] Sửa CLAUDE.md project, Điều khoản, chính sách bảo mật, NOTES.md, QUYET_DINH.md theo mô hình ủng hộ
+- [ ] Rà pháp lý (phapche) ngắn, QA Round 24, build APK thử
+- Ghi chú 12/12/2026: M1–M3 và văn bản xong, analyze sạch, 50/50 test; mua ủng hộ dùng RevenueCat, chưa thử thật (chưa có khóa/sản phẩm); test widget cho DonateSheet chưa viết (bước phát sinh bên dưới)
+- [ ] Test widget cho DonateCard/DonateSheet (en+vi, 4 nút mức)

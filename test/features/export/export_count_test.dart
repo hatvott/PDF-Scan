@@ -71,7 +71,8 @@ void main() {
     await tester.tap(find.text('Save & Share'));
     await tester.pumpAndSettle();
     expect(c.read(trialQuotaProvider), 5);
-    expect(find.byKey(const ValueKey('sponsor_card')), findsOneWidget);
+    // First export: rating prompt only, no donate card yet.
+    expect(find.byKey(const ValueKey('donate_card')), findsNothing);
   });
 
   testWidgets('a failed export counts nothing', (tester) async {

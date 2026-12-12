@@ -10,12 +10,27 @@
   "noWatermark": "No watermark added",
   "cropImage": "Adjust image",
   "cropImagePage": "Adjust image ({current}/{total})",
-  "@cropImagePage": {"placeholders": {"current": {"type": "int"}, "total": {"type": "int"}}},
+  "@cropImagePage": {
+    "placeholders": {
+      "current": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "done": "Done",
   "next": "Next",
   "addPage": "Add Page",
   "pageN": "Page {n}",
-  "@pageN": {"placeholders": {"n": {"type": "int"}}},
+  "@pageN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
   "cropRotateLeft": "Rotate left",
   "cropRotateRight": "Rotate right",
   "onboardingSlide1Title": "Super fast scanning",
@@ -23,7 +38,7 @@
   "onboardingSlide2Title": "Instant enhancement",
   "onboardingSlide2Body": "AI auto-sharpens, filters colors, produces the perfect PDF.",
   "onboardingSlide3Title": "No watermark, ever",
-  "onboardingSlide3Body": "Free to use, supported by sponsors. No watermark on any file. Documents always stay on your device.",
+  "onboardingSlide3Body": "Free to use. No watermark on any file. Documents always stay on your device.",
   "getStarted": "Get Started",
   "skip": "Skip",
   "selectLanguage": "Select Language",
@@ -41,19 +56,46 @@
   "settingsSupport": "Support",
   "settingsSubscription": "Subscription",
   "settingsSubscriptionDesc": "Yearly plan · unlimited scans",
-  "paywallTitle": "Scan without limits",
+  "paywallTitle": "Advanced plan",
   "paywallTrialStatus": "{used} of {total} free pages used",
-  "@paywallTrialStatus": {"placeholders": {"used": {"type": "int"}, "total": {"type": "int"}}},
+  "@paywallTrialStatus": {
+    "placeholders": {
+      "used": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
+  },
   "paywallTrialExhausted": "Your {total} free pages are used up. Your saved documents stay available to view and share.",
-  "@paywallTrialExhausted": {"placeholders": {"total": {"type": "int"}}},
-  "paywallFeatureUnlimited": "Unlimited batch scans",
+  "@paywallTrialExhausted": {
+    "placeholders": {
+      "total": {
+        "type": "int"
+      }
+    }
+  },
+  "paywallFeatureUnlimited": "Advanced AI tools on your device",
   "paywallFeatureNoWatermark": "No watermark, ever",
   "paywallFeatureOnDevice": "Documents stay on your device",
   "paywallPriceYear": "{price} per year",
-  "@paywallPriceYear": {"placeholders": {"price": {"type": "String"}}},
-  "paywallSubscribe": "Subscribe for {price} / year",
-  "@paywallSubscribe": {"placeholders": {"price": {"type": "String"}}},
-  "paywallTerms": "Yearly subscription, billed once a year to your App Store or Google Play account when you confirm. It renews automatically every year at the same price unless you cancel at least 24 hours before the current period ends. Manage or cancel any time in your store account settings.",
+  "@paywallPriceYear": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallSubscribe": "Try free for 7 days, then {price} / year",
+  "@paywallSubscribe": {
+    "placeholders": {
+      "price": {
+        "type": "String"
+      }
+    }
+  },
+  "paywallTerms": "7-day free trial, then a yearly subscription (about $20 per year; the exact price is shown by your store) billed to your App Store or Google Play account. It renews automatically every year at the same price unless you cancel at least 24 hours before the trial or the current period ends. Manage or cancel any time in your store account settings.",
   "paywallRestore": "Restore purchases",
   "paywallRestored": "Subscription restored.",
   "paywallRestoreNone": "No active subscription found for this account.",
@@ -66,19 +108,43 @@
   "settingsContactSupport": "Contact Support",
   "settingsEmailCopied": "Email copied to clipboard",
   "settingsVersion": "Version {version}",
-  "@settingsVersion": {"placeholders": {"version": {"type": "String"}}},
+  "@settingsVersion": {
+    "placeholders": {
+      "version": {
+        "type": "String"
+      }
+    }
+  },
   "document": "Document",
   "documentNotFound": "Document not found",
   "deleteDocTitle": "Delete document?",
   "deleteDocBody": "Delete \"{name}\" permanently.",
-  "@deleteDocBody": {"placeholders": {"name": {"type": "String"}}},
+  "@deleteDocBody": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "cancel": "Cancel",
   "delete": "Delete",
   "batchScanPages": "{count, plural, =1{1 page} other{{count} pages}}",
-  "@batchScanPages": {"placeholders": {"count": {"type": "int"}}},
+  "@batchScanPages": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "batchReviewTitle": "Review pages",
   "batchExportButton": "Export PDF ({count, plural, =1{1 page} other{{count} pages}})",
-  "@batchExportButton": {"placeholders": {"count": {"type": "int"}}},
+  "@batchExportButton": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "aiCleanTitle": "AI Clean",
   "aiCleanProcessing": "Processing...",
   "aiCleanUseButton": "Use",
@@ -89,7 +155,13 @@
   "minOnePage": "Must have at least 1 page",
   "scanFailed": "Scan failed. Please try again.",
   "discardBatchTitle": "{count, plural, =1{Discard 1 scanned page?} other{Discard {count} scanned pages?}}",
-  "@discardBatchTitle": {"placeholders": {"count": {"type": "int"}}},
+  "@discardBatchTitle": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "discard": "Discard",
   "exportQualitySection": "Quality",
   "exportSummarySection": "Summary",
@@ -103,20 +175,37 @@
   "presetSmall": "Small File",
   "presetEmail": "Email Size",
   "presetTotalCaption": "~{size} total",
-  "@presetTotalCaption": {"placeholders": {"size": {"type": "String"}}},
+  "@presetTotalCaption": {
+    "placeholders": {
+      "size": {
+        "type": "String"
+      }
+    }
+  },
   "splitHere": "Split here",
   "splitNewFile": "New file starts here",
   "exportFiles": "Export {count} PDF files",
-  "@exportFiles": {"placeholders": {"count": {"type": "int"}}},
+  "@exportFiles": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "pdfFileCount": "{count} PDF files",
-  "@pdfFileCount": {"placeholders": {"count": {"type": "int"}}},
+  "@pdfFileCount": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
   "presetUnder2mb": "Under 2 MB",
   "presetUnder5mb": "Under 5 MB",
   "presetCapCaption": "Limit per file",
   "sizeLimitMissed": "Too many pages to fit the size limit. Split into more files.",
-  "sponsorLabel": "Ad · Sponsored",
   "settingsAbout": "About",
-  "settingsAboutText": "Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first.",
+  "settingsAboutText": "Free PDF Scanner is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first.",
   "privacyTitle": "Privacy Policy",
   "privacyCard1Title": "Your documents stay on your device",
   "privacyCard1Body": "Scans and PDFs are stored on your device. We do not upload them to a server and we do not analyse their content. A document leaves your device only when you tap Share.",
@@ -134,9 +223,9 @@
   "privacySec4Title": "Camera",
   "privacySec4Body": "The app asks for camera access only to scan documents.",
   "privacySec5Title": "Who processes data for us",
-  "privacySec5Body": "Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with sponsors.",
-  "privacySec6Title": "Free to use and sponsors",
-  "privacySec6Body": "The app is free to use and supported by sponsors. The sponsor card is static content (a name, one short line and possibly a link) shown inside the app; it contains no advertising SDK and no data about you is sent to the sponsor. A sponsor's link opens your browser only when you tap it. We may add paid features in the future; if so, the app and this policy will be updated and you will be told beforehand.",
+  "privacySec5Body": "Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with third parties for advertising.",
+  "privacySec6Title": "Free to use, tips and the advanced plan",
+  "privacySec6Body": "The basic features are free. You can leave an optional tip (2, 5, 10 or 20 USD) and unlock nothing in return; the payment is handled by the App Store or Google Play and we do not receive your payment details. An advanced plan may be offered later as a yearly subscription with a 7-day free trial, also handled by the store; if so, the app and this policy will be updated and you will be told beforehand. There is no advertising network in the app.",
   "privacySec7Title": "How long we keep data",
   "privacySec7Body": "Documents: until you delete them or uninstall the app. Crash data: up to 90 days.",
   "privacySec8Title": "Your rights",
@@ -145,15 +234,27 @@
   "privacySec9Body": "The app is not directed at children under 16.",
   "privacySec10Title": "Contact",
   "privacySec10Body": "For questions about this policy or to exercise your rights, contact: {email}",
-  "@privacySec10Body": {"placeholders": {"email": {"type": "String"}}},
+  "@privacySec10Body": {
+    "placeholders": {
+      "email": {
+        "type": "String"
+      }
+    }
+  },
   "privacyController": "Operated by: {name}",
-  "@privacyController": {"placeholders": {"name": {"type": "String"}}},
+  "@privacyController": {
+    "placeholders": {
+      "name": {
+        "type": "String"
+      }
+    }
+  },
   "privacyLastUpdated": "Last updated: 12 Dec 2026",
   "termsTitle": "Terms of Use",
   "termsLastUpdated": "Draft - last updated: 12 Dec 2026",
   "settingsTerms": "Terms of Use",
   "termsSec1Title": "Service",
-  "termsSec1Body": "Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. It is currently free and may show a sponsor card. Paid features may be added later, with notice in the app.",
+  "termsSec1Body": "Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip, which unlocks nothing. An advanced plan (yearly, with a 7-day free trial) may be added later, with notice in the app.",
   "termsSec2Title": "Your documents",
   "termsSec2Body": "You keep all rights to your documents. They are stored on your device and leave it only when you choose Share. You are responsible for what you scan and share and for having the right to scan it.",
   "termsSec3Title": "Acceptable use",
@@ -165,5 +266,14 @@
   "termsSec6Title": "Changes",
   "termsSec6Body": "We may update these terms; material changes are announced in the app.",
   "termsSec7Title": "Governing law",
-  "termsSec7Body": "Vietnam."
+  "termsSec7Body": "Vietnam.",
+  "donateTitle": "Support the author",
+  "donateBody": "Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is optional and unlocks nothing.",
+  "donateCardText": "Free PDF Scanner is made by one person. If the app helps you, you can support the author with $2, $5, $10 or $20. Optional, unlocks nothing.",
+  "donateCardButton": "Support the author",
+  "donateNotNow": "Not now",
+  "donateThanks": "Thank you for your support!",
+  "donateUnavailable": "Support is not available right now. Please try again later.",
+  "settingsDonate": "Support the author",
+  "paywallIntro": "The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device."
 }
