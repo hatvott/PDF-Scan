@@ -60,7 +60,7 @@ Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). 
 - [x] Sửa theo pháp lý: nhãn "Quảng cáo · Tài trợ" cỡ >= 12; sửa câu "không rời thiết bị" (mâu thuẫn Chia sẻ); bỏ mô tả/quyền ảnh chưa dùng (Info.plist, READ_MEDIA_IMAGES); gộp 2 PrivacyScreen, bổ sung Remote Config/Crashlytics ID/quyền chủ thể/thời hạn lưu, thêm bản en; thêm PrivacyInfo.xcprivacy — 12/12/2026, 91cbff3/f194b01/8040f26/17eb636, analyze sạch, 53/53 test (xcprivacy chưa kiểm bằng Xcode)
 - [ ] Crashlytics tắt mặc định và hỏi đồng ý (chờ: bạn chọn - gợi ý: tắt mặc định, hỏi 1 lần ở lần mở đầu)
 - [ ] Lời hứa "Luôn không watermark / No watermark, ever" (chờ: giữ hay đổi thành "Không watermark"? Gợi ý: đổi thành "Không watermark" không có "mãi mãi")
-- [ ] Soạn Điều khoản sử dụng vi/en trước khi bật paywallEnabled (cần luật sư xem; chưa cần cho giai đoạn 1)
+- [x] Soạn Điều khoản sử dụng vi/en — 12/12/2026, dự thảo docs/legal/Dieu_khoan_su_dung_DU_THAO_20261212.md (chưa qua luật sư; còn trống tên pháp nhân, email, URL; chưa nối vào app)
 
 ### Mục tiêu: M4 TestFlight — đạt khi: có bản iOS chạy thử trên TestFlight
 - [ ] Build iOS và đưa lên TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, môi trường build Mac hoặc Codemagic; chưa có thì dừng ở bản chạy thử)
