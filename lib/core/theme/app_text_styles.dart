@@ -4,12 +4,12 @@ import 'app_colors.dart';
 abstract final class AppTextStyles {
   static const screenTitle = TextStyle(
     fontSize: 22,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w800,
     color: AppColors.textPrimary,
   );
   static const sectionTitle = TextStyle(
     fontSize: 17,
-    fontWeight: FontWeight.w600,
+    fontWeight: FontWeight.w700,
     color: AppColors.textPrimary,
   );
   static const body = TextStyle(
@@ -23,8 +23,8 @@ abstract final class AppTextStyles {
     color: AppColors.textSecondary,
   );
   static const button = TextStyle(
-    fontSize: 15,
-    fontWeight: FontWeight.w600,
+    fontSize: 16,
+    fontWeight: FontWeight.w700,
   );
   static const toolbarLabel = TextStyle(
     fontSize: 12,

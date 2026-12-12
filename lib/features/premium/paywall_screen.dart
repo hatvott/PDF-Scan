@@ -134,7 +134,7 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 height: 20,
                 width: 20,
                 child: CircularProgressIndicator(
-                    strokeWidth: 2, color: Colors.white),
+                    strokeWidth: 2, color: AppColors.onPrimary),
               )
             : Text(l10n.paywallSubscribe(price)),
       ),

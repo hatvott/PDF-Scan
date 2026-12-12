@@ -1,5 +1,6 @@
 // lib/features/crop/crop_editor.dart
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 
 /// Mutable controller for the 4-corner crop handle positions.
 class CropEditorController extends ChangeNotifier {
@@ -75,7 +76,7 @@ class CropEditorOverlay extends StatelessWidget {
               child: Container(
                 width: 32, height: 32,
                 decoration: const BoxDecoration(
-                  color: Color(0xFF14B8A6), shape: BoxShape.circle,
+                  color: AppColors.primary, shape: BoxShape.circle,
                 ),
               ),
             ),
@@ -108,7 +109,7 @@ class _QuadPainter extends CustomPainter {
 
     // Teal border
     canvas.drawPath(path, Paint()
-      ..color = const Color(0xFF14B8A6)
+      ..color = AppColors.primary
       ..style = PaintingStyle.stroke
       ..strokeWidth = 2);
   }

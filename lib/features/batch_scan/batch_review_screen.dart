@@ -1,5 +1,6 @@
 // lib/features/batch_scan/batch_review_screen.dart
 import 'dart:io';
+import '../../core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
@@ -74,9 +75,9 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
         if (!didPop) _confirmDiscard();
       },
       child: Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
+        backgroundColor: AppColors.background, elevation: 0,
         title: Text(l10n.batchScanPages(_pages.length), style: const TextStyle(fontWeight: FontWeight.w700)),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: _confirmDiscard),
       ),
@@ -90,7 +91,7 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
             onReorder: _reorder,
             itemBuilder: (_, i) => Column(key: ValueKey(_pages[i]), children: [
               Material(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(12),
                 child: Padding(
                   padding: const EdgeInsets.all(8),
@@ -113,7 +114,7 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
                       index: i,
                       child: const Padding(
                         padding: EdgeInsets.all(8),
-                        child: Icon(Icons.drag_handle, color: Color(0xFF9CA3AF)),
+                        child: Icon(Icons.drag_handle, color: AppColors.textSecondary),
                       ),
                     ),
                   ]),
@@ -136,7 +137,7 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
             width: double.infinity, height: 52,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF14B8A6),
+                backgroundColor: AppColors.primary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               ),
               onPressed: _export,
@@ -163,7 +164,7 @@ class _SplitDivider extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final color = active ? const Color(0xFF147D64) : const Color(0xFF9CA3AF);
+    final color = active ? AppColors.primary : AppColors.textSecondary;
     final line = Expanded(child: Divider(color: color, thickness: active ? 2 : 1));
     return InkWell(
       onTap: onTap,

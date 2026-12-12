@@ -1,5 +1,6 @@
 // lib/features/scan/widgets/scan_overlay.dart
 import 'package:flutter/material.dart';
+import '../../../core/theme/app_colors.dart';
 
 /// Draws teal corner brackets and an animated horizontal scan line.
 class ScanOverlay extends StatefulWidget {
@@ -34,7 +35,7 @@ class _OverlayPainter extends CustomPainter {
   @override
   void paint(Canvas canvas, Size size) {
     final bracketPaint = Paint()
-      ..color = const Color(0xFF14B8A6)
+      ..color = AppColors.primary
       ..strokeWidth = 3
       ..style = PaintingStyle.stroke;
 
@@ -59,7 +60,7 @@ class _OverlayPainter extends CustomPainter {
     // Horizontal scan line
     if (confidence > 0.1) {
       final linePaint = Paint()
-        ..color = const Color(0xFF14B8A6).withValues(alpha: confidence)
+        ..color = AppColors.primary.withValues(alpha: confidence)
         ..strokeWidth = 1.5;
       final y = margin + (size.height - margin * 2) * scanPosition;
       canvas.drawLine(Offset(margin, y), Offset(size.width - margin, y), linePaint);

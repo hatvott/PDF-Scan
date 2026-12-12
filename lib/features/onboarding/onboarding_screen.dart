@@ -1,5 +1,6 @@
 // lib/features/onboarding/onboarding_screen.dart
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
@@ -64,7 +65,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
             right: 16,
             child: TextButton(
               onPressed: _finish,
-              child: Text(l10n.skip, style: const TextStyle(color: Colors.grey)),
+              child: Text(l10n.skip, style: const TextStyle(color: AppColors.textSecondary)),
             ),
           ),
         // Dots + CTA
@@ -78,7 +79,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                 margin: const EdgeInsets.symmetric(horizontal: 4),
                 width: i == _page ? 28 : 8, height: 8,
                 decoration: BoxDecoration(
-                  color: i == _page ? const Color(0xFF14B8A6) : Colors.grey.shade300,
+                  color: i == _page ? AppColors.primary : AppColors.border,
                   borderRadius: BorderRadius.circular(4),
                 ),
               ),
@@ -91,7 +92,7 @@ class _OnboardingScreenState extends ConsumerState<OnboardingScreen> {
                   width: double.infinity, height: 52,
                   child: FilledButton(
                     style: FilledButton.styleFrom(
-                      backgroundColor: const Color(0xFF14B8A6),
+                      backgroundColor: AppColors.primary,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
                     ),
                     onPressed: _finish,
@@ -126,18 +127,18 @@ class _SlidePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Container(
-      color: data.dark ? const Color(0xFF0F1117) : Colors.white,
+      color: data.dark ? AppColors.primaryDark : AppColors.background,
       padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(data.icon, size: 80, color: const Color(0xFF14B8A6)),
+        Icon(data.icon, size: 80, color: AppColors.primary),
         const SizedBox(height: 32),
         Text(data.title,
-          style: TextStyle(fontSize: 26, fontWeight: FontWeight.w800,
-            color: data.dark ? Colors.white : const Color(0xFF111827)),
+          style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800,
+            color: AppColors.textPrimary),
           textAlign: TextAlign.center),
         const SizedBox(height: 16),
         Text(data.body,
-          style: TextStyle(fontSize: 16, color: data.dark ? Colors.white70 : const Color(0xFF6B7280)),
+          style: const TextStyle(fontSize: 16, color: AppColors.textSecondary),
           textAlign: TextAlign.center),
       ]),
     );

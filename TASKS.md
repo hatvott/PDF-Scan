@@ -126,3 +126,17 @@ Phương án: [[PA_20261212_2308]]. Dừng ở M4 để người dùng chọn t�
 - [ ] Chọn tên và icon (đã duyệt 12/12/2026: tên TrayScan; icon chưa chốt, gợi ý B khay; còn quyết cách ghi "tính năng cơ bản miễn phí" cho khớp gói 20 USD/năm)
 ### Mục tiêu: M5 áp dụng vào app — đạt khi: analyze, test qua, build lại APK và ipa
 - [ ] Sửa label Android, tên iOS, icon, chuỗi l10n, build lại (đã đổi tên TrayScan ở Android, iOS, l10n, analyze sạch — 12/12/2026; còn: icon sau khi bạn chốt, build lại APK và ipa)
+
+## Kế hoạch: Style thiết kế TrayScan (duyệt 12/12/2026)
+Phương án: [[PA_20261212_2328]]. Dừng ở S2 để người dùng chọn A/B/C trước khi áp vào app.
+### Mục tiêu: S1 nhận diện — đạt khi: có bảng màu, kiểu chữ, 3 hướng, mỗi hướng một câu định vị
+- [x] Đọc theme hiện tại (lib/core/theme), đối chiếu icon B, viết 3 hướng A/B/C — 12/12/2026, docs/design/Phuong_an_style_TrayScan_20261212.md
+### Mục tiêu: S2 ảnh xem trước — đạt khi: 3 phương án x 3 màn (Quét lô, Xem lại, Xuất xong), chụp 3 khổ, gửi người dùng chọn
+- [x] Dựng HTML mẫu 3 phương án x 3 màn — 12/12/2026, output/2026-12/style/html/ (sinh bởi build_style.py)
+- [x] Gửi ảnh người dùng chọn — 12/12/2026, người dùng chọn style C (đậm tương phản)
+### Mục tiêu: S3 áp vào app — đạt khi: flutter analyze và test qua, màn thật khớp mẫu
+- [x] Sửa app_colors, app_theme, component chung — 12/12/2026, theme tối style C (nhấn #C8F169), AppTheme.dark là theme duy nhất
+- [x] Áp vào 3 màn chính (quét lô, xem lại, xuất xong) — 12/12/2026, thay màu cứng bằng AppColors, nút chụp lớn 76px màu nhấn; chưa kiểm bằng ảnh chụp thật
+- [ ] Áp vào các màn còn lại
+### Mục tiêu: S4 nghiệm thu — đạt khi: ảnh chụp thật gửi người dùng, build lại APK và ipa
+- [ ] Chụp màn thật, build APK và ipa cùng M5

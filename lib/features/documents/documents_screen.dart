@@ -1,5 +1,6 @@
 // lib/features/documents/documents_screen.dart
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
@@ -19,12 +20,12 @@ class HomeScreen extends ConsumerWidget {
     final docs = docsAsync.value ?? [];
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F8FA),
+        backgroundColor: AppColors.background,
         elevation: 0,
         title: const Row(children: [
-          Icon(Icons.picture_as_pdf, color: Color(0xFF14B8A6)),
+          Icon(Icons.picture_as_pdf, color: AppColors.primary),
           SizedBox(width: 8),
           Text('PDF Scanner', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
         ]),
@@ -43,13 +44,13 @@ class HomeScreen extends ConsumerWidget {
         const SizedBox(height: 24),
         // Recent docs
         Text(AppLocalizations.of(context).recentDocs,
-          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: Color(0xFF111827))),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         const SizedBox(height: 12),
         ...docs.map((doc) => DocumentCard(document: doc)),
       ]),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push(Routes.scan),
-        backgroundColor: const Color(0xFF14B8A6),
+        backgroundColor: AppColors.primary,
         foregroundColor: Colors.white,
         icon: const Icon(Icons.document_scanner_rounded),
         label: const Text('Scan', style: TextStyle(fontWeight: FontWeight.w700)),
@@ -87,12 +88,12 @@ class _ActionGrid extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final children = <Widget>[
       _ActionCard(label: l10n.scanSingle, icon: Icons.camera_alt_rounded,
-        color: const Color(0xFF14B8A6), onTap: () => context.push(Routes.scan)),
+        color: AppColors.primary, onTap: () => context.push(Routes.scan)),
       if (rc.enableBatchScan)
         _ActionCard(label: l10n.scanBatch, icon: Icons.burst_mode_rounded,
-          color: const Color(0xFF0F766E), onTap: () => _startBatch(context, ref)),
+          color: AppColors.brand, onTap: () => _startBatch(context, ref)),
       _ActionCard(label: 'Gallery', icon: Icons.folder_rounded,
-        color: const Color(0xFF6366F1), onTap: () {
+        color: AppColors.brand, onTap: () {
           ScaffoldMessenger.of(context).showSnackBar(
             const SnackBar(content: Text('Gallery coming soon')),
           );
@@ -130,9 +131,9 @@ class _ActionCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, color: Colors.white, size: 28),
+          Icon(icon, color: color == AppColors.primary ? AppColors.onPrimary : Colors.white, size: 28),
           const Spacer(),
-          Text(label, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 14)),
+          Text(label, style: TextStyle(color: color == AppColors.primary ? AppColors.onPrimary : Colors.white, fontWeight: FontWeight.w800, fontSize: 14)),
         ]),
       ),
     ),

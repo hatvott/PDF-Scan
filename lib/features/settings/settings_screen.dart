@@ -31,7 +31,7 @@ class SettingsScreen extends ConsumerWidget {
             trailing: Consumer(builder: (_, ref, __) {
               final locale = ref.watch(localeProvider);
               return Text(locale.languageCode.toUpperCase(),
-                style: const TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w600));
+                style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w600));
             }),
             onTap: () => context.push(Routes.languageSelect),
           ),

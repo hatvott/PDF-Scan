@@ -1,5 +1,6 @@
 // lib/features/review/review_pages_screen.dart
 import 'dart:io';
+import '../../core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -52,9 +53,9 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
     final l10n = AppLocalizations.of(context);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
+        backgroundColor: AppColors.background, elevation: 0,
         title: Text(l10n.batchScanPages(_pages.length), style: const TextStyle(fontWeight: FontWeight.w700)),
         leading: IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => context.pop()),
         actions: [
@@ -66,7 +67,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
                   List<String>.from(_pages);
               context.push(Routes.scan);
             },
-            child: Text(l10n.addPage, style: const TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
+            child: Text(l10n.addPage, style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
@@ -82,14 +83,14 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
               key: ValueKey(_pages[i]),
               padding: const EdgeInsets.only(bottom: 8),
               child: Material(
-                color: Colors.white,
+                color: AppColors.surface,
                 borderRadius: BorderRadius.circular(12),
                 child: Row(children: [
                   ReorderableDragStartListener(
                     index: i,
                     child: const Padding(
                       padding: EdgeInsets.all(16),
-                      child: Icon(Icons.drag_handle, color: Color(0xFF9CA3AF)),
+                      child: Icon(Icons.drag_handle, color: AppColors.textSecondary),
                     ),
                   ),
                   ClipRRect(
@@ -118,7 +119,7 @@ class _ReviewPagesScreenState extends ConsumerState<ReviewPagesScreen> {
             width: double.infinity, height: 52,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF14B8A6),
+                backgroundColor: AppColors.primary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               ),
               onPressed: () =>

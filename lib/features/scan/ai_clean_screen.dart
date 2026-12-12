@@ -1,5 +1,6 @@
 // lib/features/scan/ai_clean_screen.dart
 import 'dart:io';
+import '../../core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -57,13 +58,13 @@ class _AiCleanScreenState extends ConsumerState<AiCleanScreen> {
           TextButton(
             onPressed: _processing ? null : () =>
               context.push(Routes.review, extra: _processedPaths),
-            child: const Text('Dùng', style: TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700)),
+            child: const Text('Dùng', style: TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700)),
           ),
         ],
       ),
       body: _processing
         ? const Center(child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-            CircularProgressIndicator(color: Color(0xFF14B8A6)),
+            CircularProgressIndicator(color: AppColors.primary),
             SizedBox(height: 16),
             Text('Đang xử lý...', style: TextStyle(color: Colors.white)),
           ]))

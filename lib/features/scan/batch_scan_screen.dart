@@ -1,6 +1,7 @@
 // lib/features/scan/batch_scan_screen.dart
 // Stub — full implementation in Phase 2 batch-scan feature
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import 'package:go_router/go_router.dart';
 
 class BatchScanScreen extends StatelessWidget {
@@ -9,9 +10,9 @@ class BatchScanScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F8FA),
+        backgroundColor: AppColors.background,
         elevation: 0,
         title: const Text('Scan lô', style: TextStyle(fontWeight: FontWeight.w700)),
         leading: IconButton(
@@ -23,10 +24,10 @@ class BatchScanScreen extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(Icons.burst_mode_rounded, size: 64, color: Color(0xFF14B8A6)),
+            Icon(Icons.burst_mode_rounded, size: 64, color: AppColors.primary),
             SizedBox(height: 16),
             Text('Scan lô sẽ có trong phiên bản tiếp theo.',
-              style: TextStyle(fontSize: 16, color: Color(0xFF6B7280)),
+              style: TextStyle(fontSize: 16, color: AppColors.textSecondary),
               textAlign: TextAlign.center),
           ],
         ),

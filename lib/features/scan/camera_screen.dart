@@ -1,4 +1,5 @@
 // lib/features/scan/camera_screen.dart
+import '../../core/theme/app_colors.dart';
 import 'package:camera/camera.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -134,11 +135,11 @@ class _BottomToolbar extends StatelessWidget {
       GestureDetector(
         onTap: onShutter,
         child: Container(
-          width: 64, height: 64,
-          decoration: const BoxDecoration(color: Colors.white, shape: BoxShape.circle),
+          width: 76, height: 76,
+          decoration: const BoxDecoration(color: AppColors.primary, shape: BoxShape.circle, border: Border.fromBorderSide(BorderSide(color: AppColors.surface, width: 5))),
           child: isCapturing
-            ? const Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(Colors.black54)))
-            : const Icon(Icons.camera_alt, color: Colors.black54, size: 32),
+            ? const Padding(padding: EdgeInsets.all(16), child: CircularProgressIndicator(strokeWidth: 2, valueColor: AlwaysStoppedAnimation<Color>(AppColors.onPrimary)))
+            : const Icon(Icons.camera_alt, color: AppColors.onPrimary, size: 32),
         ),
       ),
       IconButton(

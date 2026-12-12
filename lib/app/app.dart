@@ -1,4 +1,5 @@
 // lib/app/app.dart
+import '../core/theme/app_theme.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -27,10 +28,7 @@ class App extends ConsumerWidget {
       // Routing
       routerConfig: router,
       // Theme
-      theme: ThemeData(
-        colorSchemeSeed: const Color(0xFF14B8A6),
-        useMaterial3: true,
-      ),
+      theme: AppTheme.dark,
       debugShowCheckedModeBanner: false,
     );
   }

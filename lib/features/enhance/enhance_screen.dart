@@ -209,7 +209,7 @@ class _FilterRow extends StatelessWidget {
                 label: Text(
                   _labels[filter]!,
                   style: AppTextStyles.button.copyWith(
-                    color: isSelected ? Colors.white : AppColors.primary,
+                    color: isSelected ? AppColors.onPrimary : AppColors.primary,
                     fontSize: 13,
                   ),
                 ),
@@ -260,7 +260,7 @@ class _BottomBar extends StatelessWidget {
         child: ElevatedButton(
           style: ElevatedButton.styleFrom(
             backgroundColor: AppColors.primary,
-            foregroundColor: Colors.white,
+            foregroundColor: AppColors.onPrimary,
             padding: const EdgeInsets.symmetric(vertical: 16),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(12),
@@ -272,7 +272,7 @@ class _BottomBar extends StatelessWidget {
                   height: 20,
                   width: 20,
                   child: CircularProgressIndicator(
-                    color: Colors.white,
+                    color: AppColors.onPrimary,
                     strokeWidth: 2.5,
                   ),
                 )

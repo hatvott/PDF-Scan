@@ -1,5 +1,6 @@
 // lib/features/onboarding/language_select_screen.dart
 import 'package:flutter/material.dart';
+import '../../core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
@@ -47,9 +48,9 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F8FA),
+        backgroundColor: AppColors.background,
         elevation: 0,
         title: Text(l10n.selectLanguage, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 20)),
         automaticallyImplyLeading: false,
@@ -62,7 +63,7 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
               hintText: l10n.searchLanguage,
               prefixIcon: const Icon(Icons.search),
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(12)),
-              filled: true, fillColor: Colors.white,
+              filled: true, fillColor: AppColors.surface,
             ),
             onChanged: (v) => setState(() => _search = v),
           ),
@@ -78,7 +79,7 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
                 leading: Text(_languageFlags[code] ?? '🌐', style: const TextStyle(fontSize: 24)),
                 title: Text(_languageNames[code] ?? code,
                   style: TextStyle(fontWeight: isSelected ? FontWeight.w700 : FontWeight.normal)),
-                trailing: isSelected ? const Icon(Icons.check_circle, color: Color(0xFF14B8A6)) : null,
+                trailing: isSelected ? const Icon(Icons.check_circle, color: AppColors.primary) : null,
                 onTap: () => setState(() => _selected = code),
               );
             },
@@ -91,7 +92,7 @@ class _LanguageSelectScreenState extends ConsumerState<LanguageSelectScreen> {
             height: 52,
             child: FilledButton(
               style: FilledButton.styleFrom(
-                backgroundColor: const Color(0xFF14B8A6),
+                backgroundColor: AppColors.primary,
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
               ),
               onPressed: () async {

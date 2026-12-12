@@ -1,5 +1,6 @@
 ﻿// lib/features/documents/document_detail_screen.dart
 import 'dart:io';
+import '../../core/theme/app_colors.dart';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,9 +31,9 @@ class DocumentDetailScreen extends ConsumerWidget {
     }
 
     return Scaffold(
-      backgroundColor: const Color(0xFFF7F8FA),
+      backgroundColor: AppColors.background,
       appBar: AppBar(
-        backgroundColor: const Color(0xFFF7F8FA), elevation: 0,
+        backgroundColor: AppColors.background, elevation: 0,
         title: Text(doc.name, style: const TextStyle(fontWeight: FontWeight.w700),
           maxLines: 1, overflow: TextOverflow.ellipsis),
         actions: [
@@ -57,15 +58,15 @@ class DocumentDetailScreen extends ConsumerWidget {
         Container(
           margin: const EdgeInsets.fromLTRB(16, 8, 16, 8),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-          decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(12)),
+          decoration: BoxDecoration(color: AppColors.surface, borderRadius: BorderRadius.circular(12)),
           child: Row(children: [
-            const Icon(Icons.calendar_today_outlined, size: 16, color: Color(0xFF6B7280)),
+            const Icon(Icons.calendar_today_outlined, size: 16, color: AppColors.textSecondary),
             const SizedBox(width: 6),
-            Text(_formatDate(doc.createdAt), style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+            Text(_formatDate(doc.createdAt), style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
             const SizedBox(width: 16),
-            const Icon(Icons.insert_drive_file_outlined, size: 16, color: Color(0xFF6B7280)),
+            const Icon(Icons.insert_drive_file_outlined, size: 16, color: AppColors.textSecondary),
             const SizedBox(width: 6),
-            Text(l10n.batchScanPages(doc.pageCount), style: const TextStyle(fontSize: 13, color: Color(0xFF6B7280))),
+            Text(l10n.batchScanPages(doc.pageCount), style: const TextStyle(fontSize: 13, color: AppColors.textSecondary)),
           ]),
         ),
 
@@ -73,7 +74,7 @@ class DocumentDetailScreen extends ConsumerWidget {
         Expanded(
           child: doc.pdfPath != null && File(doc.pdfPath!).existsSync()
             ? _PdfPreview(pdfPath: doc.pdfPath!)
-            : const Center(child: Icon(Icons.picture_as_pdf, size: 80, color: Color(0xFF14B8A6))),
+            : const Center(child: Icon(Icons.picture_as_pdf, size: 80, color: AppColors.primary)),
         ),
 
         const SizedBox(height: 16),
@@ -148,7 +149,7 @@ class _PdfPreviewState extends State<_PdfPreview> {
   Widget build(BuildContext context) => Container(
     margin: const EdgeInsets.all(16),
     decoration: BoxDecoration(
-      color: Colors.white, borderRadius: BorderRadius.circular(12),
+      color: AppColors.surface, borderRadius: BorderRadius.circular(12),
       boxShadow: [BoxShadow(color: Colors.black.withValues(alpha: 0.08), blurRadius: 12)],
     ),
     child: ClipRRect(
@@ -157,12 +158,12 @@ class _PdfPreviewState extends State<_PdfPreview> {
         future: _firstPage,
         builder: (context, snap) {
           if (snap.connectionState != ConnectionState.done) {
-            return const Center(child: CircularProgressIndicator(color: Color(0xFF14B8A6)));
+            return const Center(child: CircularProgressIndicator(color: AppColors.primary));
           }
           final png = snap.data;
           if (png == null) {
             return const Center(
-              child: Icon(Icons.picture_as_pdf, size: 64, color: Color(0xFF14B8A6)),
+              child: Icon(Icons.picture_as_pdf, size: 64, color: AppColors.primary),
             );
           }
           return Center(

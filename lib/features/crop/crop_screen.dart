@@ -1,5 +1,6 @@
 // lib/features/crop/crop_screen.dart
 import 'dart:io';
+import '../../core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -91,7 +92,7 @@ class _CropScreenState extends ConsumerState<CropScreen> {
             onPressed: session.isProcessing ? null : _confirm,
             child: Text(
               isLastPage ? l10n.done : l10n.next,
-              style: const TextStyle(color: Color(0xFF14B8A6), fontWeight: FontWeight.w700),
+              style: const TextStyle(color: AppColors.primary, fontWeight: FontWeight.w700),
             ),
           ),
         ],
@@ -122,7 +123,7 @@ class _CropScreenState extends ConsumerState<CropScreen> {
               child: Slider(
                 value: _rotation,
                 min: -45, max: 45,
-                activeColor: const Color(0xFF14B8A6),
+                activeColor: AppColors.primary,
                 onChanged: (v) {
                   setState(() => _rotation = v);
                   ref.read(cropSessionProvider.notifier).setRotation(v);
@@ -135,7 +136,7 @@ class _CropScreenState extends ConsumerState<CropScreen> {
         if (session.isProcessing)
           const Padding(
             padding: EdgeInsets.only(bottom: 16),
-            child: CircularProgressIndicator(color: Color(0xFF14B8A6)),
+            child: CircularProgressIndicator(color: AppColors.primary),
           ),
       ]),
     );
