@@ -90,6 +90,11 @@ class SettingsScreen extends ConsumerWidget {
             title: l10n.settingsDonate,
             onTap: () => showDonateSheet(context),
           ),
+          _SettingsTile(
+            icon: Icons.apps_rounded,
+            title: l10n.settingsMoreApps,
+            onTap: () => context.push(Routes.moreApps),
+          ),
           const Divider(height: 1),
           _SectionHeader(l10n.settingsLegal),
           _SettingsTile(

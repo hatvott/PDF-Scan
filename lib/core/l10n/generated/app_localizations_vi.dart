@@ -589,4 +589,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsLaunchSection => 'Khi mở app';
+
+  @override
+  String get moreAppsTitle => 'Ứng dụng miễn phí từ VHS';
+
+  @override
+  String get moreAppsIntro =>
+      'TrayScan do VHS phát triển. Chúng tôi làm các ứng dụng miễn phí cho công việc hằng ngày. Đây là những ứng dụng khác.';
+
+  @override
+  String get moreAppsEmpty => 'Sắp có thêm ứng dụng.';
+
+  @override
+  String get moreAppsOpen => 'Mở';
+
+  @override
+  String get settingsMoreApps => 'Ứng dụng miễn phí từ VHS';
 }

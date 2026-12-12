@@ -1,0 +1,13 @@
+{
+  "currentAppId": "freepdfscanner",
+  "apps": [
+    {
+      "id": "freepdfscanner",
+      "name": "TrayScan",
+      "desc_en": "Scan documents into PDF, no watermark",
+      "desc_vi": "Quét tài liệu thành PDF, không watermark",
+      "play": "",
+      "appstore": ""
+    }
+  ]
+}

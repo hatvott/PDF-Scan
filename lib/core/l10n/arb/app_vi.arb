@@ -233,5 +233,10 @@
   "launchPrefsBatchDesc": "Quét nhiều trang liên tiếp. Ưu tiên hơn camera nếu bật cả hai.",
   "launchPrefsHint": "Bạn có thể đổi sau trong Cài đặt.",
   "launchPrefsDone": "Xong",
-  "settingsLaunchSection": "Khi mở app"
+  "settingsLaunchSection": "Khi mở app",
+  "moreAppsTitle": "Ứng dụng miễn phí từ VHS",
+  "moreAppsIntro": "TrayScan do VHS phát triển. Chúng tôi làm các ứng dụng miễn phí cho công việc hằng ngày. Đây là những ứng dụng khác.",
+  "moreAppsEmpty": "Sắp có thêm ứng dụng.",
+  "moreAppsOpen": "Mở",
+  "settingsMoreApps": "Ứng dụng miễn phí từ VHS"
 }

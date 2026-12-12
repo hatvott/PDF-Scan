@@ -15,6 +15,7 @@ import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/onboarding/language_select_screen.dart';
 import '../../features/settings/privacy_screen.dart';
 import '../../features/settings/terms_screen.dart';
+import '../../features/crosspromo/more_apps_screen.dart';
 import '../../features/scan/ai_clean_screen.dart';
 import '../../features/documents/document_detail_screen.dart';
 
@@ -36,6 +37,7 @@ abstract final class Routes {
   static const settings = '/settings';
   static const privacy = '/privacy';
   static const terms = '/terms';
+  static const moreApps = '/more-apps';
   static const documentDetail = '/document';
 }
 
@@ -139,6 +141,11 @@ GoRouter router(RouterRef ref) {
         path: Routes.privacy,
         name: 'privacy',
         builder: (context, state) => const PrivacyScreen(),
+      ),
+      GoRoute(
+        path: Routes.moreApps,
+        name: 'moreApps',
+        builder: (context, state) => const MoreAppsScreen(),
       ),
       GoRoute(
         path: Routes.terms,

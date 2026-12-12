@@ -285,5 +285,10 @@
   "launchPrefsBatchDesc": "Scan many pages in a row. Takes priority over the camera if both are on.",
   "launchPrefsHint": "You can change this later in Settings.",
   "launchPrefsDone": "Done",
-  "settingsLaunchSection": "When the app opens"
+  "settingsLaunchSection": "When the app opens",
+  "moreAppsTitle": "Free apps from VHS",
+  "moreAppsIntro": "TrayScan is made by VHS. We build free apps for everyday work. Here are the others.",
+  "moreAppsEmpty": "More apps are coming soon.",
+  "moreAppsOpen": "Open",
+  "settingsMoreApps": "Free apps from VHS"
 }

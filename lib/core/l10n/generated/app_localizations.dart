@@ -1135,6 +1135,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'When the app opens'**
   String get settingsLaunchSection;
+
+  /// No description provided for @moreAppsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Free apps from VHS'**
+  String get moreAppsTitle;
+
+  /// No description provided for @moreAppsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'TrayScan is made by VHS. We build free apps for everyday work. Here are the others.'**
+  String get moreAppsIntro;
+
+  /// No description provided for @moreAppsEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'More apps are coming soon.'**
+  String get moreAppsEmpty;
+
+  /// No description provided for @moreAppsOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get moreAppsOpen;
+
+  /// No description provided for @settingsMoreApps.
+  ///
+  /// In en, this message translates to:
+  /// **'Free apps from VHS'**
+  String get settingsMoreApps;
 }
 
 class _AppLocalizationsDelegate

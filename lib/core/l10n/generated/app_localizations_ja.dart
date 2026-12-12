@@ -580,4 +580,20 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get settingsLaunchSection => 'When the app opens';
+
+  @override
+  String get moreAppsTitle => 'Free apps from VHS';
+
+  @override
+  String get moreAppsIntro =>
+      'TrayScan is made by VHS. We build free apps for everyday work. Here are the others.';
+
+  @override
+  String get moreAppsEmpty => 'More apps are coming soon.';
+
+  @override
+  String get moreAppsOpen => 'Open';
+
+  @override
+  String get settingsMoreApps => 'Free apps from VHS';
 }
