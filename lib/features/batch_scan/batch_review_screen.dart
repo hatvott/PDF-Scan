@@ -4,6 +4,7 @@ import '../../core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
+import '../../core/image/auto_straighten.dart';
 import '../../core/pdf/split_pages.dart';
 import '../../core/router/app_router.dart';
 
@@ -17,7 +18,23 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
   late List<String> _pages;
   Set<int> _breaks = {};
 
-  @override void initState() { super.initState(); _pages = List.from(widget.pages); }
+  @override void initState() {
+    super.initState();
+    _pages = List.from(widget.pages);
+    _straightenAll();
+  }
+
+  /// Straightens pages in the background; a page replaced meanwhile by a
+  /// reorder or delete is looked up by its original path.
+  Future<void> _straightenAll() async {
+    for (final original in List<String>.from(widget.pages)) {
+      final fixed = await AutoStraighten.straightenFile(original);
+      if (!mounted) return;
+      if (fixed == original) continue;
+      final i = _pages.indexOf(original);
+      if (i >= 0) setState(() => _pages[i] = fixed);
+    }
+  }
 
   void _deletePage(int index) {
     if (_pages.length <= 1) {

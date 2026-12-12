@@ -152,9 +152,10 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 - [x] Quét lẻ đi đường lô, vào thẳng xem lại — 13/12/2026, camera_screen và scan_screen đẩy sang batchReview (bỏ crop/enhance/review; Clean do bộ quét ML Kit/VisionKit đã xử lý); analyze sạch, 59/59 test, chưa thử máy
 - [x] Xuất một chạm (mức nén mặc định trong Cài đặt, tên tự động, lưu và chia sẻ) — 13/12/2026, nút Xuất PDF ở màn xem lại chạy thẳng (export?auto=1), thêm nút 'Tùy chọn xuất' mở màn chọn mức nén; chạm sau khi chụp: 1; chưa thử máy
 ### Mục tiêu: M3 tự xoay thẳng — đạt khi: cân nghiêng ≤15° sai số ≤2°, 90° và 180° đúng trên 10 ảnh mẫu
-- [ ] auto_straighten: bake EXIF, cân nghiêng, xoay 90° (Dart, ngoài luồng giao diện) + test
+- [x] auto_straighten: bake EXIF, cân nghiêng, xoay 90° (Dart, compute) + test — 13/12/2026, lib/core/image/auto_straighten.dart; test ảnh giả lập nghiêng 3/8/-12° sai số ≤2°, nhận trang nằm ngang (chưa phân biệt chiều 90° trái/phải; chưa thử ảnh thật)
 - [ ] Xoay 180° bằng ML Kit Text Recognition
-- [ ] Nối vào luồng quét lô và quét lẻ
+- [x] Nối vào luồng quét lô và quét lẻ — 13/12/2026, màn xem lại tự cân từng trang nền sau khi vào (cả 2 luồng cùng đi qua màn này)
 ### Mục tiêu: M4 nghiệm thu — đạt khi: analyze và test qua, có báo cáo kiểm, build APK/ipa cùng M5
 - [ ] Báo cáo docs/qa/Quet_nhanh_kiem_tra_20261212.md (10 ảnh mẫu, số chạm trước/sau)
 - [ ] Build lại APK và ipa
+- [ ] Gộp nhánh song-song/par1-1213-000521 (1 commit; việc song song «Cho phép xem preview file pdf đã scan trước đó, dễ dang chia sẻ qua cac nền tảng…») vào nhánh đang làm: xem diff, chạy test, merge; xong thì git worktree remove D:\1.OSP\PDF Scan\.claude\worktrees\par1-1213-000521 và xóa nhánh
