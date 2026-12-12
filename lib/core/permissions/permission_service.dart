@@ -6,11 +6,6 @@ class PermissionService {
     return status == PermissionStatus.granted;
   }
 
-  static Future<bool> requestPhotos() async {
-    final status = await Permission.photos.request();
-    return status == PermissionStatus.granted;
-  }
-
   static Future<bool> isCameraGranted() => Permission.camera.isGranted;
 
   static Future<void> openSettings() => openAppSettings();
