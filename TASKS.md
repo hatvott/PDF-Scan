@@ -145,9 +145,9 @@ Phương án: [[PA_20261212_2328]]. Dừng ở S2 để người dùng chọn A/
 Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text Recognition cho 180°, (b) vẫn hiện xem lại với nút Xuất PDF nổi bật, (c) khay hỏi sau chọn ngôn ngữ.
 ### Mục tiêu: M1 cài đặt mở app — đạt khi: khay hỏi 1 lần, 2 công tắt lưu được, mở app nguội tự vào camera/quét lô đúng cờ, từ chối quyền không lặp
 - [x] Lớp LaunchPrefs (auto_open_camera, auto_open_batch, launch_prefs_asked) + test — 13/12/2026, lib/core/settings/launch_prefs.dart, 4 test qua
-- [ ] Khay hỏi lần đầu sau chọn ngôn ngữ + l10n en/vi
-- [ ] Công tắt trong Cài đặt
-- [ ] Nối vào màn chính: tự mở 1 lần khi mở nguội, xử lý quyền và hạn mức
+- [x] Khay hỏi lần đầu sau chọn ngôn ngữ + l10n en/vi — 13/12/2026, lib/features/settings/launch_prefs_sheet.dart; hiện khi vào màn chính lần đầu (ngay sau onboarding), l10n en+vi, ngôn ngữ khác dùng bản en
+- [x] Công tắt trong Cài đặt — 13/12/2026, mục 'Khi mở app' trong settings_screen.dart
+- [x] Nối vào màn chính: tự mở 1 lần khi mở nguội, xử lý quyền và hạn mức — 13/12/2026, HomeScreen._handleLaunch; quyền và hạn mức do scan_screen/requestScanBudget xử lý; chưa thử trên máy
 ### Mục tiêu: M2 rút ngắn luồng — đạt khi: quét lẻ và lô đều đến màn xem lại, một nút xuất mặc định, đếm chạm ≤3
 - [ ] Quét lẻ đi đường lô, Clean mặc định, vào thẳng xem lại
 - [ ] Xuất một chạm (Cân bằng, tên tự động, lưu và chia sẻ), giữ lối chỉnh từng trang

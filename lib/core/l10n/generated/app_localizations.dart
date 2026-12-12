@@ -1081,6 +1081,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device.'**
   String get paywallIntro;
+
+  /// No description provided for @launchPrefsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Start scanning as soon as the app opens?'**
+  String get launchPrefsTitle;
+
+  /// No description provided for @launchPrefsCameraTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the camera when the app starts'**
+  String get launchPrefsCameraTitle;
+
+  /// No description provided for @launchPrefsCameraDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Go straight to the camera, skipping the home screen.'**
+  String get launchPrefsCameraDesc;
+
+  /// No description provided for @launchPrefsBatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Open batch scan when the app starts'**
+  String get launchPrefsBatchTitle;
+
+  /// No description provided for @launchPrefsBatchDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan many pages in a row. Takes priority over the camera if both are on.'**
+  String get launchPrefsBatchDesc;
+
+  /// No description provided for @launchPrefsHint.
+  ///
+  /// In en, this message translates to:
+  /// **'You can change this later in Settings.'**
+  String get launchPrefsHint;
+
+  /// No description provided for @launchPrefsDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get launchPrefsDone;
+
+  /// No description provided for @settingsLaunchSection.
+  ///
+  /// In en, this message translates to:
+  /// **'When the app opens'**
+  String get settingsLaunchSection;
 }
 
 class _AppLocalizationsDelegate

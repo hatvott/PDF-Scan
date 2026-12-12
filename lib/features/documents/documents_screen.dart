@@ -6,16 +6,51 @@ import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
+import '../../core/settings/launch_prefs.dart';
 import '../premium/scan_gate.dart';
+import '../settings/launch_prefs_sheet.dart';
 import '../scan/document_detector.dart';
 import 'documents_provider.dart';
 import 'widgets/document_card.dart';
 
-class HomeScreen extends ConsumerWidget {
+class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<HomeScreen> createState() => _HomeScreenState();
+}
+
+class _HomeScreenState extends ConsumerState<HomeScreen> {
+  // Chỉ tự mở 1 lần mỗi lần mở app nguội (biến tĩnh sống theo tiến trình),
+  // không mở lại khi quay từ nền hay khi về màn chính.
+  static bool _launchHandled = false;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) => _handleLaunch());
+  }
+
+  Future<void> _handleLaunch() async {
+    if (_launchHandled || !mounted) return;
+    _launchHandled = true;
+    final prefs = ref.read(launchPrefsProvider);
+    if (!prefs.asked) {
+      await showLaunchPrefsSheet(context, ref);
+      return;
+    }
+    switch (prefs.target) {
+      case LaunchTarget.camera:
+        context.push(Routes.scan);
+      case LaunchTarget.batch:
+        await startBatchScan(context, ref);
+      case LaunchTarget.none:
+        break;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
     final docsAsync = ref.watch(documentsProvider);
     final docs = docsAsync.value ?? [];
 
@@ -59,29 +94,29 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _ActionGrid extends ConsumerWidget {
-  // Guards against a double tap opening the scanner twice.
-  static bool _scanning = false;
+bool _batchScanning = false; // chặn bấm đúp mở bộ quét 2 lần
 
-  Future<void> _startBatch(BuildContext context, WidgetRef ref) async {
-    if (_scanning) return;
-    final budget = requestScanBudget(context, ref);
-    if (budget == 0) return;
-    _scanning = true;
-    final messenger = ScaffoldMessenger.of(context);
-    final failed = AppLocalizations.of(context).scanFailed;
-    try {
-      final pages = await DocumentDetector.scanBatch(pageLimit: budget);
-      if (pages.isNotEmpty && context.mounted) {
-        context.push(Routes.batchReview, extra: pages);
-      }
-    } catch (_) {
-      messenger.showSnackBar(SnackBar(content: Text(failed)));
-    } finally {
-      _scanning = false;
+Future<void> startBatchScan(BuildContext context, WidgetRef ref) async {
+  if (_batchScanning) return;
+  final budget = requestScanBudget(context, ref);
+  if (budget == 0) return;
+  _batchScanning = true;
+  final messenger = ScaffoldMessenger.of(context);
+  final failed = AppLocalizations.of(context).scanFailed;
+  try {
+    final pages = await DocumentDetector.scanBatch(pageLimit: budget);
+    if (pages.isNotEmpty && context.mounted) {
+      context.push(Routes.batchReview, extra: pages);
     }
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(failed)));
+  } finally {
+    _batchScanning = false;
   }
+}
 
+
+class _ActionGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final rc = ref.watch(remoteConfigProvider);
@@ -91,7 +126,7 @@ class _ActionGrid extends ConsumerWidget {
         color: AppColors.primary, onTap: () => context.push(Routes.scan)),
       if (rc.enableBatchScan)
         _ActionCard(label: l10n.scanBatch, icon: Icons.burst_mode_rounded,
-          color: AppColors.brand, onTap: () => _startBatch(context, ref)),
+          color: AppColors.brand, onTap: () => startBatchScan(context, ref)),
       _ActionCard(label: 'Gallery', icon: Icons.folder_rounded,
         color: AppColors.brand, onTap: () {
           ScaffoldMessenger.of(context).showSnackBar(

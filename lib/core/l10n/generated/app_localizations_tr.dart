@@ -554,4 +554,30 @@ class AppLocalizationsTr extends AppLocalizations {
   @override
   String get paywallIntro =>
       'The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device.';
+
+  @override
+  String get launchPrefsTitle => 'Start scanning as soon as the app opens?';
+
+  @override
+  String get launchPrefsCameraTitle => 'Open the camera when the app starts';
+
+  @override
+  String get launchPrefsCameraDesc =>
+      'Go straight to the camera, skipping the home screen.';
+
+  @override
+  String get launchPrefsBatchTitle => 'Open batch scan when the app starts';
+
+  @override
+  String get launchPrefsBatchDesc =>
+      'Scan many pages in a row. Takes priority over the camera if both are on.';
+
+  @override
+  String get launchPrefsHint => 'You can change this later in Settings.';
+
+  @override
+  String get launchPrefsDone => 'Done';
+
+  @override
+  String get settingsLaunchSection => 'When the app opens';
 }

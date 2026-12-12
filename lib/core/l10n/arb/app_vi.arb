@@ -224,5 +224,13 @@
   "donateThanks": "Cảm ơn bạn đã ủng hộ!",
   "donateUnavailable": "Hiện chưa ủng hộ được. Vui lòng thử lại sau.",
   "settingsDonate": "Tặng tác giả",
-  "paywallIntro": "Tính năng cơ bản vẫn miễn phí: quét lô, tách file, nén, không watermark. Gói nâng cao thêm công cụ AI chạy trên máy bạn."
+  "paywallIntro": "Tính năng cơ bản vẫn miễn phí: quét lô, tách file, nén, không watermark. Gói nâng cao thêm công cụ AI chạy trên máy bạn.",
+  "launchPrefsTitle": "Mở app là quét ngay?",
+  "launchPrefsCameraTitle": "Tự mở camera khi mở app",
+  "launchPrefsCameraDesc": "Vào thẳng camera, bỏ qua màn chính.",
+  "launchPrefsBatchTitle": "Tự mở quét lô khi mở app",
+  "launchPrefsBatchDesc": "Quét nhiều trang liên tiếp. Ưu tiên hơn camera nếu bật cả hai.",
+  "launchPrefsHint": "Bạn có thể đổi sau trong Cài đặt.",
+  "launchPrefsDone": "Xong",
+  "settingsLaunchSection": "Khi mở app"
 }

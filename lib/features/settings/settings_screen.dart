@@ -8,6 +8,7 @@ import '../../core/config/legal_config.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
+import '../../core/settings/launch_prefs.dart';
 import '../../core/storage/models/app_settings.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
@@ -62,6 +63,10 @@ class SettingsScreen extends ConsumerWidget {
               ),
             );
           }),
+
+          const Divider(height: 1),
+          _SectionHeader(l10n.settingsLaunchSection),
+          const _LaunchSwitches(),
 
           if (ref.watch(paywallEnabledProvider)) ...[
             const Divider(height: 1),
@@ -173,5 +178,41 @@ class _SettingsTile extends StatelessWidget {
       trailing: const Icon(Icons.chevron_right, color: AppColors.textSecondary),
       onTap: onTap,
     );
+  }
+}
+
+class _LaunchSwitches extends ConsumerStatefulWidget {
+  const _LaunchSwitches();
+  @override
+  ConsumerState<_LaunchSwitches> createState() => _LaunchSwitchesState();
+}
+
+class _LaunchSwitchesState extends ConsumerState<_LaunchSwitches> {
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final p = ref.read(launchPrefsProvider);
+    return Column(children: [
+      SwitchListTile(
+        secondary: const Icon(Icons.camera_alt_outlined),
+        title: Text(l10n.launchPrefsCameraTitle),
+        subtitle: Text(l10n.launchPrefsCameraDesc),
+        value: p.autoCamera,
+        onChanged: (v) async {
+          await p.setAutoCamera(v);
+          setState(() {});
+        },
+      ),
+      SwitchListTile(
+        secondary: const Icon(Icons.burst_mode_outlined),
+        title: Text(l10n.launchPrefsBatchTitle),
+        subtitle: Text(l10n.launchPrefsBatchDesc),
+        value: p.autoBatch,
+        onChanged: (v) async {
+          await p.setAutoBatch(v);
+          setState(() {});
+        },
+      ),
+    ]);
   }
 }

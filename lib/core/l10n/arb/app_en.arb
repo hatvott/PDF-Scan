@@ -276,5 +276,13 @@
   "donateThanks": "Thank you for your support!",
   "donateUnavailable": "Support is not available right now. Please try again later.",
   "settingsDonate": "Tip the author",
-  "paywallIntro": "The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device."
+  "paywallIntro": "The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device.",
+  "launchPrefsTitle": "Start scanning as soon as the app opens?",
+  "launchPrefsCameraTitle": "Open the camera when the app starts",
+  "launchPrefsCameraDesc": "Go straight to the camera, skipping the home screen.",
+  "launchPrefsBatchTitle": "Open batch scan when the app starts",
+  "launchPrefsBatchDesc": "Scan many pages in a row. Takes priority over the camera if both are on.",
+  "launchPrefsHint": "You can change this later in Settings.",
+  "launchPrefsDone": "Done",
+  "settingsLaunchSection": "When the app opens"
 }

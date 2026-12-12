@@ -561,4 +561,29 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get paywallIntro =>
       'Tính năng cơ bản vẫn miễn phí: quét lô, tách file, nén, không watermark. Gói nâng cao thêm công cụ AI chạy trên máy bạn.';
+
+  @override
+  String get launchPrefsTitle => 'Mở app là quét ngay?';
+
+  @override
+  String get launchPrefsCameraTitle => 'Tự mở camera khi mở app';
+
+  @override
+  String get launchPrefsCameraDesc => 'Vào thẳng camera, bỏ qua màn chính.';
+
+  @override
+  String get launchPrefsBatchTitle => 'Tự mở quét lô khi mở app';
+
+  @override
+  String get launchPrefsBatchDesc =>
+      'Quét nhiều trang liên tiếp. Ưu tiên hơn camera nếu bật cả hai.';
+
+  @override
+  String get launchPrefsHint => 'Bạn có thể đổi sau trong Cài đặt.';
+
+  @override
+  String get launchPrefsDone => 'Xong';
+
+  @override
+  String get settingsLaunchSection => 'Khi mở app';
 }
