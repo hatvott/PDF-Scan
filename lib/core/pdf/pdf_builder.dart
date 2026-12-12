@@ -2,11 +2,13 @@ import 'dart:io';
 import 'dart:isolate';
 import 'dart:math';
 import 'dart:typed_data';
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:image/image.dart' as img;
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
 import 'package:path_provider/path_provider.dart';
 import 'package:path/path.dart' as p;
+import '../ocr/ocr_service.dart';
 import '../utils/filename_generator.dart';
 
 enum CompressionPreset {
@@ -105,8 +107,12 @@ abstract final class PdfBuilder {
   static Future<Uint8List> buildBytes({
     required List<String> imagePaths,
     required CompressionPreset preset,
+    List<OcrPage?>? ocr,
   }) async {
     final doc = pw.Document(compress: true);
+    final font = (ocr != null && ocr.any((o) => o != null && !o.isEmpty))
+        ? await _textFont()
+        : null;
     final cap = preset.maxBytes;
     var remaining = cap == null ? 0 : cap - _fileOverhead;
 
@@ -123,27 +129,68 @@ abstract final class PdfBuilder {
       // No dpi: with one, the pdf package resamples and stores raw pixels
       // instead of embedding the JPEG, which inflates the file many times.
       final memImage = pw.MemoryImage(bytes);
+      final page = (ocr != null && i < ocr.length) ? ocr[i] : null;
       doc.addPage(
         pw.Page(
           pageFormat: PdfPageFormat.a4,
-          build: (pw.Context context) => pw.Center(
-            child: pw.Image(memImage, fit: pw.BoxFit.contain),
-          ),
+          build: (pw.Context context) => pw.Stack(children: [
+            pw.Center(child: pw.Image(memImage, fit: pw.BoxFit.contain)),
+            if (page != null && font != null)
+              ..._textLayer(page, font, PdfPageFormat.a4),
+          ]),
         ),
       );
     }
     return doc.save();
   }
 
+  static pw.Font? _font;
+
+  // Roboto covers Vietnamese; the built-in PDF fonts do not.
+  static Future<pw.Font> _textFont() async => _font ??= pw.Font.ttf(
+      await rootBundle.load('assets/fonts/Roboto-Regular.ttf'));
+
+  /// Invisible text placed over each recognized line, so the PDF can be
+  /// searched and copied. [page] is laid over an image drawn with
+  /// BoxFit.contain, centered on [format].
+  static List<pw.Widget> _textLayer(
+      OcrPage page, pw.Font font, PdfPageFormat format) {
+    final scale = min(format.width / page.width, format.height / page.height);
+    final dx = (format.width - page.width * scale) / 2;
+    final dy = (format.height - page.height * scale) / 2;
+    return [
+      for (final l in page.lines)
+        if (l.text.trim().isNotEmpty && l.box.height > 0)
+          pw.Positioned(
+            left: dx + l.box.left * scale,
+            top: dy + l.box.top * scale,
+            child: pw.Text(
+              l.text,
+              softWrap: false,
+              style: pw.TextStyle(
+                font: font,
+                fontSize: max(l.box.height * scale * 0.85, 1),
+                renderingMode: PdfTextRenderingMode.invisible,
+              ),
+            ),
+          ),
+    ];
+  }
+
   /// Builds a PDF from [imagePaths], saves it to the app documents directory,
   /// and returns the saved file path. Never overwrites an existing file.
+  /// [fileName] (with `.pdf`) replaces the default `Scan_date` name.
   static Future<String> build({
     required List<String> imagePaths,
     required CompressionPreset preset,
+    List<OcrPage?>? ocr,
+    String? fileName,
   }) async {
-    final bytes = await buildBytes(imagePaths: imagePaths, preset: preset);
+    final bytes = await buildBytes(
+        imagePaths: imagePaths, preset: preset, ocr: ocr);
     final docsDir = await getApplicationDocumentsDirectory();
-    final outPath = freePath(docsDir.path, FilenameGenerator.forScan());
+    final outPath =
+        freePath(docsDir.path, fileName ?? FilenameGenerator.forScan());
     await File(outPath).writeAsBytes(bytes);
     return outPath;
   }

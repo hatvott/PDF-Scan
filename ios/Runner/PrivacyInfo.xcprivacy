@@ -6,8 +6,9 @@
 		Inferred from pubspec.yaml (12/12/2026), not from Apple's tooling. Re-check
 		with Xcode "Generate Privacy Report" on an archive before submitting.
 		Phase 1 SDKs that send data: firebase_crashlytics, firebase_remote_config.
-		purchases_flutter (RevenueCat) is not started until paywallEnabled is true;
-		add Purchase History here at the same time as that flag.
+		purchases_flutter (RevenueCat): Purchase History + Device ID (anonymous app
+		user id), not linked, no tracking (13/12/2026).
+		google_mlkit_text_recognition runs on-device, collects nothing.
 		Scan images and PDFs never leave the device except via the user's Share,
 		so Photos / User Content are not declared.
 		TODO(legal): confirm whether Remote Config country/time zone counts as
@@ -46,6 +47,18 @@
 		<dict>
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeDeviceID</string>
+			<key>NSPrivacyCollectedDataTypeLinked</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypeTracking</key>
+			<false/>
+			<key>NSPrivacyCollectedDataTypePurposes</key>
+			<array>
+				<string>NSPrivacyCollectedDataTypePurposeAppFunctionality</string>
+			</array>
+		</dict>
+		<dict>
+			<key>NSPrivacyCollectedDataType</key>
+			<string>NSPrivacyCollectedDataTypePurchaseHistory</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>

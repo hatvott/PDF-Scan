@@ -1201,6 +1201,90 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'TrayScan: free PDF scanner by VHS, no watermark.'**
   String get communityShareText;
+
+  /// No description provided for @exportAdvancedSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced (runs on your device)'**
+  String get exportAdvancedSection;
+
+  /// No description provided for @optSearchable.
+  ///
+  /// In en, this message translates to:
+  /// **'Searchable PDF'**
+  String get optSearchable;
+
+  /// No description provided for @optSearchableDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Reads the text on each page so you can search and copy it.'**
+  String get optSearchableDesc;
+
+  /// No description provided for @optAutoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name file from its text'**
+  String get optAutoName;
+
+  /// No description provided for @optAutoNameDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Uses the first readable line as the file name.'**
+  String get optAutoNameDesc;
+
+  /// No description provided for @optAiClean.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Clean'**
+  String get optAiClean;
+
+  /// No description provided for @optAiCleanDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Whitens the background and sharpens contrast on every page.'**
+  String get optAiCleanDesc;
+
+  /// No description provided for @premiumLockedBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Advanced'**
+  String get premiumLockedBadge;
+
+  /// No description provided for @paywallFeatureSearchable.
+  ///
+  /// In en, this message translates to:
+  /// **'Searchable PDF (text recognition on device)'**
+  String get paywallFeatureSearchable;
+
+  /// No description provided for @paywallFeatureAutoName.
+  ///
+  /// In en, this message translates to:
+  /// **'Automatic file names from the text'**
+  String get paywallFeatureAutoName;
+
+  /// No description provided for @paywallFeatureAiClean.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Clean for every page'**
+  String get paywallFeatureAiClean;
+
+  /// No description provided for @paywallManage.
+  ///
+  /// In en, this message translates to:
+  /// **'Manage or cancel subscription'**
+  String get paywallManage;
+
+  /// No description provided for @paywallTrialNote.
+  ///
+  /// In en, this message translates to:
+  /// **'7-day free trial, then yearly. Cancel any time in your store account.'**
+  String get paywallTrialNote;
+
+  /// No description provided for @settingsSupportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Support the author'**
+  String get settingsSupportTitle;
 }
 
 class _AppLocalizationsDelegate
