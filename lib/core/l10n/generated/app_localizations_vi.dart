@@ -196,6 +196,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get paywallPrivacy => 'Chính sách bảo mật';
 
   @override
+  String get paywallTermsLink => 'Điều khoản sử dụng';
+
+  @override
   String get settingsPrivacyPolicy => 'Chính sách bảo mật';
 
   @override
@@ -426,7 +429,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacySec5Body =>
-      'Google (Firebase Crashlytics và Remote Config) xử lý các dữ liệu kỹ thuật nêu trên thay mặt chúng tôi. Máy chủ của Google có thể ở ngoài Việt Nam. Chúng tôi không dùng mạng quảng cáo và không chia sẻ dữ liệu cho bên thứ ba để quảng cáo.';
+      'Google (Firebase Crashlytics và Remote Config) và RevenueCat (quản lý ủng hộ và thuê bao, nhận mã người dùng ẩn danh và trạng thái mua, không nhận tên hay thông tin thanh toán của bạn) xử lý dữ liệu thay mặt chúng tôi; Apple và Google xử lý thanh toán với tư cách bên độc lập. Máy chủ của Google có thể ở ngoài Việt Nam. Chúng tôi không dùng mạng quảng cáo và không chia sẻ dữ liệu cho bên thứ ba để quảng cáo.';
 
   @override
   String get privacySec6Title => 'Miễn phí, ủng hộ và gói nâng cao';
@@ -485,7 +488,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get termsSec1Body =>
-      'Free PDF Scanner quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Tính năng cơ bản miễn phí. Bạn có thể ủng hộ tự nguyện, không mở khóa gì thêm. Sau này có thể thêm gói nâng cao (thuê bao năm, dùng thử 7 ngày), sẽ báo trước trong ứng dụng.';
+      'Free PDF Scanner quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Tính năng cơ bản miễn phí. Bạn có thể ủng hộ tự nguyện (2, 5, 10 hoặc 20 USD); đây là khoản tặng tác giả, không phải quyên góp từ thiện, không mở khóa gì thêm và không hoàn lại trừ khi quy định của App Store hoặc Google Play cho phép. Sau này có thể thêm gói nâng cao (20 USD/năm, dùng thử 7 ngày). Nếu có, gói tự động gia hạn mỗi năm trừ khi bạn hủy ít nhất 24 giờ trước khi kỳ kết thúc, trong phần quản lý thuê bao của App Store hoặc Google Play; hoàn tiền theo chính sách của cửa hàng. Chúng tôi sẽ báo trước trong ứng dụng khi bắt đầu.';
 
   @override
   String get termsSec2Title => 'Tài liệu của bạn';

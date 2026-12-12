@@ -95,6 +95,12 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 child: Text(l10n.paywallPrivacy),
               ),
             ),
+            Center(
+              child: TextButton(
+                onPressed: () => context.push(Routes.terms),
+                child: Text(l10n.paywallTermsLink),
+              ),
+            ),
           ],
         ),
       ),

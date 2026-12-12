@@ -196,6 +196,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get paywallPrivacy => 'Privacy policy';
 
   @override
+  String get paywallTermsLink => 'Terms of use';
+
+  @override
   String get settingsPrivacyPolicy => 'Privacy Policy';
 
   @override
@@ -419,7 +422,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get privacySec5Body =>
-      'Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with third parties for advertising.';
+      'Google (Firebase Crashlytics and Remote Config) and RevenueCat (which manages tips and subscriptions and receives an anonymous user ID plus purchase status, not your name or payment details) process data on our behalf; Apple and Google process payments as independent parties. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with third parties for advertising.';
 
   @override
   String get privacySec6Title => 'Free to use, tips and the advanced plan';
@@ -478,7 +481,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get termsSec1Body =>
-      'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip, which unlocks nothing. An advanced plan (yearly, with a 7-day free trial) may be added later, with notice in the app.';
+      'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip (2, 5, 10 or 20 USD); it is a voluntary gift to the author, not a charity donation, unlocks nothing, and is non-refundable except as the App Store or Google Play rules provide. An advanced plan (20 USD per year, 7-day free trial) may be added later. If offered, it renews automatically each year unless you cancel at least 24 hours before the period ends in your App Store or Google Play subscription settings; refunds follow the store\'s policy. We will notify you in the app before it starts.';
 
   @override
   String get termsSec2Title => 'Your documents';
