@@ -161,7 +161,7 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 - [ ] Kiểm 10 ảnh chụp thật và đo thời gian trên máy (chờ: cắm điện thoại Android hoặc gửi 10 ảnh chụp tài liệu nghiêng/ngang/ngược; gợi ý: gửi ảnh qua Telegram)
 - [x] Gộp nhánh song-song/par1-1213-000521 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
 - [x] Gộp nhánh song-song/par1-1213-003529 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
-- [ ] Gộp nhánh song-song/par1-1213-004236 (1 commit; việc song song «Triển khai nốt đầy đủ các tính năng nhớ là có phân ra tính năng premium nhé, cũn…») vào nhánh đang làm: xem diff, chạy test, merge; xong thì git worktree remove D:\1.OSP\PDF Scan\.claude\worktrees\par1-1213-004236 và xóa nhánh
+- [x] Gộp nhánh song-song/par1-1213-004236 — 13/12/2026, merge (xung đột arb/pubspec đã giải, giữ cả hai bên), analyze sạch, 77/77 test, đã xóa worktree và nhánh; còn nhánh par1-1213-013403 chưa gộp
 
 ## Kế hoạch: Đồng bộ chủ thể VHS, giới thiệu chéo app và cộng đồng (duyệt 13/12/2026)
 Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. Tên pháp nhân đầy đủ, danh sách app khác, link cộng đồng chưa có: dùng cờ ẩn và để chờ.
