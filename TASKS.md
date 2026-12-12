@@ -92,7 +92,7 @@ Phương án: [[PA_20261212_1931]]. Giả định theo gợi ý: ủng hộ qua 
 - Ghi chú 12/12/2026: M1–M3 và văn bản xong, analyze sạch, 50/50 test; mua ủng hộ dùng RevenueCat, chưa thử thật (chưa có khóa/sản phẩm); test widget cho DonateSheet chưa viết (bước phát sinh bên dưới)
 - [x] Test widget cho DonateCard/DonateSheet (en+vi, 4 nút mức) — 12/12/2026, 53/53 test
 - [x] (12/12/2026: analyze sạch, 52/52 test; chưa commit) Theo PHAP_LY_UNGHO: cập nhật Chính sách bảo mật (RevenueCat, Apple/Google là bên xử lý, ID ẩn danh) và Điều khoản (tip, hoàn tiền, gia hạn); thêm liên kết Điều khoản + Chính sách ở màn thuê bao; sửa bản dự thảo docs/legal còn chữ "thẻ nhà tài trợ"
-- [ ] Nhãn App Privacy/Data Safety khai Purchases và ID ẩn danh (RevenueCat) (chờ: cần tạo trên App Store Connect/Play Console; gợi ý: soạn sẵn bảng khai trong docs/legal)
+- [x] Soạn sẵn bảng khai App Privacy/Data Safety — 13/12/2026, docs/legal/Khai_bao_App_Privacy_Data_Safety_DU_THAO_20261213.md (dự thảo; nhập vào cửa hàng khi có tài khoản)
 - [ ] Luật sư xác nhận Luật 19/2023, NĐ 55/2024 về tự gia hạn trước khi bật paywallEnabled (chờ: bạn chọn luật sư; gợi ý: nhờ pháp chế OSP)
 
 ## Đối chiếu mục tiêu cuối (12/12/2026)
