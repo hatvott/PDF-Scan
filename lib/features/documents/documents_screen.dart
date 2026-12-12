@@ -84,7 +84,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ...docs.map((doc) => DocumentCard(document: doc)),
       ]),
       floatingActionButton: FloatingActionButton.extended(
-        onPressed: () => context.push(Routes.scan),
+        // Nút quét chính mặc định là quét lô; tắt cờ enableBatchScan thì quay về quét đơn.
+        onPressed: () => ref.read(remoteConfigProvider).enableBatchScan
+            ? startBatchScan(context, ref)
+            : context.push(Routes.scan),
         backgroundColor: AppColors.primary,
         foregroundColor: AppColors.onPrimary,
         icon: const Icon(Icons.document_scanner_rounded),
