@@ -5,7 +5,6 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import '../core/config/app_flags.dart';
 import '../core/config/remote_config_service.dart';
 import '../core/iap/purchase_service.dart';
 import '../core/providers/core_providers.dart';

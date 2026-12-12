@@ -60,3 +60,4 @@ app.*.map.json
 docs/qa/ui*.xml
 docs/qa/screen_*.xml
 docs/qa/screenshots/*.xml
+.ast-graph/
