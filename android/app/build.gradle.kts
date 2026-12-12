@@ -1,8 +1,17 @@
+import java.util.Properties
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
     id("dev.flutter.flutter-gradle-plugin")
 }
+
+// Ký bản release: đọc android/key.properties (storeFile, storePassword, keyAlias, keyPassword).
+// Thiếu file thì rơi về khóa debug để vẫn build được (bản này KHÔNG đưa lên Play).
+val keystoreProps = Properties()
+val keystorePropsFile = rootProject.file("key.properties")
+val hasReleaseKey = keystorePropsFile.exists()
+if (hasReleaseKey) keystorePropsFile.inputStream().use { keystoreProps.load(it) }
 
 android {
     namespace = "com.vhs.freepdfscanner"
@@ -25,11 +34,20 @@ android {
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        if (hasReleaseKey) {
+            create("release") {
+                storeFile = rootProject.file(keystoreProps.getProperty("storeFile"))
+                storePassword = keystoreProps.getProperty("storePassword")
+                keyAlias = keystoreProps.getProperty("keyAlias")
+                keyPassword = keystoreProps.getProperty("keyPassword")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasReleaseKey) signingConfigs.getByName("release") else signingConfigs.getByName("debug")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }

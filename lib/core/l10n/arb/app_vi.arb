@@ -233,5 +233,19 @@
   "launchPrefsBatchDesc": "Quét nhiều trang liên tiếp. Ưu tiên hơn camera nếu bật cả hai.",
   "launchPrefsHint": "Bạn có thể đổi sau trong Cài đặt.",
   "launchPrefsDone": "Xong",
-  "settingsLaunchSection": "Khi mở app"
+  "settingsLaunchSection": "Khi mở app",
+  "exportAdvancedSection": "Nâng cao (chạy ngay trên máy)",
+  "optSearchable": "PDF tìm kiếm được",
+  "optSearchableDesc": "Đọc chữ trên từng trang để tìm và sao chép.",
+  "optAutoName": "Đặt tên file theo nội dung",
+  "optAutoNameDesc": "Lấy dòng chữ đọc được đầu tiên làm tên file.",
+  "optAiClean": "AI Làm sạch",
+  "optAiCleanDesc": "Làm trắng nền và tăng tương phản cho mọi trang.",
+  "premiumLockedBadge": "Nâng cao",
+  "paywallFeatureSearchable": "PDF tìm kiếm được (nhận dạng chữ trên máy)",
+  "paywallFeatureAutoName": "Tự đặt tên file theo nội dung",
+  "paywallFeatureAiClean": "AI Làm sạch mọi trang",
+  "paywallManage": "Quản lý hoặc hủy thuê bao",
+  "paywallTrialNote": "Dùng thử miễn phí 7 ngày, sau đó tính theo năm. Hủy bất kỳ lúc nào trong tài khoản cửa hàng.",
+  "settingsSupportTitle": "Ủng hộ tác giả"
 }

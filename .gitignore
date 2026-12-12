@@ -61,3 +61,9 @@ docs/qa/ui*.xml
 docs/qa/screen_*.xml
 docs/qa/screenshots/*.xml
 .ast-graph/
+
+# Khóa ký Android (không đưa lên git)
+key.properties
+**/key.properties
+*.jks
+*.keystore

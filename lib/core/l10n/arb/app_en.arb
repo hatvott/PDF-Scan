@@ -285,5 +285,19 @@
   "launchPrefsBatchDesc": "Scan many pages in a row. Takes priority over the camera if both are on.",
   "launchPrefsHint": "You can change this later in Settings.",
   "launchPrefsDone": "Done",
-  "settingsLaunchSection": "When the app opens"
+  "settingsLaunchSection": "When the app opens",
+  "exportAdvancedSection": "Advanced (runs on your device)",
+  "optSearchable": "Searchable PDF",
+  "optSearchableDesc": "Reads the text on each page so you can search and copy it.",
+  "optAutoName": "Name file from its text",
+  "optAutoNameDesc": "Uses the first readable line as the file name.",
+  "optAiClean": "AI Clean",
+  "optAiCleanDesc": "Whitens the background and sharpens contrast on every page.",
+  "premiumLockedBadge": "Advanced",
+  "paywallFeatureSearchable": "Searchable PDF (text recognition on device)",
+  "paywallFeatureAutoName": "Automatic file names from the text",
+  "paywallFeatureAiClean": "AI Clean for every page",
+  "paywallManage": "Manage or cancel subscription",
+  "paywallTrialNote": "7-day free trial, then yearly. Cancel any time in your store account.",
+  "settingsSupportTitle": "Support the author"
 }

@@ -589,4 +589,49 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsLaunchSection => 'Khi mở app';
+
+  @override
+  String get exportAdvancedSection => 'Nâng cao (chạy ngay trên máy)';
+
+  @override
+  String get optSearchable => 'PDF tìm kiếm được';
+
+  @override
+  String get optSearchableDesc => 'Đọc chữ trên từng trang để tìm và sao chép.';
+
+  @override
+  String get optAutoName => 'Đặt tên file theo nội dung';
+
+  @override
+  String get optAutoNameDesc => 'Lấy dòng chữ đọc được đầu tiên làm tên file.';
+
+  @override
+  String get optAiClean => 'AI Làm sạch';
+
+  @override
+  String get optAiCleanDesc =>
+      'Làm trắng nền và tăng tương phản cho mọi trang.';
+
+  @override
+  String get premiumLockedBadge => 'Nâng cao';
+
+  @override
+  String get paywallFeatureSearchable =>
+      'PDF tìm kiếm được (nhận dạng chữ trên máy)';
+
+  @override
+  String get paywallFeatureAutoName => 'Tự đặt tên file theo nội dung';
+
+  @override
+  String get paywallFeatureAiClean => 'AI Làm sạch mọi trang';
+
+  @override
+  String get paywallManage => 'Quản lý hoặc hủy thuê bao';
+
+  @override
+  String get paywallTrialNote =>
+      'Dùng thử miễn phí 7 ngày, sau đó tính theo năm. Hủy bất kỳ lúc nào trong tài khoản cửa hàng.';
+
+  @override
+  String get settingsSupportTitle => 'Ủng hộ tác giả';
 }

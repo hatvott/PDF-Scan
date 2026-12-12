@@ -2,7 +2,10 @@ import 'dart:io';
 
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import 'package:path/path.dart' as p;
+import '../../core/ocr/ocr_service.dart';
 import '../../core/pdf/pdf_builder.dart';
+import '../../core/premium/premium_feature.dart';
+import '../../core/services/enhance_service.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/storage/models/scanned_document.dart';
 import '../documents/documents_provider.dart';
@@ -23,6 +26,9 @@ class ExportState {
     this.pdfPaths = const [],
     this.overLimit = false,
     this.errorMessage,
+    this.searchable = false,
+    this.autoName = false,
+    this.aiClean = false,
   });
 
   /// One list of page images per PDF file to produce.
@@ -35,12 +41,20 @@ class ExportState {
   final bool overLimit;
   final String? errorMessage;
 
+  /// Advanced options (see [PremiumFeature]); all off by default.
+  final bool searchable;
+  final bool autoName;
+  final bool aiClean;
+
   ExportState copyWith({
     CompressionPreset? preset,
     ExportStatus? status,
     List<String>? pdfPaths,
     bool? overLimit,
     String? errorMessage,
+    bool? searchable,
+    bool? autoName,
+    bool? aiClean,
   }) {
     return ExportState(
       groups: groups,
@@ -49,6 +63,9 @@ class ExportState {
       pdfPaths: pdfPaths ?? this.pdfPaths,
       overLimit: overLimit ?? this.overLimit,
       errorMessage: errorMessage ?? this.errorMessage,
+      searchable: searchable ?? this.searchable,
+      autoName: autoName ?? this.autoName,
+      aiClean: aiClean ?? this.aiClean,
     );
   }
 }
@@ -86,18 +103,53 @@ class ExportSession extends _$ExportSession {
     state = state.copyWith(preset: preset);
   }
 
+  void setOption({bool? searchable, bool? autoName, bool? aiClean}) {
+    state = state.copyWith(
+        searchable: searchable, autoName: autoName, aiClean: aiClean);
+  }
+
+  /// Copies of [pages] cleaned with the auto filter ("AI Clean").
+  Future<List<String>> _clean(List<String> pages) async {
+    final service = EnhanceService();
+    final out = <String>[];
+    for (final path in pages) {
+      final bytes = await File(path).readAsBytes();
+      final cleaned = await service.apply(bytes, EnhanceFilter.auto);
+      final dot = path.lastIndexOf('.');
+      final target = '${dot < 0 ? path : path.substring(0, dot)}_clean.jpg';
+      await File(target).writeAsBytes(cleaned);
+      out.add(target);
+    }
+    return out;
+  }
+
   /// Builds one PDF per group and returns the saved paths, or null on error.
   Future<List<String>?> buildPdfs() async {
     // Prevent re-export if already done in this session.
     if (state.status == ExportStatus.done) return state.pdfPaths;
     state = state.copyWith(status: ExportStatus.building);
     final built = <String>[];
+    // Locked options are dropped here too, not only hidden in the UI.
+    final access = ref.read(premiumAccessProvider);
+    final clean = state.aiClean && access.canUse(PremiumFeature.aiClean);
+    final searchable =
+        state.searchable && access.canUse(PremiumFeature.searchablePdf);
+    final autoName = state.autoName && access.canUse(PremiumFeature.autoName);
     try {
       var overLimit = false;
-      for (final pages in state.groups) {
+      for (final group in state.groups) {
+        final pages = clean ? await _clean(group) : group;
+        List<OcrPage?>? ocr;
+        if (searchable || autoName) {
+          final service = OcrService();
+          ocr = [for (final page in pages) await service.recognize(page)];
+        }
+        final name = autoName ? suggestFileName(ocr?.first, DateTime.now()) : null;
         final path = await PdfBuilder.build(
           imagePaths: pages,
           preset: state.preset,
+          ocr: searchable ? ocr : null,
+          fileName: name == null ? null : '$name.pdf',
         );
         built.add(path);
       }

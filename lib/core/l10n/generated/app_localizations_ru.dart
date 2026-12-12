@@ -582,4 +582,51 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get settingsLaunchSection => 'When the app opens';
+
+  @override
+  String get exportAdvancedSection => 'Advanced (runs on your device)';
+
+  @override
+  String get optSearchable => 'Searchable PDF';
+
+  @override
+  String get optSearchableDesc =>
+      'Reads the text on each page so you can search and copy it.';
+
+  @override
+  String get optAutoName => 'Name file from its text';
+
+  @override
+  String get optAutoNameDesc =>
+      'Uses the first readable line as the file name.';
+
+  @override
+  String get optAiClean => 'AI Clean';
+
+  @override
+  String get optAiCleanDesc =>
+      'Whitens the background and sharpens contrast on every page.';
+
+  @override
+  String get premiumLockedBadge => 'Advanced';
+
+  @override
+  String get paywallFeatureSearchable =>
+      'Searchable PDF (text recognition on device)';
+
+  @override
+  String get paywallFeatureAutoName => 'Automatic file names from the text';
+
+  @override
+  String get paywallFeatureAiClean => 'AI Clean for every page';
+
+  @override
+  String get paywallManage => 'Manage or cancel subscription';
+
+  @override
+  String get paywallTrialNote =>
+      '7-day free trial, then yearly. Cancel any time in your store account.';
+
+  @override
+  String get settingsSupportTitle => 'Support the author';
 }

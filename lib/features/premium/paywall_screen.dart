@@ -76,6 +76,14 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 icon: Icons.burst_mode_rounded,
                 label: l10n.paywallFeatureUnlimited),
             _FeatureRow(
+                icon: Icons.manage_search,
+                label: l10n.paywallFeatureSearchable),
+            _FeatureRow(
+                icon: Icons.drive_file_rename_outline,
+                label: l10n.paywallFeatureAutoName),
+            _FeatureRow(
+                icon: Icons.auto_fix_high, label: l10n.paywallFeatureAiClean),
+            _FeatureRow(
                 icon: Icons.verified_outlined,
                 label: l10n.paywallFeatureNoWatermark),
             _FeatureRow(
@@ -89,6 +97,15 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
                 child: Text(l10n.paywallRestore),
               ),
             ),
+            if (isPro)
+              Center(
+                child: TextButton(
+                  onPressed: () => ref
+                      .read(purchaseServiceProvider)
+                      .openManagement(),
+                  child: Text(l10n.paywallManage),
+                ),
+              ),
             Center(
               child: TextButton(
                 onPressed: () => context.push(Routes.privacy),
@@ -139,6 +156,9 @@ class _PaywallScreenState extends ConsumerState<PaywallScreen> {
             : Text(l10n.paywallSubscribe(price)),
       ),
       const SizedBox(height: 12),
+      Text(l10n.paywallTrialNote,
+          style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
+      const SizedBox(height: 8),
       Text(l10n.paywallTerms,
           style: const TextStyle(fontSize: 12, color: AppColors.textSecondary)),
     ];

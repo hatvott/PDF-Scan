@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
+import 'package:url_launcher/url_launcher.dart';
 import 'package:purchases_flutter/purchases_flutter.dart';
 
 /// Store product id of the yearly subscription (same id in App Store Connect,
@@ -82,6 +83,20 @@ class PurchaseService extends ChangeNotifier {
       final ok = _hasPro(await Purchases.restorePurchases());
       _setPro(ok);
       return ok;
+    } catch (_) {
+      return false;
+    }
+  }
+
+  /// Opens the store page where the user changes or cancels the subscription
+  /// (Apple and Google require an easy way out). Returns false when the link
+  /// is unknown, for example offline.
+  Future<bool> openManagement() async {
+    if (!configured) return false;
+    try {
+      final url = (await Purchases.getCustomerInfo()).managementURL;
+      if (url == null) return false;
+      return launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
     } catch (_) {
       return false;
     }

@@ -13,6 +13,8 @@ import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/file_size_formatter.dart';
+import '../../core/premium/premium_feature.dart';
+import '../premium/premium_gate.dart';
 import '../premium/scan_gate.dart';
 import 'export_provider.dart';
 
@@ -106,6 +108,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     final fileCount = widget.groups.length;
     final pageCount = widget.groups.fold(0, (n, g) => n + g.length);
     final l10n = AppLocalizations.of(context);
+    final access = ref.watch(premiumAccessProvider);
 
     return PopScope(
       // Leaving mid-build would hide the progress of a long batch export.
@@ -149,6 +152,46 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
                         .selectPreset(preset),
                   );
                 }),
+
+                const SizedBox(height: 24),
+
+                // Advanced options (advanced plan once the paywall is on)
+                Text(l10n.exportAdvancedSection,
+                    style: AppTextStyles.sectionTitle),
+                const SizedBox(height: 8),
+                _OptionTile(
+                  title: l10n.optSearchable,
+                  caption: l10n.optSearchableDesc,
+                  value: exportState.searchable,
+                  locked: access.isLocked(PremiumFeature.searchablePdf),
+                  lockLabel: l10n.premiumLockedBadge,
+                  onChanged: (v) {
+                    if (v && !ensurePremium(context, ref, PremiumFeature.searchablePdf)) return;
+                    ref.read(exportSessionProvider.notifier).setOption(searchable: v);
+                  },
+                ),
+                _OptionTile(
+                  title: l10n.optAutoName,
+                  caption: l10n.optAutoNameDesc,
+                  value: exportState.autoName,
+                  locked: access.isLocked(PremiumFeature.autoName),
+                  lockLabel: l10n.premiumLockedBadge,
+                  onChanged: (v) {
+                    if (v && !ensurePremium(context, ref, PremiumFeature.autoName)) return;
+                    ref.read(exportSessionProvider.notifier).setOption(autoName: v);
+                  },
+                ),
+                _OptionTile(
+                  title: l10n.optAiClean,
+                  caption: l10n.optAiCleanDesc,
+                  value: exportState.aiClean,
+                  locked: access.isLocked(PremiumFeature.aiClean),
+                  lockLabel: l10n.premiumLockedBadge,
+                  onChanged: (v) {
+                    if (v && !ensurePremium(context, ref, PremiumFeature.aiClean)) return;
+                    ref.read(exportSessionProvider.notifier).setOption(aiClean: v);
+                  },
+                ),
 
                 const SizedBox(height: 24),
 
@@ -234,6 +277,48 @@ class _PresetTile extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Option tile (advanced options)
+// ---------------------------------------------------------------------------
+
+class _OptionTile extends StatelessWidget {
+  const _OptionTile({
+    required this.title,
+    required this.caption,
+    required this.value,
+    required this.locked,
+    required this.lockLabel,
+    required this.onChanged,
+  });
+
+  final String title;
+  final String caption;
+  final bool value;
+  final bool locked;
+  final String lockLabel;
+  final ValueChanged<bool> onChanged;
+
+  @override
+  Widget build(BuildContext context) {
+    return SwitchListTile(
+      contentPadding: EdgeInsets.zero,
+      value: value && !locked,
+      onChanged: onChanged,
+      title: Row(children: [
+        Flexible(child: Text(title, style: AppTextStyles.body)),
+        if (locked) ...[
+          const SizedBox(width: 8),
+          const Icon(Icons.lock_outline, size: 14, color: AppColors.primary),
+          const SizedBox(width: 2),
+          Text(lockLabel,
+              style: const TextStyle(fontSize: 12, color: AppColors.primary)),
+        ],
+      ]),
+      subtitle: Text(caption, style: AppTextStyles.caption),
     );
   }
 }
