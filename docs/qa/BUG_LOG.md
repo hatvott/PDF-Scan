@@ -1783,3 +1783,9 @@ Dòng sửa dở của lượt trước (`print('[QA-TMP]...')` trong export_pro
 Chưa kiểm: iOS/VisionKit (không có Mac), điện thoại thật, quét nhiều hơn 2 trang, chia sẻ qua ứng dụng khác, bấm vào liên kết nhà tài trợ (chưa cấu hình url), bật paywallEnabled=true.
 
 Tổng mở Round 23: P1 0, P2 0, P3 4 (cộng P3 cũ R20P3-06..12, R21P3-03).
+
+## Round 24 — QA tĩnh cho ủng hộ tác giả, 5 sao, màn gói nâng cao (12/12/2026, d99cbf3)
+- analyze sạch, 53 test đạt (thêm test PromptPolicy 3 tình huống, DonateSheet/Card en+vi). APK thử build được (60,0 MB, ký khóa debug).
+- Kiểm tĩnh: không còn chữ/mã nhà tài trợ; 5 sao chỉ gọi ở lần xuất đầu, lỗi hộp đánh giá không chặn xuất; mua ủng hộ lỗi/hủy không chặn.
+- Chưa kiểm: mua thật (thiếu khóa RevenueCat, sản phẩm tip_*), hộp 5 sao thật (cần bản có trên Play/App Store), chạy lại trên máy ảo.
+- P1 0, P2 0. P3 mới: R24P3-01 nhãn nút mức ủng hộ "$2" chưa theo giá cửa hàng/tiền tệ địa phương; R24P3-02 15 ngôn ngữ phụ rơi về en cho chữ ủng hộ.
