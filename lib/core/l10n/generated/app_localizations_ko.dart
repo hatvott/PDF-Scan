@@ -519,18 +519,18 @@ class AppLocalizationsKo extends AppLocalizations {
   String get termsSec7Body => 'Vietnam.';
 
   @override
-  String get donateTitle => 'Support the author';
+  String get donateTitle => 'Tip the author';
 
   @override
   String get donateBody =>
-      'Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is optional and unlocks nothing.';
+      'Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is a tip to the developer, not a charitable donation, and it unlocks nothing.';
 
   @override
   String get donateCardText =>
-      'Free PDF Scanner is made by one person. If the app helps you, you can support the author with \$2, \$5, \$10 or \$20. Optional, unlocks nothing.';
+      'Free PDF Scanner is made by one person. If the app helps you, you can tip the author \$2, \$5, \$10 or \$20. Optional, not a charitable donation, unlocks nothing.';
 
   @override
-  String get donateCardButton => 'Support the author';
+  String get donateCardButton => 'Tip the author';
 
   @override
   String get donateNotNow => 'Not now';
@@ -543,7 +543,7 @@ class AppLocalizationsKo extends AppLocalizations {
       'Support is not available right now. Please try again later.';
 
   @override
-  String get settingsDonate => 'Support the author';
+  String get settingsDonate => 'Tip the author';
 
   @override
   String get paywallIntro =>

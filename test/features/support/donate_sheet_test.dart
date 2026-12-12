@@ -34,6 +34,6 @@ void main() {
 
   testWidgets('card text in vi', (tester) async {
     await tester.pumpWidget(_app(const DonateCard(), 'vi'));
-    expect(find.text('Ủng hộ tác giả'), findsOneWidget);
+    expect(find.text('Tặng tác giả'), findsOneWidget);
   });
 }

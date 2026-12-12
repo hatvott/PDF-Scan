@@ -267,13 +267,13 @@
   "termsSec6Body": "We may update these terms; material changes are announced in the app.",
   "termsSec7Title": "Governing law",
   "termsSec7Body": "Vietnam.",
-  "donateTitle": "Support the author",
-  "donateBody": "Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is optional and unlocks nothing.",
-  "donateCardText": "Free PDF Scanner is made by one person. If the app helps you, you can support the author with $2, $5, $10 or $20. Optional, unlocks nothing.",
-  "donateCardButton": "Support the author",
+  "donateTitle": "Tip the author",
+  "donateBody": "Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is a tip to the developer, not a charitable donation, and it unlocks nothing.",
+  "donateCardText": "Free PDF Scanner is made by one person. If the app helps you, you can tip the author $2, $5, $10 or $20. Optional, not a charitable donation, unlocks nothing.",
+  "donateCardButton": "Tip the author",
   "donateNotNow": "Not now",
   "donateThanks": "Thank you for your support!",
   "donateUnavailable": "Support is not available right now. Please try again later.",
-  "settingsDonate": "Support the author",
+  "settingsDonate": "Tip the author",
   "paywallIntro": "The basics stay free: batch scan, split files, compress, no watermark. The advanced plan adds AI tools that run on your device."
 }

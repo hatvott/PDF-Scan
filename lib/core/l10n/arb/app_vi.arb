@@ -215,13 +215,13 @@
   "termsSec6Body": "Chúng tôi có thể cập nhật điều khoản; thay đổi quan trọng được thông báo trong ứng dụng.",
   "termsSec7Title": "Luật áp dụng",
   "termsSec7Body": "Pháp luật Việt Nam.",
-  "donateTitle": "Ủng hộ tác giả",
-  "donateBody": "Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể ủng hộ. Không bắt buộc và không mở khóa thêm gì.",
-  "donateCardText": "Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể ủng hộ tác giả 2, 5, 10 hoặc 20 USD. Không bắt buộc, không mở khóa gì thêm.",
-  "donateCardButton": "Ủng hộ tác giả",
+  "donateTitle": "Tặng tác giả",
+  "donateBody": "Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả một khoản. Đây là tiền tặng cho nhà phát triển, không phải quyên góp từ thiện, và không mở khóa gì.",
+  "donateCardText": "Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả 2, 5, 10 hoặc 20 USD. Không bắt buộc, không phải quyên góp từ thiện, không mở khóa gì.",
+  "donateCardButton": "Tặng tác giả",
   "donateNotNow": "Để sau",
   "donateThanks": "Cảm ơn bạn đã ủng hộ!",
   "donateUnavailable": "Hiện chưa ủng hộ được. Vui lòng thử lại sau.",
-  "settingsDonate": "Ủng hộ tác giả",
+  "settingsDonate": "Tặng tác giả",
   "paywallIntro": "Tính năng cơ bản vẫn miễn phí: quét lô, tách file, nén, không watermark. Gói nâng cao thêm công cụ AI chạy trên máy bạn."
 }

@@ -88,6 +88,9 @@ Phương án: [[PA_20261212_1931]]. Giả định theo gợi ý: ủng hộ qua 
 ### Mục tiêu: M4 Văn bản, pháp lý, QA — đạt khi: P1=0, P2=0, tài liệu khớp mô hình mới
 - [x] Sửa CLAUDE.md project, Điều khoản, chính sách bảo mật, NOTES.md, QUYET_DINH.md theo mô hình ủng hộ
 - [x] QA Round 24 (P1=0, P2=0) và build APK thử — 12/12/2026, output/2026-12/FreePDFScanner_thu_d99cbf3_20261212.apk
-- [ ] Rà pháp lý ngắn mô hình ủng hộ + thuê bao thử 7 ngày (nv:security-phapche): nhãn App Privacy cho giao dịch mua, quy định tip của Apple/Google
+- [x] Rà pháp lý ngắn mô hình ủng hộ + thuê bao thử 7 ngày (nv:security-phapche) — 12/12/2026, docs/qa/PHAP_LY_UNGHO_20261212.md; đã sửa: khởi tạo RevenueCat luôn bật, chữ "Tặng tác giả" + "không phải quyên góp từ thiện"
 - Ghi chú 12/12/2026: M1–M3 và văn bản xong, analyze sạch, 50/50 test; mua ủng hộ dùng RevenueCat, chưa thử thật (chưa có khóa/sản phẩm); test widget cho DonateSheet chưa viết (bước phát sinh bên dưới)
 - [x] Test widget cho DonateCard/DonateSheet (en+vi, 4 nút mức) — 12/12/2026, 53/53 test
+- [ ] Theo PHAP_LY_UNGHO: cập nhật Chính sách bảo mật (RevenueCat, Apple/Google là bên xử lý, ID ẩn danh) và Điều khoản (tip, hoàn tiền, gia hạn); thêm liên kết Điều khoản + Chính sách ở màn thuê bao; sửa bản dự thảo docs/legal còn chữ "thẻ nhà tài trợ"
+- [ ] Nhãn App Privacy/Data Safety khai Purchases và ID ẩn danh (RevenueCat) (chờ: cần tạo trên App Store Connect/Play Console; gợi ý: soạn sẵn bảng khai trong docs/legal)
+- [ ] Luật sư xác nhận Luật 19/2023, NĐ 55/2024 về tự gia hạn trước khi bật paywallEnabled (chờ: bạn chọn luật sư; gợi ý: nhờ pháp chế OSP)

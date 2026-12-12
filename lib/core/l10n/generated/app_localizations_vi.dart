@@ -529,18 +529,18 @@ class AppLocalizationsVi extends AppLocalizations {
   String get termsSec7Body => 'Pháp luật Việt Nam.';
 
   @override
-  String get donateTitle => 'Ủng hộ tác giả';
+  String get donateTitle => 'Tặng tác giả';
 
   @override
   String get donateBody =>
-      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể ủng hộ. Không bắt buộc và không mở khóa thêm gì.';
+      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả một khoản. Đây là tiền tặng cho nhà phát triển, không phải quyên góp từ thiện, và không mở khóa gì.';
 
   @override
   String get donateCardText =>
-      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể ủng hộ tác giả 2, 5, 10 hoặc 20 USD. Không bắt buộc, không mở khóa gì thêm.';
+      'Free PDF Scanner do một người làm. Nếu app hữu ích, bạn có thể tặng tác giả 2, 5, 10 hoặc 20 USD. Không bắt buộc, không phải quyên góp từ thiện, không mở khóa gì.';
 
   @override
-  String get donateCardButton => 'Ủng hộ tác giả';
+  String get donateCardButton => 'Tặng tác giả';
 
   @override
   String get donateNotNow => 'Để sau';
@@ -553,7 +553,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Hiện chưa ủng hộ được. Vui lòng thử lại sau.';
 
   @override
-  String get settingsDonate => 'Ủng hộ tác giả';
+  String get settingsDonate => 'Tặng tác giả';
 
   @override
   String get paywallIntro =>

@@ -1025,25 +1025,25 @@ abstract class AppLocalizations {
   /// No description provided for @donateTitle.
   ///
   /// In en, this message translates to:
-  /// **'Support the author'**
+  /// **'Tip the author'**
   String get donateTitle;
 
   /// No description provided for @donateBody.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is optional and unlocks nothing.'**
+  /// **'Free PDF Scanner is made by one person. If it helps you, you can leave a tip. It is a tip to the developer, not a charitable donation, and it unlocks nothing.'**
   String get donateBody;
 
   /// No description provided for @donateCardText.
   ///
   /// In en, this message translates to:
-  /// **'Free PDF Scanner is made by one person. If the app helps you, you can support the author with \$2, \$5, \$10 or \$20. Optional, unlocks nothing.'**
+  /// **'Free PDF Scanner is made by one person. If the app helps you, you can tip the author \$2, \$5, \$10 or \$20. Optional, not a charitable donation, unlocks nothing.'**
   String get donateCardText;
 
   /// No description provided for @donateCardButton.
   ///
   /// In en, this message translates to:
-  /// **'Support the author'**
+  /// **'Tip the author'**
   String get donateCardButton;
 
   /// No description provided for @donateNotNow.
@@ -1067,7 +1067,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsDonate.
   ///
   /// In en, this message translates to:
-  /// **'Support the author'**
+  /// **'Tip the author'**
   String get settingsDonate;
 
   /// No description provided for @paywallIntro.

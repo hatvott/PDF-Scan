@@ -54,8 +54,8 @@ Future<List<Override>> initializeApp() async {
   // Errors are swallowed so a missing API key (dev build) does not crash
   // launch; purchase calls will fail gracefully at the call site.
   final purchaseService = PurchaseService();
-  // Skipped while the paywall is off: no purchase SDK traffic at all.
-  if (paywallEnabled) {
+  // Needed for tips even while the paywall is off.
+  {
     try {
       await PurchaseService.initialize();
       // Sync pro status from RevenueCat so _isPro reflects the persisted
