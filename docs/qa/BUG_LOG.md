@@ -1789,3 +1789,7 @@ Tổng mở Round 23: P1 0, P2 0, P3 4 (cộng P3 cũ R20P3-06..12, R21P3-03).
 - Kiểm tĩnh: không còn chữ/mã nhà tài trợ; 5 sao chỉ gọi ở lần xuất đầu, lỗi hộp đánh giá không chặn xuất; mua ủng hộ lỗi/hủy không chặn.
 - Chưa kiểm: mua thật (thiếu khóa RevenueCat, sản phẩm tip_*), hộp 5 sao thật (cần bản có trên Play/App Store), chạy lại trên máy ảo.
 - P1 0, P2 0. P3 mới: R24P3-01 nhãn nút mức ủng hộ "$2" chưa theo giá cửa hàng/tiền tệ địa phương; R24P3-02 15 ngôn ngữ phụ rơi về en cho chữ ủng hộ.
+
+## Round 25 — 12/12/2026 (máy ảo Pixel_7, APK release từ HEAD sau commit "docs(legal)")
+- Cài APK release (60,0 MB; bản debug 212 MB không cài được: máy ảo chỉ còn ~520 MB trống). Mở app: chọn ngôn ngữ -> giới thiệu -> Home (Single Scan, Batch Scan, Gallery, AI Clean), không crash (logcat -b crash trống). Ảnh: docs/qa/shots/qa_25_*.png.
+- Chưa chạy lại trên máy ảo: quét lô -> tách -> xuất (đã đạt ở Round 21 trên mã cũ), màn ủng hộ, Điều khoản. Chưa có P1/P2 mới.
