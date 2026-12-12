@@ -5,6 +5,7 @@ import 'package:free_pdf_scanner/features/batch_scan/batch_review_screen.dart';
 
 void main() {
   testWidgets('tapping between pages marks a new file start', (tester) async {
+    // ignore: prefer_const_constructors
     await tester.pumpWidget(MaterialApp(
       locale: const Locale('en'),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
