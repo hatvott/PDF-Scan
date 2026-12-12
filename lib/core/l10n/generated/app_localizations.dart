@@ -745,6 +745,186 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first.'**
   String get settingsAboutText;
+
+  /// No description provided for @privacyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy Policy'**
+  String get privacyTitle;
+
+  /// No description provided for @privacyCard1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents stay on your device'**
+  String get privacyCard1Title;
+
+  /// No description provided for @privacyCard1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Scans and PDFs are stored on your device. We do not upload them to a server and we do not analyse their content. A document leaves your device only when you tap Share.'**
+  String get privacyCard1Body;
+
+  /// No description provided for @privacyCard2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'No personal tracking'**
+  String get privacyCard2Title;
+
+  /// No description provided for @privacyCard2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not collect your name, email, location or document content. The app sends only the technical data described below, tied to a random installation ID that is not linked to your name, email or any account.'**
+  String get privacyCard2Body;
+
+  /// No description provided for @privacyCard3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not sell data'**
+  String get privacyCard3Title;
+
+  /// No description provided for @privacyCard3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'We do not sell or trade data. We use only the technical processors listed below.'**
+  String get privacyCard3Body;
+
+  /// No description provided for @privacyFullPolicy.
+  ///
+  /// In en, this message translates to:
+  /// **'Full policy'**
+  String get privacyFullPolicy;
+
+  /// No description provided for @privacySec1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Crash reports (Firebase Crashlytics)'**
+  String get privacySec1Title;
+
+  /// No description provided for @privacySec1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'When the app fails, Firebase Crashlytics (Google) receives a crash report: the error trace, device model, operating system version, app version and a random installation ID (Installation UUID and Firebase installation ID). This ID is not linked to your name, email or account. Crash data is kept for up to 90 days.'**
+  String get privacySec1Body;
+
+  /// No description provided for @privacySec2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Remote configuration (Firebase Remote Config)'**
+  String get privacySec2Title;
+
+  /// No description provided for @privacySec2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Each time the app opens it fetches settings from Firebase Remote Config (Google). To do this Google receives the Firebase installation ID, country code, language, time zone, operating system version and app ID.'**
+  String get privacySec2Body;
+
+  /// No description provided for @privacySec3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents'**
+  String get privacySec3Title;
+
+  /// No description provided for @privacySec3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'All scans and PDFs are stored in the app\'s private storage on your device. They are not synced to any cloud. They leave your device only when you choose Share, and then they go to the app you pick. Deleting a document or uninstalling the app removes it from your device.'**
+  String get privacySec3Body;
+
+  /// No description provided for @privacySec4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera'**
+  String get privacySec4Title;
+
+  /// No description provided for @privacySec4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app asks for camera access only to scan documents.'**
+  String get privacySec4Body;
+
+  /// No description provided for @privacySec5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Who processes data for us'**
+  String get privacySec5Title;
+
+  /// No description provided for @privacySec5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with sponsors.'**
+  String get privacySec5Body;
+
+  /// No description provided for @privacySec6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Free to use and sponsors'**
+  String get privacySec6Title;
+
+  /// No description provided for @privacySec6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is free to use and supported by sponsors. The sponsor card is static content (a name, one short line and possibly a link) shown inside the app; it contains no advertising SDK and no data about you is sent to the sponsor. A sponsor\'s link opens your browser only when you tap it. We may add paid features in the future; if so, the app and this policy will be updated and you will be told beforehand.'**
+  String get privacySec6Body;
+
+  /// No description provided for @privacySec7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'How long we keep data'**
+  String get privacySec7Title;
+
+  /// No description provided for @privacySec7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Documents: until you delete them or uninstall the app. Crash data: up to 90 days.'**
+  String get privacySec7Body;
+
+  /// No description provided for @privacySec8Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rights'**
+  String get privacySec8Title;
+
+  /// No description provided for @privacySec8Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You may ask to access, correct or delete data about you, withdraw consent, object to processing, or complain about how it is handled. Send your request to the contact below; we reply within 2 working days. Because the data is tied only to a random installation ID, we may ask you for that ID to find it.'**
+  String get privacySec8Body;
+
+  /// No description provided for @privacySec9Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get privacySec9Title;
+
+  /// No description provided for @privacySec9Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is not directed at children under 16.'**
+  String get privacySec9Body;
+
+  /// No description provided for @privacySec10Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get privacySec10Title;
+
+  /// No description provided for @privacySec10Body.
+  ///
+  /// In en, this message translates to:
+  /// **'For questions about this policy or to exercise your rights, contact: {email}'**
+  String privacySec10Body(String email);
+
+  /// No description provided for @privacyController.
+  ///
+  /// In en, this message translates to:
+  /// **'Operated by: {name}'**
+  String privacyController(String name);
+
+  /// No description provided for @privacyLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Last updated: 12 Dec 2026'**
+  String get privacyLastUpdated;
 }
 
 class _AppLocalizationsDelegate

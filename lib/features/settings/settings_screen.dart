@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/config/app_flags.dart';
+import '../../core/config/legal_config.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
@@ -89,10 +90,10 @@ class SettingsScreen extends ConsumerWidget {
           _SettingsTile(
             icon: Icons.email_outlined,
             title: l10n.settingsContactSupport,
-            subtitle: 'evotek.ai@gmail.com',
+            subtitle: kPrivacyContactEmail,
             onTap: () {
               Clipboard.setData(
-                const ClipboardData(text: 'evotek.ai@gmail.com'),
+                const ClipboardData(text: kPrivacyContactEmail),
               );
               ScaffoldMessenger.of(context).showSnackBar(
                 SnackBar(

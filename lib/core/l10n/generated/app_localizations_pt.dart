@@ -360,4 +360,110 @@ class AppLocalizationsPt extends AppLocalizations {
   @override
   String get settingsAboutText =>
       'Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first.';
+
+  @override
+  String get privacyTitle => 'Privacy Policy';
+
+  @override
+  String get privacyCard1Title => 'Your documents stay on your device';
+
+  @override
+  String get privacyCard1Body =>
+      'Scans and PDFs are stored on your device. We do not upload them to a server and we do not analyse their content. A document leaves your device only when you tap Share.';
+
+  @override
+  String get privacyCard2Title => 'No personal tracking';
+
+  @override
+  String get privacyCard2Body =>
+      'We do not collect your name, email, location or document content. The app sends only the technical data described below, tied to a random installation ID that is not linked to your name, email or any account.';
+
+  @override
+  String get privacyCard3Title => 'We do not sell data';
+
+  @override
+  String get privacyCard3Body =>
+      'We do not sell or trade data. We use only the technical processors listed below.';
+
+  @override
+  String get privacyFullPolicy => 'Full policy';
+
+  @override
+  String get privacySec1Title => 'Crash reports (Firebase Crashlytics)';
+
+  @override
+  String get privacySec1Body =>
+      'When the app fails, Firebase Crashlytics (Google) receives a crash report: the error trace, device model, operating system version, app version and a random installation ID (Installation UUID and Firebase installation ID). This ID is not linked to your name, email or account. Crash data is kept for up to 90 days.';
+
+  @override
+  String get privacySec2Title =>
+      'Remote configuration (Firebase Remote Config)';
+
+  @override
+  String get privacySec2Body =>
+      'Each time the app opens it fetches settings from Firebase Remote Config (Google). To do this Google receives the Firebase installation ID, country code, language, time zone, operating system version and app ID.';
+
+  @override
+  String get privacySec3Title => 'Your documents';
+
+  @override
+  String get privacySec3Body =>
+      'All scans and PDFs are stored in the app\'s private storage on your device. They are not synced to any cloud. They leave your device only when you choose Share, and then they go to the app you pick. Deleting a document or uninstalling the app removes it from your device.';
+
+  @override
+  String get privacySec4Title => 'Camera';
+
+  @override
+  String get privacySec4Body =>
+      'The app asks for camera access only to scan documents.';
+
+  @override
+  String get privacySec5Title => 'Who processes data for us';
+
+  @override
+  String get privacySec5Body =>
+      'Google (Firebase Crashlytics and Remote Config) processes the technical data above on our behalf. Its servers may be outside Vietnam. We do not use an advertising network and we do not share data with sponsors.';
+
+  @override
+  String get privacySec6Title => 'Free to use and sponsors';
+
+  @override
+  String get privacySec6Body =>
+      'The app is free to use and supported by sponsors. The sponsor card is static content (a name, one short line and possibly a link) shown inside the app; it contains no advertising SDK and no data about you is sent to the sponsor. A sponsor\'s link opens your browser only when you tap it. We may add paid features in the future; if so, the app and this policy will be updated and you will be told beforehand.';
+
+  @override
+  String get privacySec7Title => 'How long we keep data';
+
+  @override
+  String get privacySec7Body =>
+      'Documents: until you delete them or uninstall the app. Crash data: up to 90 days.';
+
+  @override
+  String get privacySec8Title => 'Your rights';
+
+  @override
+  String get privacySec8Body =>
+      'You may ask to access, correct or delete data about you, withdraw consent, object to processing, or complain about how it is handled. Send your request to the contact below; we reply within 2 working days. Because the data is tied only to a random installation ID, we may ask you for that ID to find it.';
+
+  @override
+  String get privacySec9Title => 'Children';
+
+  @override
+  String get privacySec9Body => 'The app is not directed at children under 16.';
+
+  @override
+  String get privacySec10Title => 'Contact';
+
+  @override
+  String privacySec10Body(String email) {
+    return 'For questions about this policy or to exercise your rights, contact: $email';
+  }
+
+  @override
+  String privacyController(String name) {
+    return 'Operated by: $name';
+  }
+
+  @override
+  String get privacyLastUpdated => 'Last updated: 12 Dec 2026';
 }

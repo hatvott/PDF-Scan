@@ -368,4 +368,109 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get settingsAboutText =>
       'Free PDF Scanner dùng miễn phí và có nhà tài trợ đồng hành. Mọi PDF xuất ra đều không watermark, tài liệu nằm trên máy bạn. Sau này chúng tôi có thể thêm tính năng trả phí và sẽ báo trước trong ứng dụng.';
+
+  @override
+  String get privacyTitle => 'Chính sách bảo mật';
+
+  @override
+  String get privacyCard1Title => 'Tài liệu nằm trên máy bạn';
+
+  @override
+  String get privacyCard1Body =>
+      'Ảnh quét và PDF được lưu trên thiết bị của bạn. Chúng tôi không tải tài liệu lên máy chủ và không phân tích nội dung. Tài liệu chỉ rời khỏi máy khi bạn bấm Chia sẻ.';
+
+  @override
+  String get privacyCard2Title => 'Không theo dõi cá nhân';
+
+  @override
+  String get privacyCard2Body =>
+      'Chúng tôi không thu thập tên, email, vị trí hay nội dung tài liệu. Ứng dụng chỉ gửi dữ liệu kỹ thuật nêu bên dưới, gắn với một mã cài đặt ngẫu nhiên không liên kết với tên, email hay tài khoản của bạn.';
+
+  @override
+  String get privacyCard3Title => 'Không bán dữ liệu';
+
+  @override
+  String get privacyCard3Body =>
+      'Chúng tôi không bán hay trao đổi dữ liệu. Chúng tôi chỉ dùng các bên xử lý kỹ thuật nêu bên dưới.';
+
+  @override
+  String get privacyFullPolicy => 'Chính sách đầy đủ';
+
+  @override
+  String get privacySec1Title => 'Báo cáo lỗi (Firebase Crashlytics)';
+
+  @override
+  String get privacySec1Body =>
+      'Khi ứng dụng gặp lỗi, Firebase Crashlytics (Google) nhận báo cáo lỗi gồm dấu vết lỗi, kiểu máy, phiên bản hệ điều hành, phiên bản ứng dụng và mã cài đặt ngẫu nhiên (Installation UUID và Firebase installation ID). Mã này không liên kết với tên, email hay tài khoản của bạn. Dữ liệu lỗi được giữ tối đa 90 ngày.';
+
+  @override
+  String get privacySec2Title => 'Cấu hình từ xa (Firebase Remote Config)';
+
+  @override
+  String get privacySec2Body =>
+      'Mỗi lần mở, ứng dụng tải cấu hình từ Firebase Remote Config (Google). Để làm việc này Google nhận Firebase installation ID, mã quốc gia, ngôn ngữ, múi giờ, phiên bản hệ điều hành và mã ứng dụng.';
+
+  @override
+  String get privacySec3Title => 'Tài liệu của bạn';
+
+  @override
+  String get privacySec3Body =>
+      'Mọi ảnh quét và PDF được lưu trong vùng lưu trữ riêng của ứng dụng trên thiết bị. Chúng không được đồng bộ lên đám mây. Tài liệu chỉ rời máy khi bạn chọn Chia sẻ, và khi đó đi tới ứng dụng bạn chọn. Xóa tài liệu hoặc gỡ ứng dụng sẽ xóa tài liệu khỏi máy.';
+
+  @override
+  String get privacySec4Title => 'Camera';
+
+  @override
+  String get privacySec4Body =>
+      'Ứng dụng chỉ xin quyền camera để quét tài liệu.';
+
+  @override
+  String get privacySec5Title => 'Bên xử lý dữ liệu cho chúng tôi';
+
+  @override
+  String get privacySec5Body =>
+      'Google (Firebase Crashlytics và Remote Config) xử lý các dữ liệu kỹ thuật nêu trên thay mặt chúng tôi. Máy chủ của Google có thể ở ngoài Việt Nam. Chúng tôi không dùng mạng quảng cáo và không chia sẻ dữ liệu cho nhà tài trợ.';
+
+  @override
+  String get privacySec6Title => 'Miễn phí và nhà tài trợ';
+
+  @override
+  String get privacySec6Body =>
+      'Ứng dụng miễn phí sử dụng và có nhà tài trợ đồng hành. Thẻ tài trợ là nội dung tĩnh (tên, một câu ngắn, có thể kèm liên kết) nằm trong ứng dụng; không có SDK quảng cáo và không có dữ liệu nào về bạn được gửi cho nhà tài trợ. Liên kết của nhà tài trợ chỉ mở trình duyệt khi bạn chạm vào. Chúng tôi có thể bổ sung tính năng trả phí trong tương lai; khi đó ứng dụng và chính sách này sẽ được cập nhật và báo trước cho bạn.';
+
+  @override
+  String get privacySec7Title => 'Thời hạn lưu dữ liệu';
+
+  @override
+  String get privacySec7Body =>
+      'Tài liệu: đến khi bạn xóa hoặc gỡ ứng dụng. Dữ liệu lỗi: tối đa 90 ngày.';
+
+  @override
+  String get privacySec8Title => 'Quyền của bạn';
+
+  @override
+  String get privacySec8Body =>
+      'Bạn có quyền yêu cầu truy cập, chỉnh sửa, xóa dữ liệu về mình, rút lại sự đồng ý, phản đối việc xử lý và khiếu nại về cách xử lý. Gửi yêu cầu tới địa chỉ liên hệ bên dưới; chúng tôi phản hồi trong 02 ngày làm việc. Vì dữ liệu chỉ gắn với mã cài đặt ngẫu nhiên, chúng tôi có thể đề nghị bạn cung cấp mã này để tìm dữ liệu.';
+
+  @override
+  String get privacySec9Title => 'Trẻ em';
+
+  @override
+  String get privacySec9Body => 'Ứng dụng không hướng tới trẻ em dưới 16 tuổi.';
+
+  @override
+  String get privacySec10Title => 'Liên hệ';
+
+  @override
+  String privacySec10Body(String email) {
+    return 'Câu hỏi về chính sách này hoặc yêu cầu thực hiện quyền của bạn, xin liên hệ: $email';
+  }
+
+  @override
+  String privacyController(String name) {
+    return 'Đơn vị vận hành: $name';
+  }
+
+  @override
+  String get privacyLastUpdated => 'Cập nhật lần cuối: 12/12/2026';
 }
