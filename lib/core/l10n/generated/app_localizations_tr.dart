@@ -241,6 +241,9 @@ class AppLocalizationsTr extends AppLocalizations {
   String get batchReviewTitle => 'Sayfaları gözden geçir';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'PDF\'yi dışa aktar ($count sayfa)';
   }

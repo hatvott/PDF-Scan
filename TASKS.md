@@ -149,8 +149,8 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 - [x] Công tắt trong Cài đặt — 13/12/2026, mục 'Khi mở app' trong settings_screen.dart
 - [x] Nối vào màn chính: tự mở 1 lần khi mở nguội, xử lý quyền và hạn mức — 13/12/2026, HomeScreen._handleLaunch; quyền và hạn mức do scan_screen/requestScanBudget xử lý; chưa thử trên máy
 ### Mục tiêu: M2 rút ngắn luồng — đạt khi: quét lẻ và lô đều đến màn xem lại, một nút xuất mặc định, đếm chạm ≤3
-- [ ] Quét lẻ đi đường lô, Clean mặc định, vào thẳng xem lại
-- [ ] Xuất một chạm (Cân bằng, tên tự động, lưu và chia sẻ), giữ lối chỉnh từng trang
+- [x] Quét lẻ đi đường lô, vào thẳng xem lại — 13/12/2026, camera_screen và scan_screen đẩy sang batchReview (bỏ crop/enhance/review; Clean do bộ quét ML Kit/VisionKit đã xử lý); analyze sạch, 59/59 test, chưa thử máy
+- [x] Xuất một chạm (mức nén mặc định trong Cài đặt, tên tự động, lưu và chia sẻ) — 13/12/2026, nút Xuất PDF ở màn xem lại chạy thẳng (export?auto=1), thêm nút 'Tùy chọn xuất' mở màn chọn mức nén; chạm sau khi chụp: 1; chưa thử máy
 ### Mục tiêu: M3 tự xoay thẳng — đạt khi: cân nghiêng ≤15° sai số ≤2°, 90° và 180° đúng trên 10 ảnh mẫu
 - [ ] auto_straighten: bake EXIF, cân nghiêng, xoay 90° (Dart, ngoài luồng giao diện) + test
 - [ ] Xoay 180° bằng ML Kit Text Recognition

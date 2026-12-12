@@ -17,9 +17,13 @@ import '../premium/scan_gate.dart';
 import 'export_provider.dart';
 
 class ExportScreen extends ConsumerStatefulWidget {
-  const ExportScreen({super.key, required this.groups});
+  const ExportScreen(
+      {super.key, required this.groups, this.autoStart = false});
 
   final List<List<String>> groups;
+
+  /// Build and share right away with the default preset (one-tap export).
+  final bool autoStart;
 
   @override
   ConsumerState<ExportScreen> createState() => _ExportScreenState();
@@ -34,6 +38,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(exportSessionProvider.notifier).init(widget.groups);
+      if (widget.autoStart) _onSaveAndShare();
     });
   }
 

@@ -58,7 +58,13 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
     if (discard == true && mounted) context.pop();
   }
 
-  void _export() =>
+  /// One tap: balanced quality (or the Settings choice), automatic file name,
+  /// save to Documents and open the share sheet.
+  void _export() => context.push('${Routes.export_}?auto=1',
+      extra: splitPages(_pages, _breaks));
+
+  /// Opens the export screen to pick the quality preset first.
+  void _exportOptions() =>
       context.push(Routes.export_, extra: splitPages(_pages, _breaks));
 
   void _toggleBreak(int index) => setState(() {
@@ -132,7 +138,7 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
 
         // Export button
         Padding(
-          padding: EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.of(context).padding.bottom + 16),
+          padding: EdgeInsets.fromLTRB(16, 0, 16, MediaQuery.of(context).padding.bottom + 8),
           child: SizedBox(
             width: double.infinity, height: 52,
             child: FilledButton(
@@ -149,6 +155,11 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
             ),
           ),
         ),
+        TextButton(
+          onPressed: _exportOptions,
+          child: Text(l10n.exportOptions),
+        ),
+        SizedBox(height: MediaQuery.of(context).padding.bottom + 8),
       ]),
       ),
     );

@@ -247,6 +247,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get batchReviewTitle => 'Review pages';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

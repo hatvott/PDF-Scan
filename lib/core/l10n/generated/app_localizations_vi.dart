@@ -246,6 +246,9 @@ class AppLocalizationsVi extends AppLocalizations {
   String get batchReviewTitle => 'Xem lại trang';
 
   @override
+  String get exportOptions => 'Tùy chọn xuất';
+
+  @override
   String batchExportButton(int count) {
     String _temp0 = intl.Intl.pluralLogic(
       count,

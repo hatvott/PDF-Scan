@@ -100,6 +100,7 @@
   "delete": "Xóa",
   "batchScanPages": "{count, plural, other{{count} trang}}",
   "batchReviewTitle": "Xem lại trang",
+  "exportOptions": "Tùy chọn xuất",
   "batchExportButton": "Xuất PDF ({count, plural, other{{count} trang}})",
   "aiCleanTitle": "AI Làm sạch",
   "aiCleanProcessing": "Đang xử lý...",

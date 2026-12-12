@@ -241,6 +241,9 @@ class AppLocalizationsRu extends AppLocalizations {
   String get batchReviewTitle => 'Проверить страницы';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'Экспорт PDF ($count стр.)';
   }

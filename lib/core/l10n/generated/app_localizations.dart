@@ -542,6 +542,12 @@ abstract class AppLocalizations {
   /// **'Review pages'**
   String get batchReviewTitle;
 
+  /// No description provided for @exportOptions.
+  ///
+  /// In en, this message translates to:
+  /// **'Export options'**
+  String get exportOptions;
+
   /// No description provided for @batchExportButton.
   ///
   /// In en, this message translates to:

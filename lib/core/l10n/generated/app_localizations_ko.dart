@@ -239,6 +239,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get batchReviewTitle => '페이지 검토';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'PDF 내보내기 ($count페이지)';
   }

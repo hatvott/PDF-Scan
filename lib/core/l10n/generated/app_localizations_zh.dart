@@ -239,6 +239,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get batchReviewTitle => '审阅页面';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return '导出PDF（$count页）';
   }

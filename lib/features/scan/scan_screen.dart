@@ -82,7 +82,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
     final status = ref.read(scanSessionProvider);
 
     if (paths.isNotEmpty) {
-      context.go(Routes.crop, extra: paths);
+      context.push(Routes.batchReview, extra: paths);
       return;
     }
 

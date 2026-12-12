@@ -138,6 +138,7 @@
     }
   },
   "batchReviewTitle": "Review pages",
+  "exportOptions": "Export options",
   "batchExportButton": "Export PDF ({count, plural, =1{1 page} other{{count} pages}})",
   "@batchExportButton": {
     "placeholders": {

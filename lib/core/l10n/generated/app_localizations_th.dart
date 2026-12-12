@@ -241,6 +241,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get batchReviewTitle => 'ตรวจสอบหน้า';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'ส่งออก PDF ($count หน้า)';
   }

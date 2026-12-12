@@ -119,6 +119,7 @@ GoRouter router(RouterRef ref) {
           // Batch review passes one list per file; other flows pass one list.
           final extra = state.extra!;
           return ExportScreen(
+              autoStart: state.uri.queryParameters['auto'] == '1',
               groups: extra is List<List<String>>
                   ? extra
                   : [extra as List<String>]);

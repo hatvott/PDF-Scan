@@ -241,6 +241,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String get batchReviewTitle => 'Rivedi le pagine';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'Esporta PDF ($count pagine)';
   }

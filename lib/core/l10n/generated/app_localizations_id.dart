@@ -241,6 +241,9 @@ class AppLocalizationsId extends AppLocalizations {
   String get batchReviewTitle => 'Tinjau halaman';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'Ekspor PDF ($count halaman)';
   }

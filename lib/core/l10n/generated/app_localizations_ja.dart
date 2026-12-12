@@ -239,6 +239,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get batchReviewTitle => 'ページを確認';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'PDFをエクスポート（$countページ）';
   }

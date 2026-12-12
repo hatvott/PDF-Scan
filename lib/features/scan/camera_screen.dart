@@ -51,7 +51,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
     final paths = await ref.read(cameraSessionProvider.notifier).scanSinglePage();
     if (!mounted) return;
     setState(() => _isCapturing = false);
-    if (paths.isNotEmpty) context.push(Routes.crop, extra: paths);
+    if (paths.isNotEmpty) context.push(Routes.batchReview, extra: paths);
   }
 
   @override

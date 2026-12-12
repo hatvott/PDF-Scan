@@ -241,6 +241,9 @@ class AppLocalizationsAr extends AppLocalizations {
   String get batchReviewTitle => 'مراجعة الصفحات';
 
   @override
+  String get exportOptions => 'Export options';
+
+  @override
   String batchExportButton(int count) {
     return 'تصدير PDF ($count صفحات)';
   }
