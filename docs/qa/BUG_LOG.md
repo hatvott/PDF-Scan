@@ -1763,3 +1763,23 @@ P3 mới: R21P3-01 bấm "Xong" ở sheet xuất không rời màn xuất (nút 
 
 ### Round 22 — sửa P3 (12/12/2026, 5890d4c)
 R20P3-01..05, R21P3-01 đã sửa; kiểm lại màn xuất tiếng Việt và nút Xong trên máy ảo (docs/qa/shots/qa_20, qa_21). Còn mở: R20P3-06..12, R21P3-02..03 (có từ trước, ngoài luồng quét lô).
+
+## Round 23 — QA kiểm tĩnh + máy ảo cho thay đổi "miễn phí có tài trợ" (12/12/2026, 9f30431..0e62958)
+
+Kết luận: ĐẠT (P1 = 0, P2 = 0, P3 mới = 4).
+
+Phạm vi: 9f30431..0e62958 (cờ paywallEnabled, thẻ tài trợ, đổi chỗ tính trang dùng thử, chuỗi en+vi, chính sách riêng tư, kênh VisionKit iOS).
+Kết quả chạy: `flutter analyze` sạch; `flutter test` 50/50 đạt. Máy ảo Pixel_7 (emulator-5554), APK release build từ HEAD, cài mới (pm clear): chọn ngôn ngữ -> onboarding -> Home (thẻ tài trợ hiện, không chặn) -> Scan lô (ML Kit) -> quét 2 trang -> xem lại -> Xuất PDF 2 trang -> "Không có watermark" + thẻ tài trợ + nút Chia sẻ/Xong -> Home có tài liệu Scan_2026-12-12_19-21, 2 trang. Logcat: 0 FATAL EXCEPTION. Ảnh: docs/qa/shots/qa_23_20..26.png (qa_23_01..17 là lượt dừng giữa chừng trước đó).
+
+Đã đạt (mã): không còn dấu vết quảng cáo trong lib, pubspec, android/app/src, ios/Runner (không google_mobile_ads, AdMob, interstitial); RevenueCat chỉ khởi động khi paywallEnabled; scan_gate trả kScanSessionMax khi cờ tắt, nên quét lô và quét đơn không bị chặn; route Premium chuyển về Home khi cờ tắt, mục Thuê bao ẩn trong Cài đặt; trang dùng thử chỉ tính 1 lần khi xuất (export_screen `_counted`), không tính khi quét; thẻ tài trợ là hàng tĩnh, không chặn thao tác, chỉ mở https khi chạm, null thì ẩn; sheet xuất bọc SingleChildScrollView nên không tràn trên màn nhỏ.
+Dòng sửa dở của lượt trước (`print('[QA-TMP]...')` trong export_provider.dart) là mã gỡ lỗi tạm, không phải bản sửa; đã hoàn tác. Xuất PDF chạy bình thường trên máy ảo, không có lỗi xuất.
+
+### P3
+- **R23P3-01** `lib/features/settings/privacy_screen.dart`: mục "Miễn phí và nhà tài trợ" và cả trang viết cứng tiếng Việt, bản en vẫn hiện tiếng Việt (cùng loại R20P3-07).
+- **R23P3-02** `app_ar/de/es/fr/hi/id/it/ja/ko/nl/pt/ru/th/tr/zh.arb`: 3 khóa mới (sponsorLabel, settingsAbout, settingsAboutText) rơi về tiếng Anh ở 15 ngôn ngữ phụ; chấp nhận được nếu pha 1 chỉ cam kết en+vi, cần ghi rõ.
+- **R23P3-03** `lib/core/config/sponsor_config.dart`: kSponsor đang là nội dung mẫu "Demo Sponsor". Phải thay bằng nhà tài trợ thật hoặc null trước khi phát hành (chặn phát hành, không phải lỗi mã).
+- **R23P3-04** Danh sách tài liệu vẫn hiện ngày kiểu Anh "Dec 12, 2026" trong bản tiếng Việt (R21P3-02 chưa sửa).
+
+Chưa kiểm: iOS/VisionKit (không có Mac), điện thoại thật, quét nhiều hơn 2 trang, chia sẻ qua ứng dụng khác, bấm vào liên kết nhà tài trợ (chưa cấu hình url), bật paywallEnabled=true.
+
+Tổng mở Round 23: P1 0, P2 0, P3 4 (cộng P3 cũ R20P3-06..12, R21P3-03).
