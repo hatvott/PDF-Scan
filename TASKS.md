@@ -157,6 +157,6 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 - [x] Nối vào luồng quét lô và quét lẻ — 13/12/2026, màn xem lại tự cân từng trang nền sau khi vào (cả 2 luồng cùng đi qua màn này)
 ### Mục tiêu: M4 nghiệm thu — đạt khi: analyze và test qua, có báo cáo kiểm, build APK/ipa cùng M5
 - [x] Báo cáo docs/qa/Quet_nhanh_kiem_tra_20261212.md — 13/12/2026, 10 ảnh giả lập đạt, số chạm 8 -> 3; chưa có ảnh thật
-- [x] Build lại APK — 13/12/2026, output/2026-12/FreePDFScanner_thu_*_20261213.apk (ipa cần chạy GitHub Actions/Mac, chưa build)
+- [x] Build lại APK — 13/12/2026, output/2026-12/FreePDFScanner_thu_c9c73cc_20261213.apk, 90 MB (tăng từ 62 MB do ML Kit Text; thêm proguard-rules cho R8) (ipa cần chạy GitHub Actions/Mac, chưa build)
 - [ ] Kiểm 10 ảnh chụp thật và đo thời gian trên máy (chờ: cắm điện thoại Android hoặc gửi 10 ảnh chụp tài liệu nghiêng/ngang/ngược; gợi ý: gửi ảnh qua Telegram)
 - [ ] Gộp nhánh song-song/par1-1213-000521 (1 commit; việc song song «Cho phép xem preview file pdf đã scan trước đó, dễ dang chia sẻ qua cac nền tảng…») vào nhánh đang làm: xem diff, chạy test, merge; xong thì git worktree remove D:\1.OSP\PDF Scan\.claude\worktrees\par1-1213-000521 và xóa nhánh
