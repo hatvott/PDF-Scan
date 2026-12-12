@@ -79,7 +79,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get onboardingSlide3Body =>
-      'Dùng thử miễn phí. Không watermark trên mọi file. Tài liệu luôn trên máy bạn.';
+      'Miễn phí sử dụng, có nhà tài trợ đồng hành. Không watermark trên mọi file. Tài liệu luôn trên máy bạn.';
 
   @override
   String get getStarted => 'Bắt đầu';
@@ -358,4 +358,14 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get sizeLimitMissed =>
       'Quá nhiều trang để đạt giới hạn dung lượng. Hãy tách thành nhiều file.';
+
+  @override
+  String get sponsorLabel => 'Tài trợ';
+
+  @override
+  String get settingsAbout => 'Giới thiệu';
+
+  @override
+  String get settingsAboutText =>
+      'Free PDF Scanner dùng miễn phí và có nhà tài trợ đồng hành. Mọi PDF xuất ra đều không watermark, tài liệu nằm trên máy bạn. Sau này chúng tôi có thể thêm tính năng trả phí và sẽ báo trước trong ứng dụng.';
 }

@@ -23,7 +23,7 @@
   "onboardingSlide2Title": "Instant enhancement",
   "onboardingSlide2Body": "AI auto-sharpens, filters colors, produces the perfect PDF.",
   "onboardingSlide3Title": "No watermark, ever",
-  "onboardingSlide3Body": "Free to try. No watermark on any file. Documents always stay on your device.",
+  "onboardingSlide3Body": "Free to use, supported by sponsors. No watermark on any file. Documents always stay on your device.",
   "getStarted": "Get Started",
   "skip": "Skip",
   "selectLanguage": "Select Language",
@@ -113,5 +113,8 @@
   "presetUnder2mb": "Under 2 MB",
   "presetUnder5mb": "Under 5 MB",
   "presetCapCaption": "Limit per file",
-  "sizeLimitMissed": "Too many pages to fit the size limit. Split into more files."
+  "sizeLimitMissed": "Too many pages to fit the size limit. Split into more files.",
+  "sponsorLabel": "Sponsored",
+  "settingsAbout": "About",
+  "settingsAboutText": "Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first."
 }

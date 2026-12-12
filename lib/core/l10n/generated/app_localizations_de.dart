@@ -79,7 +79,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get onboardingSlide3Body =>
-      'Free to try. No watermark on any file. Documents always stay on your device.';
+      'Free to use, supported by sponsors. No watermark on any file. Documents always stay on your device.';
 
   @override
   String get getStarted => 'Loslegen';
@@ -350,4 +350,14 @@ class AppLocalizationsDe extends AppLocalizations {
   @override
   String get sizeLimitMissed =>
       'Too many pages to fit the size limit. Split into more files.';
+
+  @override
+  String get sponsorLabel => 'Sponsored';
+
+  @override
+  String get settingsAbout => 'About';
+
+  @override
+  String get settingsAboutText =>
+      'Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first.';
 }

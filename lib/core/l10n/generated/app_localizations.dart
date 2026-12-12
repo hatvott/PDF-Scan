@@ -257,7 +257,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSlide3Body.
   ///
   /// In en, this message translates to:
-  /// **'Free to try. No watermark on any file. Documents always stay on your device.'**
+  /// **'Free to use, supported by sponsors. No watermark on any file. Documents always stay on your device.'**
   String get onboardingSlide3Body;
 
   /// No description provided for @getStarted.
@@ -727,6 +727,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Too many pages to fit the size limit. Split into more files.'**
   String get sizeLimitMissed;
+
+  /// No description provided for @sponsorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Sponsored'**
+  String get sponsorLabel;
+
+  /// No description provided for @settingsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'About'**
+  String get settingsAbout;
+
+  /// No description provided for @settingsAboutText.
+  ///
+  /// In en, this message translates to:
+  /// **'Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first.'**
+  String get settingsAboutText;
 }
 
 class _AppLocalizationsDelegate
