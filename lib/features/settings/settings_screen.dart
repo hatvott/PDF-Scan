@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import '../../core/config/app_flags.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
@@ -60,13 +61,21 @@ class SettingsScreen extends ConsumerWidget {
             );
           }),
 
+          if (ref.watch(paywallEnabledProvider)) ...[
+            const Divider(height: 1),
+            _SectionHeader(l10n.settingsPremiumSection),
+            _SettingsTile(
+              icon: Icons.workspace_premium_outlined,
+              title: l10n.settingsSubscription,
+              subtitle: l10n.settingsSubscriptionDesc,
+              onTap: () => context.push(Routes.premium),
+            ),
+          ],
           const Divider(height: 1),
-          _SectionHeader(l10n.settingsPremiumSection),
-          _SettingsTile(
-            icon: Icons.workspace_premium_outlined,
-            title: l10n.settingsSubscription,
-            subtitle: l10n.settingsSubscriptionDesc,
-            onTap: () => context.push(Routes.premium),
+          _SectionHeader(l10n.settingsAbout),
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Text(l10n.settingsAboutText, style: AppTextStyles.body),
           ),
           const Divider(height: 1),
           _SectionHeader(l10n.settingsLegal),
