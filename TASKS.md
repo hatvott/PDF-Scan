@@ -37,7 +37,7 @@ Phương án: [[PA_20261212_1837]]. Nhánh feat/ios-subscription (không push).
 - [ ] Sửa CLAUDE.md project: thay "quảng cáo + gỡ quảng cáo" bằng "thuê bao năm + dùng thử 50 trang" sau khi M2 xong
 - [ ] Màn Điều khoản sử dụng (Apple yêu cầu cho thuê bao) + rà lại Chính sách bảo mật
 - [ ] Chỉ tính trang dùng thử khi người dùng xác nhận lô, không tính khi bỏ lô
-- [ ] Chạy lại APK trên máy ảo Pixel_7 sau khi gỡ quảng cáo; ghi BUG_LOG
+- [x] Chạy lại APK trên máy ảo Pixel_7, QA ghi BUG_LOG — 12/12/2026, Round 23 (e55bec1): P1=0, P2=0, 4 P3; analyze sạch, 50/50 test, quét 2 trang -> xuất PDF đạt
 - [ ] Kiểm plugin google_mlkit_document_scanner có làm hỏng build iOS không (chờ: cần Mac/Codemagic)
 - [ ] Thay khóa RevenueCat giữ chỗ (chờ: bạn cung cấp khóa và mã sản phẩm thật trên App Store Connect)
 
@@ -55,8 +55,14 @@ Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). 
 - [x] Chỉ tính trang khi xác nhận lô (chuẩn bị cho giai đoạn 2); cập nhật test; analyze + test sạch — 12/12/2026, commit 692698d/eddb77d/a2c46f8/81f00eb, analyze sạch, 50/50 test
 
 ### Mục tiêu: M3 Rà pháp lý và QA — đạt khi: P1 = 0 và P2 = 0, privacy label khớp SDK
-- [ ] nv:security-phapche rà mô tả, tài trợ, chính sách bảo mật, App Privacy
-- [ ] Chạy lại APK trên máy ảo Pixel_7, nv:qa-lead ghi BUG_LOG; sửa P1/P2
+- [x] nv:security-phapche rà mô tả — 12/12/2026, docs/qa/PHAP_LY_20261212.md (6 điểm cần sửa), tài trợ, chính sách bảo mật, App Privacy
+- [x] Chạy lại APK trên máy ảo Pixel_7, QA ghi BUG_LOG — 12/12/2026, Round 23 (e55bec1): P1=0, P2=0, 4 P3; analyze sạch, 50/50 test, quét 2 trang -> xuất PDF đạt
+- [x] Sửa theo pháp lý: nhãn "Quảng cáo · Tài trợ" cỡ >= 12; sửa câu "không rời thiết bị" (mâu thuẫn Chia sẻ); bỏ mô tả/quyền ảnh chưa dùng (Info.plist, READ_MEDIA_IMAGES); gộp 2 PrivacyScreen, bổ sung Remote Config/Crashlytics ID/quyền chủ thể/thời hạn lưu, thêm bản en; thêm PrivacyInfo.xcprivacy — 12/12/2026, 91cbff3/f194b01/8040f26/17eb636, analyze sạch, 53/53 test (xcprivacy chưa kiểm bằng Xcode)
+- [ ] Crashlytics tắt mặc định và hỏi đồng ý (chờ: bạn chọn - gợi ý: tắt mặc định, hỏi 1 lần ở lần mở đầu)
+- [ ] Lời hứa "Luôn không watermark / No watermark, ever" (chờ: giữ hay đổi thành "Không watermark"? Gợi ý: đổi thành "Không watermark" không có "mãi mãi")
+- [ ] Soạn Điều khoản sử dụng vi/en trước khi bật paywallEnabled (cần luật sư xem; chưa cần cho giai đoạn 1)
 
 ### Mục tiêu: M4 TestFlight — đạt khi: có bản iOS chạy thử trên TestFlight
 - [ ] Build iOS và đưa lên TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, môi trường build Mac hoặc Codemagic; chưa có thì dừng ở bản chạy thử)
+- [ ] Đặt nội dung nhà tài trợ thật hoặc kSponsor=null trước khi nộp (chờ: bạn cho tên/câu/link nhà tài trợ; gợi ý: null cho tới khi có hợp đồng)
+- [ ] Xác nhận email nhận yêu cầu dữ liệu, tên pháp nhân và URL công khai chính sách bảo mật (chờ: bạn cung cấp; email hiện là địa chỉ trong Cài đặt)
