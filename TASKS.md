@@ -98,4 +98,5 @@ Phương án: [[PA_20261212_1931]]. Giả định theo gợi ý: ủng hộ qua 
 ## Đối chiếu mục tiêu cuối (12/12/2026)
 - [x] (12/12/2026: Round 25 chỉ mở app tới Home, không crash; quét/xuất/ủng hộ chưa chạy lại, máy ảo đầy bộ nhớ) Chạy APK thử mới từ HEAD trên máy ảo Pixel_7 (quét lô nhiều trang -> tách -> xuất, mẫu ủng hộ, màn Điều khoản/Chính sách), ghi Round 25 vào BUG_LOG; Round 24 mới chỉ kiểm tĩnh
 - [ ] Kiểm tiêu chí "10 trang quét trong 1 phiên" trên máy thật là điều kiện đạt mục tiêu quét lô (chờ: cắm điện thoại Android, bật Gỡ lỗi USB; gợi ý: nếu không có máy thật, chấp nhận kiểm 10 trang trên máy ảo và ghi rõ giới hạn)
-- [ ] Giải phóng bộ nhớ máy ảo Pixel_7 (xóa app thừa hoặc wipe data), rồi chạy lại trên APK mới: quét lô nhiều trang -> tách -> xuất 2 PDF, màn ủng hộ, Điều khoản; ghi Round 26 vào BUG_LOG (Round 25 chưa phủ các luồng này)
+- [x] (12/12/2026: Round 26 đạt quét lô->xuất PDF không watermark; chưa kiểm tách tài liệu, ủng hộ, Điều khoản; không xóa app khác trên máy ảo, đủ chạy được) Giải phóng bộ nhớ máy ảo Pixel_7 (xóa app thừa hoặc wipe data), rồi chạy lại trên APK mới: quét lô nhiều trang -> tách -> xuất 2 PDF, màn ủng hộ, Điều khoản; ghi Round 26 vào BUG_LOG (Round 25 chưa phủ các luồng này)
+- [ ] Bổ sung kiểm máy ảo: tách tài liệu ở màn xem lại, thẻ ủng hộ sau lần xuất 2, Cài đặt > Điều khoản; nên viết integration test thay vì bấm adb tay

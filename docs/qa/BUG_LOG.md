@@ -1793,3 +1793,7 @@ Tổng mở Round 23: P1 0, P2 0, P3 4 (cộng P3 cũ R20P3-06..12, R21P3-03).
 ## Round 25 — 12/12/2026 (máy ảo Pixel_7, APK release từ HEAD sau commit "docs(legal)")
 - Cài APK release (60,0 MB; bản debug 212 MB không cài được: máy ảo chỉ còn ~520 MB trống). Mở app: chọn ngôn ngữ -> giới thiệu -> Home (Single Scan, Batch Scan, Gallery, AI Clean), không crash (logcat -b crash trống). Ảnh: docs/qa/shots/qa_25_*.png.
 - Chưa chạy lại trên máy ảo: quét lô -> tách -> xuất (đã đạt ở Round 21 trên mã cũ), màn ủng hộ, Điều khoản. Chưa có P1/P2 mới.
+
+## Round 26 — 12/12/2026 (máy ảo Pixel_7, APK release từ HEAD)
+- Đạt: Home > Batch Scan mở bộ quét ML Kit (tự chụp/thủ công), chụp, cắt (Apply), Next -> màn xem lại 1 trang -> màn xuất (mức nén, "Dưới 2 MB/5 MB") -> Lưu & Chia sẻ -> "PDF exported successfully!" + "No watermark added". Không crash. Ảnh qa_26_*.png.
+- Chưa kiểm: nhiều trang (camera ảo chỉ 1 cảnh), tách tài liệu, thẻ ủng hộ, Điều khoản (thao tác adb bằng tay lệch ở bước cuối). Không có P1/P2 mới.
