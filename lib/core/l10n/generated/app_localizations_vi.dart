@@ -473,4 +473,61 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get privacyLastUpdated => 'Cập nhật lần cuối: 12/12/2026';
+
+  @override
+  String get termsTitle => 'Điều khoản sử dụng';
+
+  @override
+  String get termsLastUpdated => 'Bản nháp - cập nhật: 12/12/2026';
+
+  @override
+  String get settingsTerms => 'Điều khoản sử dụng';
+
+  @override
+  String get termsSec1Title => 'Dịch vụ';
+
+  @override
+  String get termsSec1Body =>
+      'Free PDF Scanner quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Hiện tại ứng dụng miễn phí, có thể hiển thị thẻ nhà tài trợ. Chúng tôi có thể thêm tính năng trả phí sau này và sẽ thông báo trước trong ứng dụng.';
+
+  @override
+  String get termsSec2Title => 'Tài liệu của bạn';
+
+  @override
+  String get termsSec2Body =>
+      'Bạn giữ toàn bộ quyền với tài liệu. Tài liệu lưu trên thiết bị và chỉ rời máy khi bạn chọn Chia sẻ. Bạn tự chịu trách nhiệm về nội dung mình quét, chia sẻ và việc có quyền quét tài liệu đó.';
+
+  @override
+  String get termsSec3Title => 'Sử dụng được phép';
+
+  @override
+  String get termsSec3Body =>
+      'Không dùng ứng dụng để vi phạm pháp luật hoặc quyền của người khác.';
+
+  @override
+  String get termsSec4Title => 'Không bảo đảm';
+
+  @override
+  String get termsSec4Body =>
+      'Ứng dụng cung cấp \"như hiện có\". Bạn nên sao lưu tài liệu quan trọng.';
+
+  @override
+  String get termsSec5Title => 'Giới hạn trách nhiệm';
+
+  @override
+  String get termsSec5Body =>
+      'Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm cho thiệt hại gián tiếp hoặc mất dữ liệu do thiết bị.';
+
+  @override
+  String get termsSec6Title => 'Thay đổi';
+
+  @override
+  String get termsSec6Body =>
+      'Chúng tôi có thể cập nhật điều khoản; thay đổi quan trọng được thông báo trong ứng dụng.';
+
+  @override
+  String get termsSec7Title => 'Luật áp dụng';
+
+  @override
+  String get termsSec7Body => 'Pháp luật Việt Nam.';
 }

@@ -14,6 +14,7 @@ import '../../features/premium/paywall_screen.dart';
 import '../../features/onboarding/onboarding_screen.dart';
 import '../../features/onboarding/language_select_screen.dart';
 import '../../features/settings/privacy_screen.dart';
+import '../../features/settings/terms_screen.dart';
 import '../../features/scan/ai_clean_screen.dart';
 import '../../features/documents/document_detail_screen.dart';
 
@@ -34,6 +35,7 @@ abstract final class Routes {
   static const premium = '/premium';
   static const settings = '/settings';
   static const privacy = '/privacy';
+  static const terms = '/terms';
   static const documentDetail = '/document';
 }
 
@@ -136,6 +138,11 @@ GoRouter router(RouterRef ref) {
         path: Routes.privacy,
         name: 'privacy',
         builder: (context, state) => const PrivacyScreen(),
+      ),
+      GoRoute(
+        path: Routes.terms,
+        name: 'terms',
+        builder: (context, state) => const TermsScreen(),
       ),
       GoRoute(
         path: '${Routes.documentDetail}/:id',

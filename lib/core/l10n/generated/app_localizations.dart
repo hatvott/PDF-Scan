@@ -925,6 +925,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Last updated: 12 Dec 2026'**
   String get privacyLastUpdated;
+
+  /// No description provided for @termsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get termsTitle;
+
+  /// No description provided for @termsLastUpdated.
+  ///
+  /// In en, this message translates to:
+  /// **'Draft - last updated: 12 Dec 2026'**
+  String get termsLastUpdated;
+
+  /// No description provided for @settingsTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of Use'**
+  String get settingsTerms;
+
+  /// No description provided for @termsSec1Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Service'**
+  String get termsSec1Title;
+
+  /// No description provided for @termsSec1Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. It is currently free and may show a sponsor card. Paid features may be added later, with notice in the app.'**
+  String get termsSec1Body;
+
+  /// No description provided for @termsSec2Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Your documents'**
+  String get termsSec2Title;
+
+  /// No description provided for @termsSec2Body.
+  ///
+  /// In en, this message translates to:
+  /// **'You keep all rights to your documents. They are stored on your device and leave it only when you choose Share. You are responsible for what you scan and share and for having the right to scan it.'**
+  String get termsSec2Body;
+
+  /// No description provided for @termsSec3Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Acceptable use'**
+  String get termsSec3Title;
+
+  /// No description provided for @termsSec3Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not use the app to break the law or others\' rights.'**
+  String get termsSec3Body;
+
+  /// No description provided for @termsSec4Title.
+  ///
+  /// In en, this message translates to:
+  /// **'No warranty'**
+  String get termsSec4Title;
+
+  /// No description provided for @termsSec4Body.
+  ///
+  /// In en, this message translates to:
+  /// **'The app is provided \"as is\". Back up important documents.'**
+  String get termsSec4Body;
+
+  /// No description provided for @termsSec5Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Liability'**
+  String get termsSec5Title;
+
+  /// No description provided for @termsSec5Body.
+  ///
+  /// In en, this message translates to:
+  /// **'To the extent permitted by law, we are not liable for indirect damages or data loss caused by your device.'**
+  String get termsSec5Body;
+
+  /// No description provided for @termsSec6Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Changes'**
+  String get termsSec6Title;
+
+  /// No description provided for @termsSec6Body.
+  ///
+  /// In en, this message translates to:
+  /// **'We may update these terms; material changes are announced in the app.'**
+  String get termsSec6Body;
+
+  /// No description provided for @termsSec7Title.
+  ///
+  /// In en, this message translates to:
+  /// **'Governing law'**
+  String get termsSec7Title;
+
+  /// No description provided for @termsSec7Body.
+  ///
+  /// In en, this message translates to:
+  /// **'Vietnam.'**
+  String get termsSec7Body;
 }
 
 class _AppLocalizationsDelegate

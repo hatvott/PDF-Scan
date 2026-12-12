@@ -148,5 +148,22 @@
   "@privacySec10Body": {"placeholders": {"email": {"type": "String"}}},
   "privacyController": "Operated by: {name}",
   "@privacyController": {"placeholders": {"name": {"type": "String"}}},
-  "privacyLastUpdated": "Last updated: 12 Dec 2026"
+  "privacyLastUpdated": "Last updated: 12 Dec 2026",
+  "termsTitle": "Terms of Use",
+  "termsLastUpdated": "Draft - last updated: 12 Dec 2026",
+  "settingsTerms": "Terms of Use",
+  "termsSec1Title": "Service",
+  "termsSec1Body": "Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. It is currently free and may show a sponsor card. Paid features may be added later, with notice in the app.",
+  "termsSec2Title": "Your documents",
+  "termsSec2Body": "You keep all rights to your documents. They are stored on your device and leave it only when you choose Share. You are responsible for what you scan and share and for having the right to scan it.",
+  "termsSec3Title": "Acceptable use",
+  "termsSec3Body": "Do not use the app to break the law or others' rights.",
+  "termsSec4Title": "No warranty",
+  "termsSec4Body": "The app is provided \"as is\". Back up important documents.",
+  "termsSec5Title": "Liability",
+  "termsSec5Body": "To the extent permitted by law, we are not liable for indirect damages or data loss caused by your device.",
+  "termsSec6Title": "Changes",
+  "termsSec6Body": "We may update these terms; material changes are announced in the app.",
+  "termsSec7Title": "Governing law",
+  "termsSec7Body": "Vietnam."
 }

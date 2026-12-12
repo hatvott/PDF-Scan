@@ -141,5 +141,22 @@
   "@privacySec10Body": {"placeholders": {"email": {"type": "String"}}},
   "privacyController": "Đơn vị vận hành: {name}",
   "@privacyController": {"placeholders": {"name": {"type": "String"}}},
-  "privacyLastUpdated": "Cập nhật lần cuối: 12/12/2026"
+  "privacyLastUpdated": "Cập nhật lần cuối: 12/12/2026",
+  "termsTitle": "Điều khoản sử dụng",
+  "termsLastUpdated": "Bản nháp - cập nhật: 12/12/2026",
+  "settingsTerms": "Điều khoản sử dụng",
+  "termsSec1Title": "Dịch vụ",
+  "termsSec1Body": "Free PDF Scanner quét tài liệu bằng camera, tạo PDF và lưu trên thiết bị của bạn. Hiện tại ứng dụng miễn phí, có thể hiển thị thẻ nhà tài trợ. Chúng tôi có thể thêm tính năng trả phí sau này và sẽ thông báo trước trong ứng dụng.",
+  "termsSec2Title": "Tài liệu của bạn",
+  "termsSec2Body": "Bạn giữ toàn bộ quyền với tài liệu. Tài liệu lưu trên thiết bị và chỉ rời máy khi bạn chọn Chia sẻ. Bạn tự chịu trách nhiệm về nội dung mình quét, chia sẻ và việc có quyền quét tài liệu đó.",
+  "termsSec3Title": "Sử dụng được phép",
+  "termsSec3Body": "Không dùng ứng dụng để vi phạm pháp luật hoặc quyền của người khác.",
+  "termsSec4Title": "Không bảo đảm",
+  "termsSec4Body": "Ứng dụng cung cấp \"như hiện có\". Bạn nên sao lưu tài liệu quan trọng.",
+  "termsSec5Title": "Giới hạn trách nhiệm",
+  "termsSec5Body": "Trong phạm vi pháp luật cho phép, chúng tôi không chịu trách nhiệm cho thiệt hại gián tiếp hoặc mất dữ liệu do thiết bị.",
+  "termsSec6Title": "Thay đổi",
+  "termsSec6Body": "Chúng tôi có thể cập nhật điều khoản; thay đổi quan trọng được thông báo trong ứng dụng.",
+  "termsSec7Title": "Luật áp dụng",
+  "termsSec7Body": "Pháp luật Việt Nam."
 }

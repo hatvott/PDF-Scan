@@ -465,4 +465,61 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get privacyLastUpdated => 'Last updated: 12 Dec 2026';
+
+  @override
+  String get termsTitle => 'Terms of Use';
+
+  @override
+  String get termsLastUpdated => 'Draft - last updated: 12 Dec 2026';
+
+  @override
+  String get settingsTerms => 'Terms of Use';
+
+  @override
+  String get termsSec1Title => 'Service';
+
+  @override
+  String get termsSec1Body =>
+      'Free PDF Scanner scans documents with your camera and creates PDFs stored on your device. It is currently free and may show a sponsor card. Paid features may be added later, with notice in the app.';
+
+  @override
+  String get termsSec2Title => 'Your documents';
+
+  @override
+  String get termsSec2Body =>
+      'You keep all rights to your documents. They are stored on your device and leave it only when you choose Share. You are responsible for what you scan and share and for having the right to scan it.';
+
+  @override
+  String get termsSec3Title => 'Acceptable use';
+
+  @override
+  String get termsSec3Body =>
+      'Do not use the app to break the law or others\' rights.';
+
+  @override
+  String get termsSec4Title => 'No warranty';
+
+  @override
+  String get termsSec4Body =>
+      'The app is provided \"as is\". Back up important documents.';
+
+  @override
+  String get termsSec5Title => 'Liability';
+
+  @override
+  String get termsSec5Body =>
+      'To the extent permitted by law, we are not liable for indirect damages or data loss caused by your device.';
+
+  @override
+  String get termsSec6Title => 'Changes';
+
+  @override
+  String get termsSec6Body =>
+      'We may update these terms; material changes are announced in the app.';
+
+  @override
+  String get termsSec7Title => 'Governing law';
+
+  @override
+  String get termsSec7Body => 'Vietnam.';
 }

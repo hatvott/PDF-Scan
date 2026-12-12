@@ -34,9 +34,9 @@ Phương án: [[PA_20261212_1837]]. Nhánh feat/ios-subscription (không push).
 - [x] M3: kênh iOS VisionKit (Swift + Dart) — 12/12/2026, c208b93, CHƯA build được (cần Mac)
 - [ ] M4: QA + pháp lý (privacy label, điều khoản thuê bao), cập nhật BUG_LOG
 - [ ] M5: TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, App Store Connect, khóa RevenueCat; chưa có thì dừng ở bản chạy thử)
-- [ ] Sửa CLAUDE.md project: thay "quảng cáo + gỡ quảng cáo" bằng "thuê bao năm + dùng thử 50 trang" sau khi M2 xong
-- [ ] Màn Điều khoản sử dụng (Apple yêu cầu cho thuê bao) + rà lại Chính sách bảo mật
-- [ ] Chỉ tính trang dùng thử khi người dùng xác nhận lô, không tính khi bỏ lô
+- [x] (đã làm 12/12/2026 ở mục Nguyên tắc & đầu ra) Sửa CLAUDE.md project: thay "quảng cáo + gỡ quảng cáo" bằng "thuê bao năm + dùng thử 50 trang" sau khi M2 xong
+- [x] Màn Điều khoản sử dụng (Apple yêu cầu cho thuê bao) + rà lại Chính sách bảo mật — 12/12/2026, màn Điều khoản en+vi trong Cài đặt > Pháp lý (bản nháp, chưa qua luật sư, chưa có mục thuê bao); analyze sạch, 53/53 test; chính sách bảo mật đã rà ở mục pháp lý
+- [x] Chỉ tính trang dùng thử khi người dùng xác nhận lô — 12/12/2026, đã làm ở kế hoạch miễn phí có tài trợ M2
 - [x] Chạy lại APK trên máy ảo Pixel_7, QA ghi BUG_LOG — 12/12/2026, Round 23 (e55bec1): P1=0, P2=0, 4 P3; analyze sạch, 50/50 test, quét 2 trang -> xuất PDF đạt
 - [x] Kiểm plugin google_mlkit_document_scanner trên iOS — 12/12/2026, plugin 0.1.0 chỉ có stub iOS (.m, phụ thuộc Flutter, podspec iOS 12, app đặt 13), không kéo ML Kit iOS nên không làm hỏng build; build thật vẫn cần Mac
 - [ ] Thay khóa RevenueCat giữ chỗ (chờ: bạn cung cấp khóa và mã sản phẩm thật trên App Store Connect)

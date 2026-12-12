@@ -85,6 +85,11 @@ class SettingsScreen extends ConsumerWidget {
             title: l10n.settingsPrivacyPolicy,
             onTap: () => context.push(Routes.privacy),
           ),
+          _SettingsTile(
+            icon: Icons.description_outlined,
+            title: l10n.settingsTerms,
+            onTap: () => context.push(Routes.terms),
+          ),
           const Divider(height: 1),
           _SectionHeader(l10n.settingsSupport),
           _SettingsTile(
