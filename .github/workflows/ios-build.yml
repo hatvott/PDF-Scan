@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/ios-subscription]
-    paths: ['ios/**', 'lib/**', '.github/workflows/ios-build.yml']
+    paths: ['ios/**', 'lib/**', 'pubspec.yaml', '.github/workflows/ios-build.yml']
   pull_request:
     paths: ['lib/**', 'ios/**', 'pubspec.yaml', '.github/workflows/ios-build.yml']
 
