@@ -107,7 +107,7 @@ Phương án: [[PA_20261212_2149]]. Nhánh feat/ios-subscription.
 - [x] Viết ios-build.yml (macos-latest, analyze, test, build ios --no-codesign, artifact) — 12/12/2026
 ### Mục tiêu: M2 chạy lần đầu — đạt khi: workflow chạy xanh trên GitHub
 - [x] Push nhánh feat/ios-subscription lên origin — 12/12/2026, đã push (kèm trigger push cho nhánh)
-- [ ] Chạy workflow và xem kết quả (chờ: gh đăng nhập tài khoản hatvosp không thấy repo hatvott/PDF-Scan nên tôi không đọc được kết quả; gợi ý: bạn mở tab Actions của repo xem run "iOS build" (tự chạy khi push) và gửi log lỗi, hoặc chạy `gh auth login` bằng tài khoản hatvott)
+- [ ] Chạy workflow và xem kết quả (chờ: job không khởi động, GitHub báo lỗi thanh toán/hạn mức chi tiêu của tài khoản hatvott; đã thử đọc log bằng token git, run 48987931644. Gợi ý: vào GitHub Settings > Billing, bật hạn mức chi tiêu Actions (repo private, macOS tính phút x10) hoặc đổi repo sang public, rồi báo tôi chạy lại)
 ### Mục tiêu: M3 sửa lỗi build — đạt khi: flutter build ios xong, có Runner-unsigned.zip
 - [ ] Sửa lỗi build iOS nếu có (Swift/VisionKit/pod)
 ### Mục tiêu: M4 TestFlight — đạt khi: bản trên TestFlight
