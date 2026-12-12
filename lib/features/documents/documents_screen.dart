@@ -51,7 +51,7 @@ class HomeScreen extends ConsumerWidget {
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => context.push(Routes.scan),
         backgroundColor: AppColors.primary,
-        foregroundColor: Colors.white,
+        foregroundColor: AppColors.onPrimary,
         icon: const Icon(Icons.document_scanner_rounded),
         label: const Text('Scan', style: TextStyle(fontWeight: FontWeight.w700)),
       ),
@@ -131,9 +131,9 @@ class _ActionCard extends StatelessWidget {
       child: Padding(
         padding: const EdgeInsets.all(16),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(icon, color: color == AppColors.primary ? AppColors.onPrimary : Colors.white, size: 28),
+          Icon(icon, color: (color == AppColors.primary || color == const Color(0xFFF59E0B)) ? AppColors.onPrimary : Colors.white, size: 28),
           const Spacer(),
-          Text(label, style: TextStyle(color: color == AppColors.primary ? AppColors.onPrimary : Colors.white, fontWeight: FontWeight.w800, fontSize: 14)),
+          Text(label, style: TextStyle(color: (color == AppColors.primary || color == const Color(0xFFF59E0B)) ? AppColors.onPrimary : Colors.white, fontWeight: FontWeight.w800, fontSize: 14)),
         ]),
       ),
     ),

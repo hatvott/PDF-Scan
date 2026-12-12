@@ -58,7 +58,7 @@ class _CameraScreenState extends ConsumerState<CameraScreen> {
   Widget build(BuildContext context) {
     final camState = ref.watch(cameraSessionProvider);
     return Scaffold(
-      backgroundColor: const Color(0xFF0F1117),
+      backgroundColor: AppColors.background,
       body: Stack(children: [
         // Viewfinder
         if (_cameraReady && _ctrl != null)
@@ -127,7 +127,7 @@ class _BottomToolbar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Container(
-    color: const Color(0xFF1C2128),
+    color: AppColors.surface,
     padding: EdgeInsets.only(
       top: 16, bottom: MediaQuery.of(context).padding.bottom + 16, left: 32, right: 32),
     child: Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [

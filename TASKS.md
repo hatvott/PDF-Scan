@@ -137,6 +137,6 @@ Phương án: [[PA_20261212_2328]]. Dừng ở S2 để người dùng chọn A/
 ### Mục tiêu: S3 áp vào app — đạt khi: flutter analyze và test qua, màn thật khớp mẫu
 - [x] Sửa app_colors, app_theme, component chung — 12/12/2026, theme tối style C (nhấn #C8F169), AppTheme.dark là theme duy nhất
 - [x] Áp vào 3 màn chính (quét lô, xem lại, xuất xong) — 12/12/2026, thay màu cứng bằng AppColors, nút chụp lớn 76px màu nhấn; chưa kiểm bằng ảnh chụp thật
-- [ ] Áp vào các màn còn lại
+- [x] Áp vào các màn còn lại — 12/12/2026, thay hết màu cứng ở documents, camera, scan, thẻ tài liệu; analyze sạch
 ### Mục tiêu: S4 nghiệm thu — đạt khi: ảnh chụp thật gửi người dùng, build lại APK và ipa
 - [ ] Chụp màn thật, build APK và ipa cùng M5

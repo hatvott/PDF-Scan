@@ -175,7 +175,7 @@ class DocumentCard extends ConsumerWidget {
             SizedBox(
               height: 120,
               child: Container(
-                color: const Color(0xFFF0F0F0),
+                color: AppColors.border,
                 child: hasPdf
                     ? const Center(
                         child: Icon(
