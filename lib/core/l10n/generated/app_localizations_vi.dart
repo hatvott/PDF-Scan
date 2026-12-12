@@ -360,7 +360,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'Quá nhiều trang để đạt giới hạn dung lượng. Hãy tách thành nhiều file.';
 
   @override
-  String get sponsorLabel => 'Tài trợ';
+  String get sponsorLabel => 'Quảng cáo · Tài trợ';
 
   @override
   String get settingsAbout => 'Giới thiệu';

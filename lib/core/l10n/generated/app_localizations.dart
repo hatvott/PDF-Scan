@@ -731,7 +731,7 @@ abstract class AppLocalizations {
   /// No description provided for @sponsorLabel.
   ///
   /// In en, this message translates to:
-  /// **'Sponsored'**
+  /// **'Ad · Sponsored'**
   String get sponsorLabel;
 
   /// No description provided for @settingsAbout.

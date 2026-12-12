@@ -107,7 +107,7 @@
   "presetUnder5mb": "Dưới 5 MB",
   "presetCapCaption": "Giới hạn cho mỗi file",
   "sizeLimitMissed": "Quá nhiều trang để đạt giới hạn dung lượng. Hãy tách thành nhiều file.",
-  "sponsorLabel": "Tài trợ",
+  "sponsorLabel": "Quảng cáo · Tài trợ",
   "settingsAbout": "Giới thiệu",
   "settingsAboutText": "Free PDF Scanner dùng miễn phí và có nhà tài trợ đồng hành. Mọi PDF xuất ra đều không watermark, tài liệu nằm trên máy bạn. Sau này chúng tôi có thể thêm tính năng trả phí và sẽ báo trước trong ứng dụng."
 }

@@ -349,7 +349,7 @@ class AppLocalizationsZh extends AppLocalizations {
       'Too many pages to fit the size limit. Split into more files.';
 
   @override
-  String get sponsorLabel => 'Sponsored';
+  String get sponsorLabel => 'Ad · Sponsored';
 
   @override
   String get settingsAbout => 'About';

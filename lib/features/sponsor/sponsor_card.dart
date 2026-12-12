@@ -5,6 +5,9 @@ import '../../core/config/sponsor_config.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
 
+const double sponsorLabelFontSize = 12;
+const Color sponsorLabelColor = AppColors.textSecondary;
+
 /// Static sponsor card. Renders nothing when [sponsor] is null. Never blocks
 /// anything: it is a plain row, tappable only when a link is configured.
 class SponsorCard extends StatelessWidget {
@@ -35,12 +38,14 @@ class SponsorCard extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text(l10n.sponsorLabel.toUpperCase(),
+          // Legal: the card is an ad, so the label must be clearly readable
+          // (>= 12 px, contrast >= 4.5:1 on the card surface).
+          Text(l10n.sponsorLabel,
+              key: const ValueKey('sponsor_label'),
               style: const TextStyle(
-                  fontSize: 10,
-                  letterSpacing: 0.8,
+                  fontSize: sponsorLabelFontSize,
                   fontWeight: FontWeight.w700,
-                  color: AppColors.textSecondary)),
+                  color: sponsorLabelColor)),
           const SizedBox(height: 4),
           Text(s.name,
               style: const TextStyle(

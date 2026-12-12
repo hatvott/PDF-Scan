@@ -114,7 +114,7 @@
   "presetUnder5mb": "Under 5 MB",
   "presetCapCaption": "Limit per file",
   "sizeLimitMissed": "Too many pages to fit the size limit. Split into more files.",
-  "sponsorLabel": "Sponsored",
+  "sponsorLabel": "Ad · Sponsored",
   "settingsAbout": "About",
   "settingsAboutText": "Free PDF Scanner is free to use and supported by sponsors. Every PDF is exported without a watermark, and your documents stay on your device. We may add paid features in the future; we will tell you in the app first."
 }
