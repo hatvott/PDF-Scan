@@ -66,7 +66,8 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   // ---------------------------------------------------------------------------
 
   Future<void> _onScanTapped() async {
-    // Trial used up and no subscription: open the paywall, do not scan.
+    // Trial used up and no subscription (paywall on): open it, do not scan.
+    // Pages are counted later, when the user confirms the export.
     final budget = requestScanBudget(context, ref);
     if (budget == 0) return;
 
@@ -75,7 +76,6 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
 
     final paths =
         await ref.read(scanSessionProvider.notifier).scan(maxPages: budget);
-    await recordScannedPages(ref, paths.length);
 
     if (!mounted) return;
 

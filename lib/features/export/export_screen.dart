@@ -3,12 +3,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../core/config/sponsor_config.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/pdf/pdf_builder.dart';
 import '../../core/router/app_router.dart';
 import '../../core/theme/app_colors.dart';
 import '../../core/theme/app_text_styles.dart';
 import '../../core/utils/file_size_formatter.dart';
+import '../premium/scan_gate.dart';
+import '../sponsor/sponsor_card.dart';
 import 'export_provider.dart';
 
 class ExportScreen extends ConsumerStatefulWidget {
@@ -21,6 +24,9 @@ class ExportScreen extends ConsumerStatefulWidget {
 }
 
 class _ExportScreenState extends ConsumerState<ExportScreen> {
+  // Trial pages are counted once per export, only when the PDFs are built.
+  bool _counted = false;
+
   @override
   void initState() {
     super.initState();
@@ -40,6 +46,13 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         SnackBar(content: Text(AppLocalizations.of(context).exportFailed)),
       );
       return;
+    }
+
+    if (!_counted) {
+      _counted = true;
+      await recordScannedPages(
+          ref, widget.groups.fold(0, (n, g) => n + g.length));
+      if (!mounted) return;
     }
 
     final done = await showModalBottomSheet<bool>(
@@ -349,7 +362,7 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
     return SafeArea(
-      child: Padding(
+      child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(24, 28, 24, 16),
         child: Column(
           mainAxisSize: MainAxisSize.min,
@@ -415,6 +428,10 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
                   style: const TextStyle(color: AppColors.warning, fontSize: 13)),
             ],
             const SizedBox(height: 12),
+
+            // Static sponsor card (hidden when no sponsor is configured).
+            const SponsorCard(),
+            if (kSponsor != null) const SizedBox(height: 12),
 
             // Share button
             SizedBox(
