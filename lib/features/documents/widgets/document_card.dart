@@ -2,7 +2,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
+import '../../../core/utils/share_files.dart';
 
 import '../../../core/l10n/generated/app_localizations.dart';
 import '../../../core/providers/core_providers.dart';
@@ -67,9 +67,9 @@ class DocumentCard extends ConsumerWidget {
     }
   }
 
-  Future<void> _share() async {
+  Future<void> _share(BuildContext context) async {
     if (document.pdfPath == null) return;
-    await Share.shareXFiles([XFile(document.pdfPath!)]);
+    await shareFiles(context, [document.pdfPath!]);
   }
 
   Future<void> _delete(BuildContext context, WidgetRef ref) async {
@@ -134,7 +134,7 @@ class DocumentCard extends ConsumerWidget {
               onTap: document.pdfPath != null
                   ? () {
                       Navigator.of(ctx).pop();
-                      _share();
+                      _share(context);
                     }
                   : null,
             ),

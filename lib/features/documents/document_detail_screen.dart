@@ -7,7 +7,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:printing/printing.dart';
-import 'package:share_plus/share_plus.dart';
+import '../../core/utils/share_files.dart';
 import 'documents_provider.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
@@ -43,7 +43,7 @@ class DocumentDetailScreen extends ConsumerWidget {
             icon: const Icon(Icons.share_outlined),
             onPressed: () async {
               if (doc.pdfPath != null) {
-                await Share.shareXFiles([XFile(AppPaths.resolve(doc.pdfPath!))]);
+                await shareFiles(context, [doc.pdfPath!]);
               }
             },
           ),
@@ -89,7 +89,7 @@ class DocumentDetailScreen extends ConsumerWidget {
                 child: FilledButton.icon(
                   icon: const Icon(Icons.share),
                   label: Text(l10n.exportShare),
-                  onPressed: () => Share.shareXFiles([XFile(AppPaths.resolve(doc.pdfPath!))]),
+                  onPressed: () => shareFiles(context, [doc.pdfPath!]),
                 ),
               ),
             ),

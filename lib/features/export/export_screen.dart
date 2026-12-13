@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
-import 'package:share_plus/share_plus.dart';
+import '../../core/utils/share_files.dart';
 
 import '../../core/providers/core_providers.dart';
 import '../../core/support/prompt_policy.dart';
@@ -97,7 +97,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
 
   Future<void> _shareAgain() async {
     final paths = ref.read(exportSessionProvider).pdfPaths;
-    await Share.shareXFiles([for (final f in paths) XFile(f)]);
+    await shareFiles(context, paths);
   }
 
   @override
@@ -461,7 +461,7 @@ class _ExportSuccessSheet extends StatefulWidget {
 
 class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
   Future<void> _onShare() async {
-    await Share.shareXFiles([for (final f in widget.pdfPaths) XFile(f)]);
+    await shareFiles(context, widget.pdfPaths);
   }
 
   void _onDone() => Navigator.of(context).pop(true);
