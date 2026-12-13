@@ -188,18 +188,18 @@ Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. T
 Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push khi chưa duyệt).
 
 ### Mục tiêu: M1 Số đo gốc — đạt khi: có bảng thời gian từng bước cho 10 trang trong docs/qa/Hieu_nang_20261213.md
-- [ ] Thêm bộ bấm giờ (debug) cho xử lý trang, dựng PDF, OCR, thumbnail
-- [ ] Đo 10 trang trên máy ảo Android, ghi cột "trước"
+- [x] Thêm bộ bấm giờ — 13/12/2026, bench test/bench/perf_bench_test.dart (BENCH=1) thay vì bấm giờ trong app
+- [x] Đo 10 trang cột "trước" — 13/12/2026, đo trên máy tính với ảnh tổng hợp (không phải máy ảo/máy thật), docs/qa/Hieu_nang_20261213.md
 
 ### Mục tiêu: M2 Sửa phần quét và xem lại — đạt khi: trang đầu hiện dưới 2 giây, xử lý nền 10 trang dưới 10 giây, test sạch
-- [ ] Straighten: đo độ nghiêng/hướng trên ảnh ~600 px, chỉ giải mã nguyên ảnh khi cần xoay
-- [ ] Xoay 180° chỉ khi ảnh có chữ, một lần nhận chữ trên ảnh nhỏ, bỏ file tạm
-- [ ] Xử lý nền song song 3-4 isolate, trang đầu hiện ngay
+- [x] Straighten (13/12/2026, 4767fd4): đo độ nghiêng/hướng trên ảnh ~600 px, chỉ giải mã nguyên ảnh khi cần xoay
+- [x] Xoay 180° (13/12/2026, 4767fd4): chỉ khi ảnh có chữ, một lần nhận chữ trên ảnh nhỏ, bỏ file tạm
+- [x] Xử lý nền song song (13/12/2026, 4767fd4): 3-4 isolate, trang đầu hiện ngay
 
 ### Mục tiêu: M3 Sửa phần xuất — đạt khi: xuất 10 trang mức Cân bằng dưới 8 giây, dung lượng không đổi
-- [ ] Nén trang song song, ước lượng chất lượng trên ảnh nhỏ rồi nén thật một lần
-- [ ] Thumbnail chạy song song với dựng PDF; OCR/làm sạch song song theo trang
+- [x] Nén trang song song (13/12/2026, 4767fd4; xuất 10 trang dưới 2 MB 21,7s -> 7,2s trên máy tính):, ước lượng chất lượng trên ảnh nhỏ rồi nén thật một lần
+- [x] Thumbnail chạy song song với dựng PDF; OCR/làm sạch song song theo trang
 
 ### Mục tiêu: M4 QA và build — đạt khi: analyze/test sạch, P1=0, P2=0, có APK và ipa mới, bảng trước/sau
-- [ ] Đo lại cột "sau", analyze, test, ghi Hieu_nang_20261213.md và BUG_LOG
-- [ ] Build APK; push chờ duyệt để CI build ipa
+- [x] Đo lại cột "sau", analyze, test, ghi Hieu_nang_20261213.md — 13/12/2026, analyze sạch, 77 test đạt (BUG_LOG chưa ghi vòng mới; chưa có QA trên máy thật)
+- [ ] Push để CI build ipa và build APK (chờ: duyệt push feat/ios-subscription; sau đó kiểm trên iPhone thật)
