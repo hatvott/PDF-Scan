@@ -17,28 +17,67 @@ class UpsideDown {
     return t.text.replaceAll(RegExp(r'\s'), '').length;
   }
 
+  /// Pages reading at least this many characters upright are not flipped,
+  /// so the second recognition pass is skipped.
+  static const _clearlyUpright = 400;
+
+  /// Longest side of the copies given to the recognizer; enough to read text,
+  /// far cheaper than the full-size photo.
+  static const _probeSide = 1200;
+
+  /// Decodes once off the UI thread and writes the upright and the 180 degree
+  /// copies at probe size. Returns false when the image cannot be read.
+  static bool _writeProbes(List<String> a) {
+    final decoded = img.decodeImage(File(a[0]).readAsBytesSync());
+    if (decoded == null) return false;
+    var small = img.bakeOrientation(decoded);
+    if (small.width >= small.height && small.width > _probeSide) {
+      small = img.copyResize(small, width: _probeSide);
+    } else if (small.height > small.width && small.height > _probeSide) {
+      small = img.copyResize(small, height: _probeSide);
+    }
+    File(a[1]).writeAsBytesSync(img.encodeJpg(small, quality: 85));
+    File(a[2]).writeAsBytesSync(
+        img.encodeJpg(img.copyRotate(small, angle: 180), quality: 85));
+    return true;
+  }
+
+  static void _rotateFull(List<String> a) {
+    final decoded = img.decodeImage(File(a[0]).readAsBytesSync());
+    if (decoded == null) return;
+    final turned = img.copyRotate(img.bakeOrientation(decoded), angle: 180);
+    File(a[1]).writeAsBytesSync(img.encodeJpg(turned, quality: 92));
+  }
+
   /// Returns the path of a corrected copy, or [path] when upright / unsure.
   static Future<String> fix(String path) async {
     // iOS: VisionKit already orients pages; skipped to avoid the native
     // text recognizer and a heavy full-size decode right after scanning.
     if (kIsWeb || !Platform.isAndroid) return path;
+    final dot = path.lastIndexOf('.');
+    final stem = dot < 0 ? path : path.substring(0, dot);
+    final probeUp = '${stem}_p0.jpg';
+    final probeDown = '${stem}_p1.jpg';
     final recognizer = TextRecognizer(script: TextRecognitionScript.latin);
     try {
-      final decoded = img.decodeImage(await File(path).readAsBytes());
-      if (decoded == null) return path;
-      final turned = img.copyRotate(decoded, angle: 180);
-      final dot = path.lastIndexOf('.');
-      final target = '${dot < 0 ? path : path.substring(0, dot)}_r.jpg';
-      await File(target).writeAsBytes(img.encodeJpg(turned, quality: 92));
-      final a = await _chars(recognizer, path);
-      final b = await _chars(recognizer, target);
-      if (shouldFlip(a, b)) return target;
-      await File(target).delete();
-      return path;
+      final ok = await compute(_writeProbes, [path, probeUp, probeDown]);
+      if (!ok) return path;
+      final a = await _chars(recognizer, probeUp);
+      if (a >= _clearlyUpright) return path;
+      final b = await _chars(recognizer, probeDown);
+      if (!shouldFlip(a, b)) return path;
+      final target = '${stem}_r.jpg';
+      await compute(_rotateFull, [path, target]);
+      return target;
     } catch (_) {
       return path;
     } finally {
       await recognizer.close();
+      for (final f in [probeUp, probeDown]) {
+        try {
+          File(f).deleteSync();
+        } catch (_) {}
+      }
     }
   }
 }

@@ -63,7 +63,7 @@ Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). 
 - [x] Soạn Điều khoản sử dụng vi/en — 12/12/2026, dự thảo docs/legal/Dieu_khoan_su_dung_DU_THAO_20261212.md (chưa qua luật sư; còn trống tên pháp nhân, email, URL; chưa nối vào app)
 
 ### Mục tiêu: M4 TestFlight — đạt khi: có bản iOS chạy thử trên TestFlight
-- [ ] Build iOS và đưa lên TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, môi trường build Mac hoặc Codemagic; chưa có thì dừng ở bản chạy thử)
+- [ ] Build iOS và đưa lên TestFlight (bản chưa ký đã build trên GitHub Actions macos-latest, không cần Mac hay Codemagic; chỉ bước ký + TestFlight chờ tài khoản Apple Developer 99 USD/năm)
 - [ ] Đặt nội dung nhà tài trợ thật hoặc kSponsor=null trước khi nộp (chờ: bạn cho tên/câu/link nhà tài trợ; gợi ý: null cho tới khi có hợp đồng)
 - [ ] Xác nhận email nhận yêu cầu dữ liệu, tên pháp nhân và URL công khai chính sách bảo mật (chờ: bạn cung cấp; email hiện là địa chỉ trong Cài đặt)
 
@@ -139,7 +139,7 @@ Phương án: [[PA_20261212_2328]]. Dừng ở S2 để người dùng chọn A/
 - [x] Áp vào 3 màn chính (quét lô, xem lại, xuất xong) — 12/12/2026, thay màu cứng bằng AppColors, nút chụp lớn 76px màu nhấn; chưa kiểm bằng ảnh chụp thật
 - [x] Áp vào các màn còn lại — 12/12/2026, thay hết màu cứng ở documents, camera, scan, thẻ tài liệu; analyze sạch
 ### Mục tiêu: S4 nghiệm thu — đạt khi: ảnh chụp thật gửi người dùng, build lại APK và ipa
-- [ ] Chụp màn thật, build APK và ipa cùng M5 (13/12/2026: đã build APK mới output/2026-12/FreePDFScanner_thu_47f1ebf_20261213.apk, 90 MB, gồm xem trước PDF cuộn và nút Scan lô; còn chụp màn thật, ipa và icon chờ bạn chốt)
+- [ ] Chụp màn thật, build APK và ipa cùng M5 (13/12/2026: APK mới từ HEAD 7428b78 có premium + icon B + VHS: output/2026-12/FreePDFScanner_thu_7428b78_20261213.apk, 92 MB; 13/12/2026: đã build APK mới output/2026-12/FreePDFScanner_thu_47f1ebf_20261213.apk, 90 MB, gồm xem trước PDF cuộn và nút Scan lô; còn chụp màn thật; ipa chưa ký build bằng GitHub Actions (workflow_dispatch trên feat/ios-subscription), cần chạy lại cho HEAD mới; icon B đã áp)
 
 ## Kế hoạch: Quét nhanh, tự xoay thẳng, tự mở khi mở app (duyệt 12/12/2026)
 Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text Recognition cho 180°, (b) vẫn hiện xem lại với nút Xuất PDF nổi bật, (c) khay hỏi sau chọn ngôn ngữ.
@@ -161,7 +161,8 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 - [ ] Kiểm 10 ảnh chụp thật và đo thời gian trên máy (chờ: cắm điện thoại Android hoặc gửi 10 ảnh chụp tài liệu nghiêng/ngang/ngược; gợi ý: gửi ảnh qua Telegram)
 - [x] Gộp nhánh song-song/par1-1213-000521 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
 - [x] Gộp nhánh song-song/par1-1213-003529 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
-- [x] Gộp nhánh song-song/par1-1213-004236 — 13/12/2026, merge (xung đột arb/pubspec đã giải, giữ cả hai bên), analyze sạch, 77/77 test, đã xóa worktree và nhánh; còn nhánh par1-1213-013403 chưa gộp
+- [x] Gộp nhánh song-song/par1-1213-004236 — 13/12/2026, merge (xung đột arb/pubspec đã giải, giữ cả hai bên), analyze sạch, 77/77 test, đã xóa worktree và nhánh
+- [x] Gộp nhánh song-song/par1-1213-013403 (icon TrayScan phương án B) — 13/12/2026, merge sạch, analyze sạch; icon B áp vào Android/iOS (cần bạn xác nhận chốt B)
 
 ## Kế hoạch: Đồng bộ chủ thể VHS, giới thiệu chéo app và cộng đồng (duyệt 13/12/2026)
 Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. Tên pháp nhân đầy đủ, danh sách app khác, link cộng đồng chưa có: dùng cờ ẩn và để chờ.
@@ -181,3 +182,24 @@ Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. T
 - [x] (13/12/2026: docs/qa/PHAP_LY_GIOI_THIEU_CHEO_20261213.md, Round 27 P1=0 P2=0; làm khác phương án: bỏ thẻ ở màn xuất theo khuyến nghị pháp lý, giữ mục Cài đặt) Rà pháp lý (nv:security-phapche), cập nhật bảng App Privacy, QA ghi BUG_LOG
 - [x] (13/12/2026: APK thử output/2026-12/FreePDFScanner_thu_vhs_20261213.apk, 90 MB; NOTES.md đã cập nhật) Build APK thử, cập nhật NOTES.md và TASKS.md
 - [ ] (chờ: bạn cung cấp tên pháp nhân VHS, email chung, danh sách app VHS khác kèm link cửa hàng, link cộng đồng)
+- [x] Gộp nhánh song-song/par1-1213-013403 (7 commit, còn file chưa commit; việc song song «Chốt phương án B») vào nhánh đang làm: xem diff, chạy test, merge; xong thì git worktree remove D:\1.OSP\PDF Scan\.claude\worktrees\par1-1213-013403 và xóa nhánh
+
+## Kế hoạch: Tăng tốc quét và xử lý từng bước (duyệt 13/12/2026)
+Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push khi chưa duyệt).
+
+### Mục tiêu: M1 Số đo gốc — đạt khi: có bảng thời gian từng bước cho 10 trang trong docs/qa/Hieu_nang_20261213.md
+- [ ] Thêm bộ bấm giờ (debug) cho xử lý trang, dựng PDF, OCR, thumbnail
+- [ ] Đo 10 trang trên máy ảo Android, ghi cột "trước"
+
+### Mục tiêu: M2 Sửa phần quét và xem lại — đạt khi: trang đầu hiện dưới 2 giây, xử lý nền 10 trang dưới 10 giây, test sạch
+- [ ] Straighten: đo độ nghiêng/hướng trên ảnh ~600 px, chỉ giải mã nguyên ảnh khi cần xoay
+- [ ] Xoay 180° chỉ khi ảnh có chữ, một lần nhận chữ trên ảnh nhỏ, bỏ file tạm
+- [ ] Xử lý nền song song 3-4 isolate, trang đầu hiện ngay
+
+### Mục tiêu: M3 Sửa phần xuất — đạt khi: xuất 10 trang mức Cân bằng dưới 8 giây, dung lượng không đổi
+- [ ] Nén trang song song, ước lượng chất lượng trên ảnh nhỏ rồi nén thật một lần
+- [ ] Thumbnail chạy song song với dựng PDF; OCR/làm sạch song song theo trang
+
+### Mục tiêu: M4 QA và build — đạt khi: analyze/test sạch, P1=0, P2=0, có APK và ipa mới, bảng trước/sau
+- [ ] Đo lại cột "sau", analyze, test, ghi Hieu_nang_20261213.md và BUG_LOG
+- [ ] Build APK; push chờ duyệt để CI build ipa

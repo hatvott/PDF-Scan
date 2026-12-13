@@ -28,14 +28,22 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
   /// Straightens pages in the background; a page replaced meanwhile by a
   /// reorder or delete is looked up by its original path.
   Future<void> _straightenAll() async {
-    for (final original in List<String>.from(widget.pages)) {
-      final fixed = await UpsideDown.fix(
-          await AutoStraighten.straightenFile(original));
-      if (!mounted) return;
-      if (fixed == original) continue;
-      final i = _pages.indexOf(original);
-      if (i >= 0) setState(() => _pages[i] = fixed);
+    // Up to 3 pages at once (each runs in its own isolate); results are
+    // applied as they finish, so the first pages show corrected soonest.
+    final queue = List<String>.from(widget.pages);
+    Future<void> worker() async {
+      while (queue.isNotEmpty && mounted) {
+        final original = queue.removeAt(0);
+        final fixed = await UpsideDown.fix(
+            await AutoStraighten.straightenFile(original));
+        if (!mounted) return;
+        if (fixed == original) continue;
+        final i = _pages.indexOf(original);
+        if (i >= 0) setState(() => _pages[i] = fixed);
+      }
     }
+
+    await Future.wait([for (var k = 0; k < 3; k++) worker()]);
   }
 
   void _deletePage(int index) {

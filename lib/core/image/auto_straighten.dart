@@ -115,10 +115,20 @@ class AutoStraighten {
     final decoded = img.decodeImage(File(path).readAsBytesSync());
     if (decoded == null) return path;
     final before = img.bakeOrientation(decoded);
-    final skew = estimateSkew(before);
-    final sideways = isSideways(before);
+    // Measure on a small copy: the projection search only needs ~400 px.
+    final big = math.max(before.width, before.height);
+    final small = big > 600
+        ? (before.width >= before.height
+            ? img.copyResize(before, width: 600)
+            : img.copyResize(before, height: 600))
+        : before;
+    final sideways = isSideways(small);
+    final upright = sideways ? img.copyRotate(small, angle: 90) : small;
+    final skew = estimateSkew(upright);
     if (skew.abs() < 0.5 && !sideways) return path;
-    final out = straighten(decoded);
+    var out = before;
+    if (sideways) out = img.copyRotate(out, angle: 90);
+    if (skew.abs() >= 0.5) out = rotateOnWhite(out, -skew);
     final dot = path.lastIndexOf('.');
     final target = '${dot < 0 ? path : path.substring(0, dot)}_s.jpg';
     File(target).writeAsBytesSync(img.encodeJpg(out, quality: 92));

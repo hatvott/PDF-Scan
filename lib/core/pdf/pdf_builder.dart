@@ -86,8 +86,20 @@ Uint8List compressPage(Uint8List bytes, CompressionPreset preset,
 
   if (budget != null) {
     late Uint8List out;
+    // Each rung is smaller than the last, so resize from the previous rung
+    // instead of the full-size photo every time.
+    var current = image;
+    var currentSide = max(image.width, image.height);
     for (final (side, quality) in _ladder) {
-      out = _encode(image, side, quality);
+      if (side < currentSide) {
+        current = current.width >= current.height
+            ? img.copyResize(current,
+                width: side, interpolation: img.Interpolation.average)
+            : img.copyResize(current,
+                height: side, interpolation: img.Interpolation.average);
+        currentSide = side;
+      }
+      out = img.encodeJpg(current, quality: quality);
       if (out.length <= budget) break;
     }
     return out;
@@ -116,15 +128,32 @@ abstract final class PdfBuilder {
     final cap = preset.maxBytes;
     var remaining = cap == null ? 0 : cap - _fileOverhead;
 
-    for (var i = 0; i < imagePaths.length; i++) {
-      final path = imagePaths[i];
-      // Bytes left over by earlier (smaller) pages go to the later ones.
+    // Pages compress 4 at a time in parallel isolates. Size-capped presets
+    // work in waves: each wave gets an equal share of what is left, and bytes
+    // saved by small pages flow to the next wave.
+    final prepared = <int, Uint8List>{};
+    Future<void> prepare(int from, int to) {
       final budget = cap == null
           ? null
-          : remaining ~/ (imagePaths.length - i) - _pageOverhead;
-      final bytes = await Isolate.run(() async =>
-          compressPage(await File(path).readAsBytes(), preset, budget: budget));
-      remaining -= bytes.length + _pageOverhead;
+          : remaining ~/ (imagePaths.length - from) - _pageOverhead;
+      return Future.wait([
+        for (var k = from; k < to; k++)
+          Isolate.run(() async => compressPage(
+                  await File(imagePaths[k]).readAsBytes(), preset,
+                  budget: budget))
+              .then((b) => prepared[k] = b),
+      ]).then((_) {
+        for (var k = from; k < to; k++) {
+          remaining -= prepared[k]!.length + _pageOverhead;
+        }
+      });
+    }
+
+    for (var i = 0; i < imagePaths.length; i++) {
+      if (!prepared.containsKey(i)) {
+        await prepare(i, min(i + 4, imagePaths.length));
+      }
+      final bytes = prepared.remove(i)!;
 
       // No dpi: with one, the pdf package resamples and stores raw pixels
       // instead of embedding the JPEG, which inflates the file many times.

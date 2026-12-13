@@ -138,12 +138,19 @@ class ExportSession extends _$ExportSession {
     final autoName = state.autoName && access.canUse(PremiumFeature.autoName);
     try {
       var overLimit = false;
+      // Thumbnails of each part's first page start now and finish while the
+      // PDFs are being built.
+      final stamp = DateTime.now().millisecondsSinceEpoch;
+      final thumbJobs = [
+        for (var i = 0; i < state.groups.length; i++)
+          AppPaths.saveThumbnail(state.groups[i].first, '${stamp}_$i'),
+      ];
       for (final group in state.groups) {
         final pages = clean ? await _clean(group) : group;
         List<OcrPage?>? ocr;
         if (searchable || autoName) {
           final service = OcrService();
-          ocr = [for (final page in pages) await service.recognize(page)];
+          ocr = await Future.wait([for (final page in pages) service.recognize(page)]);
         }
         final name = autoName ? suggestFileName(ocr?.first, DateTime.now()) : null;
         final path = await PdfBuilder.build(
@@ -164,8 +171,8 @@ class ExportSession extends _$ExportSession {
         final cap = state.preset.maxBytes;
         if (cap != null && size > cap) overLimit = true;
         final now = DateTime.now();
-        final id = '${now.millisecondsSinceEpoch}_$i';
-        final thumb = await AppPaths.saveThumbnail(pages.first, id);
+        final id = '${stamp}_$i';
+        final thumb = await thumbJobs[i];
         await ref.read(documentStoreProvider).save(ScannedDocument(
               id: id,
               name: p.basenameWithoutExtension(built[i]),
