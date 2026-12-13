@@ -96,7 +96,8 @@ class PurchaseService extends ChangeNotifier {
     try {
       final url = (await Purchases.getCustomerInfo()).managementURL;
       if (url == null) return false;
-      return launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication);
+      return await launchUrl(Uri.parse(url),
+          mode: LaunchMode.externalApplication);
     } catch (_) {
       return false;
     }
