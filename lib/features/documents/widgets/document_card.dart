@@ -1,4 +1,4 @@
-﻿import 'dart:io';
+import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -19,6 +19,7 @@ class Document {
   final DateTime createdAt;
   final int pageCount;
   final String? pdfPath;
+  final String? thumbPath;
 
   const Document({
     required this.id,
@@ -26,6 +27,7 @@ class Document {
     required this.createdAt,
     required this.pageCount,
     this.pdfPath,
+    this.thumbPath,
   });
 }
 
@@ -176,7 +178,11 @@ class DocumentCard extends ConsumerWidget {
               height: 120,
               child: Container(
                 color: AppColors.border,
-                child: hasPdf
+                child: (document.thumbPath != null &&
+                        File(document.thumbPath!).existsSync())
+                    ? Image.file(File(document.thumbPath!),
+                        fit: BoxFit.cover, cacheWidth: 360)
+                    : hasPdf
                     ? const Center(
                         child: Icon(
                           Icons.picture_as_pdf_outlined,

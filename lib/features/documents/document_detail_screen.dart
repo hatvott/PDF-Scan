@@ -1,4 +1,5 @@
-﻿// lib/features/documents/document_detail_screen.dart
+// lib/features/documents/document_detail_screen.dart
+import '../../core/storage/app_paths.dart';
 import 'dart:io';
 import '../../core/theme/app_colors.dart';
 import 'dart:typed_data';
@@ -42,7 +43,7 @@ class DocumentDetailScreen extends ConsumerWidget {
             icon: const Icon(Icons.share_outlined),
             onPressed: () async {
               if (doc.pdfPath != null) {
-                await Share.shareXFiles([XFile(doc.pdfPath!)]);
+                await Share.shareXFiles([XFile(AppPaths.resolve(doc.pdfPath!))]);
               }
             },
           ),
@@ -72,8 +73,8 @@ class DocumentDetailScreen extends ConsumerWidget {
 
         // PDF preview (first page thumbnail or placeholder)
         Expanded(
-          child: doc.pdfPath != null && File(doc.pdfPath!).existsSync()
-            ? _PdfPreview(pdfPath: doc.pdfPath!)
+          child: doc.pdfPath != null && File(AppPaths.resolve(doc.pdfPath!)).existsSync()
+            ? _PdfPreview(pdfPath: AppPaths.resolve(doc.pdfPath!))
             : const Center(child: Icon(Icons.picture_as_pdf, size: 80, color: AppColors.primary)),
         ),
 
@@ -88,7 +89,7 @@ class DocumentDetailScreen extends ConsumerWidget {
                 child: FilledButton.icon(
                   icon: const Icon(Icons.share),
                   label: Text(l10n.exportShare),
-                  onPressed: () => Share.shareXFiles([XFile(doc.pdfPath!)]),
+                  onPressed: () => Share.shareXFiles([XFile(AppPaths.resolve(doc.pdfPath!))]),
                 ),
               ),
             ),
@@ -123,7 +124,7 @@ class DocumentDetailScreen extends ConsumerWidget {
       await ref.read(documentStoreProvider).delete(doc.id);
       // Delete PDF file from disk if it exists
       if (doc.pdfPath != null) {
-        await File(doc.pdfPath!).delete().catchError((Object _) => File(doc.pdfPath!));
+        await File(AppPaths.resolve(doc.pdfPath!)).delete().catchError((Object _) => File(AppPaths.resolve(doc.pdfPath!)));
       }
       if (context.mounted) {
         // Force documentsProvider to re-read from Hive

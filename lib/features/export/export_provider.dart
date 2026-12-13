@@ -7,6 +7,7 @@ import '../../core/pdf/pdf_builder.dart';
 import '../../core/premium/premium_feature.dart';
 import '../../core/services/enhance_service.dart';
 import '../../core/providers/core_providers.dart';
+import '../../core/storage/app_paths.dart';
 import '../../core/storage/models/scanned_document.dart';
 import '../documents/documents_provider.dart';
 
@@ -163,11 +164,13 @@ class ExportSession extends _$ExportSession {
         final cap = state.preset.maxBytes;
         if (cap != null && size > cap) overLimit = true;
         final now = DateTime.now();
+        final id = '${now.millisecondsSinceEpoch}_$i';
+        final thumb = await AppPaths.saveThumbnail(pages.first, id);
         await ref.read(documentStoreProvider).save(ScannedDocument(
-              id: '${now.millisecondsSinceEpoch}_$i',
+              id: id,
               name: p.basenameWithoutExtension(built[i]),
               pdfPath: built[i],
-              thumbPaths: List<String>.from(pages),
+              thumbPaths: [if (thumb != null) thumb],
               pageCount: pages.length,
               createdAt: now,
               fileSizeBytes: size,

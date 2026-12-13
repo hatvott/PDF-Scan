@@ -19,7 +19,9 @@ class UpsideDown {
 
   /// Returns the path of a corrected copy, or [path] when upright / unsure.
   static Future<String> fix(String path) async {
-    if (kIsWeb || !(Platform.isAndroid || Platform.isIOS)) return path;
+    // iOS: VisionKit already orients pages; skipped to avoid the native
+    // text recognizer and a heavy full-size decode right after scanning.
+    if (kIsWeb || !Platform.isAndroid) return path;
     final recognizer = TextRecognizer(script: TextRecognitionScript.latin);
     try {
       final decoded = img.decodeImage(await File(path).readAsBytes());

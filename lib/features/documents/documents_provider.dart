@@ -1,3 +1,4 @@
+import '../../core/storage/app_paths.dart';
 import 'package:riverpod_annotation/riverpod_annotation.dart';
 import '../../core/providers/core_providers.dart';
 import 'widgets/document_card.dart';
@@ -26,7 +27,10 @@ final documentsProvider = Provider<AsyncValue<List<Document>>>((ref) {
           name: d.name,
           createdAt: d.createdAt,
           pageCount: d.pageCount,
-          pdfPath: d.pdfPath,
+          pdfPath: AppPaths.resolve(d.pdfPath),
+          thumbPath: d.thumbPaths.isEmpty
+              ? null
+              : AppPaths.resolve(d.thumbPaths.first),
         ),
       )
       .toList();
