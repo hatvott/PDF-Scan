@@ -258,5 +258,17 @@
   "paywallFeatureAiClean": "AI Làm sạch mọi trang",
   "paywallManage": "Quản lý hoặc hủy thuê bao",
   "paywallTrialNote": "Dùng thử miễn phí 7 ngày, sau đó tính theo năm. Hủy bất kỳ lúc nào trong tài khoản cửa hàng.",
-  "settingsSupportTitle": "Ủng hộ tác giả"
+  "settingsSupportTitle": "Ủng hộ tác giả",
+  "filterOriginal": "Gốc",
+  "filterAuto": "Tự động",
+  "filterMagic": "Màu rực",
+  "filterBw": "Đen trắng",
+  "filterGray": "Xám",
+  "filterSharp": "Sắc nét",
+  "filterBright": "Sáng",
+  "applyAllPages": "Áp dụng cho mọi trang",
+  "editPage": "Chỉnh trang",
+  "rotateRight": "Xoay",
+  "applyFilterToAll": "Áp cho tất cả",
+  "processingPages": "Đang chuẩn bị các trang…"
 }

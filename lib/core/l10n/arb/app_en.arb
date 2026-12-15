@@ -310,5 +310,17 @@
   "paywallFeatureAiClean": "AI Clean for every page",
   "paywallManage": "Manage or cancel subscription",
   "paywallTrialNote": "7-day free trial, then yearly. Cancel any time in your store account.",
-  "settingsSupportTitle": "Support the author"
+  "settingsSupportTitle": "Support the author",
+  "filterOriginal": "Original",
+  "filterAuto": "Auto",
+  "filterMagic": "Vivid",
+  "filterBw": "B&W",
+  "filterGray": "Gray",
+  "filterSharp": "Sharp",
+  "filterBright": "Bright",
+  "applyAllPages": "Apply to all pages",
+  "editPage": "Edit page",
+  "rotateRight": "Rotate",
+  "applyFilterToAll": "Apply to all",
+  "processingPages": "Preparing pages…"
 }

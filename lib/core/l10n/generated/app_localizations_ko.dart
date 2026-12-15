@@ -663,4 +663,40 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get settingsSupportTitle => 'Support the author';
+
+  @override
+  String get filterOriginal => 'Original';
+
+  @override
+  String get filterAuto => 'Auto';
+
+  @override
+  String get filterMagic => 'Vivid';
+
+  @override
+  String get filterBw => 'B&W';
+
+  @override
+  String get filterGray => 'Gray';
+
+  @override
+  String get filterSharp => 'Sharp';
+
+  @override
+  String get filterBright => 'Bright';
+
+  @override
+  String get applyAllPages => 'Apply to all pages';
+
+  @override
+  String get editPage => 'Edit page';
+
+  @override
+  String get rotateRight => 'Rotate';
+
+  @override
+  String get applyFilterToAll => 'Apply to all';
+
+  @override
+  String get processingPages => 'Preparing pages…';
 }

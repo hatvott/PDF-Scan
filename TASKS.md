@@ -203,3 +203,10 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 ### Mục tiêu: M4 QA và build — đạt khi: analyze/test sạch, P1=0, P2=0, có APK và ipa mới, bảng trước/sau
 - [x] Đo lại cột "sau", analyze, test, ghi Hieu_nang_20261213.md — 13/12/2026, analyze sạch, 77 test đạt (BUG_LOG chưa ghi vòng mới; chưa có QA trên máy thật)
 - [ ] Push để CI build ipa và build APK (chờ: duyệt push feat/ios-subscription; sau đó kiểm trên iPhone thật)
+
+## Kế hoạch: Chất lượng quét và filter (tự lập 15/12/2026)
+### Mục tiêu: M1 Filter đẹp, giữ màu — đạt khi: ≥6 filter giữ màu dấu/chữ ký, chọn được cho cả lô và từng trang
+- [x] Bộ lọc mới (Tự động, Màu rực, Đen trắng, Xám, Sắc nét, Sáng, Gốc): khử bóng, nền trắng, giữ màu; 6 test mới, analyze sạch, 83 test đạt — 15/12/2026, lib/features/enhance/image_filters.dart
+- [x] Màn xem lại (lô và lẻ): dải filter cho cả lô, chạm trang để chỉnh riêng + xoay, xuất bake filter — 15/12/2026, lib/features/batch_scan/page_editor_screen.dart
+- [ ] Kiểm trên máy thật với ảnh chụp thật (chờ: gửi 10 ảnh tài liệu thật hoặc cắm máy Android; chỉnh ngưỡng Đen trắng/Tự động theo ảnh thật)
+- [ ] Push và build ipa/APK mới (chờ: duyệt push)

@@ -1285,6 +1285,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Support the author'**
   String get settingsSupportTitle;
+
+  /// No description provided for @filterOriginal.
+  ///
+  /// In en, this message translates to:
+  /// **'Original'**
+  String get filterOriginal;
+
+  /// No description provided for @filterAuto.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto'**
+  String get filterAuto;
+
+  /// No description provided for @filterMagic.
+  ///
+  /// In en, this message translates to:
+  /// **'Vivid'**
+  String get filterMagic;
+
+  /// No description provided for @filterBw.
+  ///
+  /// In en, this message translates to:
+  /// **'B&W'**
+  String get filterBw;
+
+  /// No description provided for @filterGray.
+  ///
+  /// In en, this message translates to:
+  /// **'Gray'**
+  String get filterGray;
+
+  /// No description provided for @filterSharp.
+  ///
+  /// In en, this message translates to:
+  /// **'Sharp'**
+  String get filterSharp;
+
+  /// No description provided for @filterBright.
+  ///
+  /// In en, this message translates to:
+  /// **'Bright'**
+  String get filterBright;
+
+  /// No description provided for @applyAllPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to all pages'**
+  String get applyAllPages;
+
+  /// No description provided for @editPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit page'**
+  String get editPage;
+
+  /// No description provided for @rotateRight.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate'**
+  String get rotateRight;
+
+  /// No description provided for @applyFilterToAll.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply to all'**
+  String get applyFilterToAll;
+
+  /// No description provided for @processingPages.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing pages…'**
+  String get processingPages;
 }
 
 class _AppLocalizationsDelegate

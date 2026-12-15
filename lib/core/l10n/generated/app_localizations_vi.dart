@@ -670,4 +670,40 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get settingsSupportTitle => 'Ủng hộ tác giả';
+
+  @override
+  String get filterOriginal => 'Gốc';
+
+  @override
+  String get filterAuto => 'Tự động';
+
+  @override
+  String get filterMagic => 'Màu rực';
+
+  @override
+  String get filterBw => 'Đen trắng';
+
+  @override
+  String get filterGray => 'Xám';
+
+  @override
+  String get filterSharp => 'Sắc nét';
+
+  @override
+  String get filterBright => 'Sáng';
+
+  @override
+  String get applyAllPages => 'Áp dụng cho mọi trang';
+
+  @override
+  String get editPage => 'Chỉnh trang';
+
+  @override
+  String get rotateRight => 'Xoay';
+
+  @override
+  String get applyFilterToAll => 'Áp cho tất cả';
+
+  @override
+  String get processingPages => 'Đang chuẩn bị các trang…';
 }
