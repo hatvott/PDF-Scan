@@ -29,10 +29,7 @@ jobs:
           gid="a4544345-6db5-43af-aa79-1daf63fd97da"
           u=r("GET","/v1/users/dcb13d8f-a388-45f2-8e37-6f07ca73a6e0")["data"]["attributes"]
           em=u["username"]
-          bt=r("GET","/v1/betaTesters?filter[email]="+urllib.parse.quote(em))
-          print("TESTERS",len((bt or {}).get("data",[])))
-          for x in (bt or {}).get("data",[]):
-              print("ADD",r("POST",f"/v1/betaGroups/{gid}/relationships/betaTesters",{"data":[{"type":"betaTesters","id":x["id"]}]}) is not None)
+          print("NEW",r("POST","/v1/betaTesters",{"data":{"type":"betaTesters","attributes":{"email":em,"firstName":u.get("firstName") or "VHS","lastName":u.get("lastName") or "Admin"},"relationships":{"betaGroups":{"data":[{"type":"betaGroups","id":gid}]}}}}) is not None)
           x=r("GET",f"/v1/betaGroups/{gid}/betaTesters")
           print("MEMBERS",len((x or {}).get("data",[])))
           x=r("GET","/v1/builds?filter[app]=6852667122&filter[betaGroups]="+gid)
