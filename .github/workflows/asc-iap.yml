@@ -1,0 +1,43 @@
+name: ASC tạo sản phẩm IAP (nháp)
+on:
+  push:
+    branches: [feat/ios-subscription]
+    paths: ['.github/workflows/asc-iap.yml']
+jobs:
+  iap:
+    runs-on: ubuntu-latest
+    env:
+      KID: ${{ secrets.ASC_KEY_ID }}
+      ISS: ${{ secrets.ASC_ISSUER_ID }}
+      P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - run: pip install pyjwt cryptography -q
+      - run: |
+          python - <<'PY'
+          import os,time,json,jwt,urllib.request,urllib.error
+          APP="6852667122"
+          t=jwt.encode({"iss":os.environ["ISS"],"exp":int(time.time())+1100,"aud":"appstoreconnect-v1"},os.environ["P8"],algorithm="ES256",headers={"kid":os.environ["KID"]})
+          def call(m,u,b=None):
+              r=urllib.request.Request("https://api.appstoreconnect.apple.com"+u,method=m,data=json.dumps(b).encode() if b else None,headers={"Authorization":"Bearer "+t,"Content-Type":"application/json"})
+              try: return json.load(urllib.request.urlopen(r))
+              except urllib.error.HTTPError as e: return {"http":e.code,"body":e.read().decode()[:400]}
+          have=call("GET",f"/v1/apps/{APP}/inAppPurchasesV2?limit=50")
+          print("IAP có sẵn:",[x["attributes"]["productId"] for x in have.get("data",[])] if "data" in have else have)
+          exist={x["attributes"]["productId"] for x in have.get("data",[])}
+          for n in (2,5,10,20):
+              pid=f"tip_{n}"
+              if pid in exist: continue
+              r=call("POST","/v2/inAppPurchases",{"data":{"type":"inAppPurchases","attributes":{"name":f"Tip {n} USD","productId":pid,"inAppPurchaseType":"CONSUMABLE"},"relationships":{"app":{"data":{"type":"apps","id":APP}}}}})
+              print(pid,"->",r.get("data",{}).get("id") or r)
+          g=call("GET",f"/v1/apps/{APP}/subscriptionGroups")
+          gid=(g.get("data") or [{}])[0].get("id")
+          if not gid:
+              r=call("POST","/v1/subscriptionGroups",{"data":{"type":"subscriptionGroups","attributes":{"referenceName":"Scanee Pro"},"relationships":{"app":{"data":{"type":"apps","id":APP}}}}})
+              gid=r.get("data",{}).get("id"); print("group",gid or r)
+          if gid:
+              s=call("GET",f"/v1/subscriptionGroups/{gid}/subscriptions")
+              if "pro_yearly" not in [x["attributes"]["productId"] for x in s.get("data",[])]:
+                  r=call("POST","/v1/subscriptions",{"data":{"type":"subscriptions","attributes":{"name":"Scanee Pro yearly","productId":"pro_yearly","subscriptionPeriod":"ONE_YEAR","groupLevel":1},"relationships":{"group":{"data":{"type":"subscriptionGroups","id":gid}}}}})
+                  print("pro_yearly ->",r.get("data",{}).get("id") or r)
+              else: print("pro_yearly đã có")
+          PY
