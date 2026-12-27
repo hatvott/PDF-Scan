@@ -17,7 +17,7 @@ jobs:
           echo "${{ secrets.ASC_KEY_P8 }}" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
           pip install pyjwt cryptography
           python3 - <<'PY'
-          import os,time,json,urllib.request,jwt
+          import os,time,json,urllib.request,urllib.parse,jwt
           k=os.environ["ASC_KEY_ID"]
           t=jwt.encode({"iss":os.environ["ASC_ISSUER_ID"],"exp":int(time.time())+600,"aud":"appstoreconnect-v1"},open(os.path.expanduser(f"~/.appstoreconnect/private_keys/AuthKey_{k}.p8")).read(),algorithm="ES256",headers={"kid":k})
           def r(m,p,b=None):
@@ -27,8 +27,14 @@ jobs:
               except urllib.error.HTTPError as e:
                   print("LOI",e.code,e.read().decode()[:400]); return None
           gid="a4544345-6db5-43af-aa79-1daf63fd97da"
+          u=r("GET","/v1/users/dcb13d8f-a388-45f2-8e37-6f07ca73a6e0")["data"]["attributes"]
+          em=u["username"]
+          bt=r("GET","/v1/betaTesters?filter[email]="+urllib.parse.quote(em))
+          print("TESTERS",len((bt or {}).get("data",[])))
+          for x in (bt or {}).get("data",[]):
+              print("ADD",r("POST",f"/v1/betaGroups/{gid}/relationships/betaTesters",{"data":[{"type":"betaTesters","id":x["id"]}]}) is not None)
           x=r("GET",f"/v1/betaGroups/{gid}/betaTesters")
-          print("MEMBERS",[(m["attributes"]["email"][:3]+"***",m["attributes"]["state"]) for m in (x or {}).get("data",[])])
-          x=r("GET",f"/v1/betaGroups/{gid}/builds")
+          print("MEMBERS",len((x or {}).get("data",[])))
+          x=r("GET","/v1/builds?filter[app]=6852667122&filter[betaGroups]="+gid)
           print("BUILDS",[b["attributes"]["version"] for b in (x or {}).get("data",[])])
           PY
