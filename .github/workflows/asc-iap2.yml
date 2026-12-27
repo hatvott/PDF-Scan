@@ -1,0 +1,51 @@
+name: ASC hoàn thiện IAP
+on:
+  push:
+    branches: [feat/ios-subscription]
+    paths: ['.github/workflows/asc-iap2.yml']
+jobs:
+  iap:
+    runs-on: ubuntu-latest
+    env:
+      KID: ${{ secrets.ASC_KEY_ID }}
+      ISS: ${{ secrets.ASC_ISSUER_ID }}
+      P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - run: pip install pyjwt cryptography -q
+      - run: |
+          python - <<'PY'
+          import os,time,json,jwt,urllib.request,urllib.error
+          t=jwt.encode({"iss":os.environ["ISS"],"exp":int(time.time())+1100,"aud":"appstoreconnect-v1"},os.environ["P8"],algorithm="ES256",headers={"kid":os.environ["KID"]})
+          def call(m,u,b=None):
+              r=urllib.request.Request("https://api.appstoreconnect.apple.com"+u,method=m,data=json.dumps(b).encode() if b else None,headers={"Authorization":"Bearer "+t,"Content-Type":"application/json"})
+              try:
+                  x=urllib.request.urlopen(r).read(); return json.loads(x) if x else {}
+              except urllib.error.HTTPError as e: return {"http":e.code,"body":e.read().decode()[:500]}
+          def pts(u):
+              out=[];n=u+"&limit=200"
+              while n:
+                  r=call("GET",n); out+=r.get("data",[])
+                  n=(r.get("links",{}).get("next") or "").replace("https://api.appstoreconnect.apple.com","") or None
+              return out
+          tips={"tip_2":("6852733301","1.99"),"tip_5":("6852733302","4.99"),"tip_10":("6852733456","9.99"),"tip_20":("6852733507","19.99")}
+          names={"tip_2":("Ủng hộ 2 USD","Cảm ơn tác giả"),"tip_5":("Ủng hộ 5 USD","Cảm ơn tác giả"),"tip_10":("Ủng hộ 10 USD","Cảm ơn tác giả"),"tip_20":("Ủng hộ 20 USD","Cảm ơn tác giả")}
+          for pid,(iid,price) in tips.items():
+              for loc,nm,ds in (("vi",names[pid][0],"Ủng hộ tác giả, không mở khóa gì"),("en-US",f"Tip {price}","Support the author, unlocks nothing")):
+                  r=call("POST","/v1/inAppPurchaseLocalizations",{"data":{"type":"inAppPurchaseLocalizations","attributes":{"locale":loc,"name":nm,"description":ds},"relationships":{"inAppPurchaseV2":{"data":{"type":"inAppPurchases","id":iid}}}}})
+                  print(pid,loc,"ok" if "data" in r else r)
+              pp=[p for p in pts(f"/v2/inAppPurchases/{iid}/pricePoints?filter[territory]=USA") if p["attributes"]["customerPrice"]==price]
+              if not pp: print(pid,"không thấy price point",price); continue
+              r=call("POST","/v1/inAppPurchasePriceSchedules",{"data":{"type":"inAppPurchasePriceSchedules","relationships":{"inAppPurchase":{"data":{"type":"inAppPurchases","id":iid}},"baseTerritory":{"data":{"type":"territories","id":"USA"}},"manualPrices":{"data":[{"type":"inAppPurchasePrices","id":"${p}"}]}}},"included":[{"type":"inAppPurchasePrices","id":"${p}","attributes":{"startDate":None},"relationships":{"inAppPurchasePricePoint":{"data":{"type":"inAppPurchasePricePoints","id":pp[0]["id"]}}}}]})
+              print(pid,"giá",price,"ok" if "data" in r else r)
+          sid="6852733308"
+          for loc,nm,ds in (("vi","Scanee Pro 1 năm","AI nâng cao chạy trên máy"),("en-US","Scanee Pro yearly","Advanced on-device AI")):
+              r=call("POST","/v1/subscriptionLocalizations",{"data":{"type":"subscriptionLocalizations","attributes":{"locale":loc,"name":nm,"description":ds},"relationships":{"subscription":{"data":{"type":"subscriptions","id":sid}}}}})
+              print("pro",loc,"ok" if "data" in r else r)
+          sp=[p for p in pts(f"/v1/subscriptions/{sid}/pricePoints?filter[territory]=USA") if p["attributes"]["customerPrice"]=="19.99"]
+          if sp:
+              r=call("POST","/v1/subscriptionPrices",{"data":{"type":"subscriptionPrices","attributes":{"startDate":None,"preserveCurrentPrice":False},"relationships":{"subscription":{"data":{"type":"subscriptions","id":sid}},"subscriptionPricePoint":{"data":{"type":"subscriptionPricePoints","id":sp[0]["id"]}}}}})
+              print("pro giá 19.99","ok" if "data" in r else r)
+              r=call("POST","/v1/subscriptionIntroductoryOffers",{"data":{"type":"subscriptionIntroductoryOffers","attributes":{"duration":"ONE_WEEK","offerMode":"FREE_TRIAL","numberOfPeriods":1},"relationships":{"subscription":{"data":{"type":"subscriptions","id":sid}}}}})
+              print("pro dùng thử 7 ngày","ok" if "data" in r else r)
+          else: print("pro: không thấy price point 19.99")
+          PY
