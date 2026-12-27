@@ -1,4 +1,4 @@
-name: ASC hoàn thiện IAP pro
+name: ASC IAP pro lan 2
 on:
   push:
     branches: [feat/ios-subscription]
@@ -28,6 +28,9 @@ jobs:
                   n=(r.get("links",{}).get("next") or "").replace("https://api.appstoreconnect.apple.com","") or None
               return out
           sid="6852733308"
+          ter=[x["id"] for x in pts("/v1/territories?x=1")]
+          r=call("POST","/v1/subscriptionAvailabilities",{"data":{"type":"subscriptionAvailabilities","attributes":{"availableInNewTerritories":True},"relationships":{"subscription":{"data":{"type":"subscriptions","id":sid}},"availableTerritories":{"data":[{"type":"territories","id":i} for i in ter]}}}})
+          print("pro availability",len(ter),"ok" if "data" in r else r)
           sp=[p for p in pts(f"/v1/subscriptions/{sid}/pricePoints?filter[territory]=USA") if p["attributes"]["customerPrice"]=="19.99"]
           if sp:
               r=call("POST","/v1/subscriptionPrices",{"data":{"type":"subscriptionPrices","attributes":{"startDate":None,"preserveCurrentPrice":False},"relationships":{"subscription":{"data":{"type":"subscriptions","id":sid}},"territory":{"data":{"type":"territories","id":"USA"}},"subscriptionPricePoint":{"data":{"type":"subscriptionPricePoints","id":sp[0]["id"]}}}}})
