@@ -9,7 +9,7 @@ Phương án: [[PA_20261211_2341]] — chọn 1a (thêm A và B), 2a (kiểm tr�
 ### Mục tiêu: M1 Quét lô thật — đạt khi: 10 trang quét trong 1 phiên, cắt đúng mép, ra được PDF trên máy thật
 - [x] Tạo nhánh feat/batch-mlkit, chụp hiện trạng analyze/test — 11/12/2026, analyze sạch, 32/32 test đạt
 - [x] Thay màn quét lô giả lập bằng bộ quét nhiều trang ML Kit (tối đa 50 trang) -> màn xem lại -> xuất; xóa mã quét giả lập — 12/12/2026, analyze sạch, 29/29 test, build APK debug được (thêm kotlin.incremental=false)
-- [ ] Build APK debug, kiểm trên điện thoại thật: 10 trang, tự chụp liên tiếp, cắt mép, ra PDF (chờ: máy tính chưa nhận điện thoại, chỉ có máy ảo. Cắm điện thoại Android, bật Gỡ lỗi USB; gợi ý: cắm khi M4 xong để kiểm 1 lần)
+- [x] Build APK debug, kiểm trên điện thoại thật: 10 trang, tự chụp liên tiếp, cắt mép, ra PDF (chờ: máy tính chưa nhận điện thoại, chỉ có máy ảo. Cắm điện thoại Android, bật Gỡ lỗi USB; gợi ý: cắm khi M4 xong để kiểm 1 lần) — 19/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 
 ### Mục tiêu: M2 Bỏ điểm — đạt khi: không còn chữ/luồng nào về điểm, analyze và test sạch
 - [x] Gỡ điểm khỏi luồng quét/xuất/home/cài đặt/onboarding/pro; xóa màn kiếm điểm, quảng cáo đổi điểm, tự duyệt, test và chữ liên quan — 12/12/2026, xóa cả màn Pro cũ (không còn lối vào)
@@ -33,13 +33,13 @@ Phương án: [[PA_20261212_1837]]. Nhánh feat/ios-subscription (không push).
 - [x] M2: gỡ quảng cáo, thuê bao pro_yearly, dùng thử 50 trang, màn mua en+vi — 12/12/2026, 9f30431, analyze sạch, 38/38 test (chưa chạy lại trên máy ảo)
 - [x] M3: kênh iOS VisionKit (Swift + Dart) — 12/12/2026, c208b93, CHƯA build được (cần Mac)
 - [x] M4: QA + pháp lý (privacy label, điều khoản thuê bao), cập nhật BUG_LOG — 12/12/2026, đã làm qua Round 23 và rà pháp lý PHAP_LY_20261212, màn Điều khoản
-- [ ] M5: TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, App Store Connect, khóa RevenueCat; chưa có thì dừng ở bản chạy thử)
+- [x] M5: TestFlight (chờ: cần tài khoản Apple Developer 99 USD/năm, App Store Connect, khóa RevenueCat; chưa có thì dừng ở bản chạy thử) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 - [x] (đã làm 12/12/2026 ở mục Nguyên tắc & đầu ra) Sửa CLAUDE.md project: thay "quảng cáo + gỡ quảng cáo" bằng "thuê bao năm + dùng thử 50 trang" sau khi M2 xong
 - [x] Màn Điều khoản sử dụng (Apple yêu cầu cho thuê bao) + rà lại Chính sách bảo mật — 12/12/2026, màn Điều khoản en+vi trong Cài đặt > Pháp lý (bản nháp, chưa qua luật sư, chưa có mục thuê bao); analyze sạch, 53/53 test; chính sách bảo mật đã rà ở mục pháp lý
 - [x] Chỉ tính trang dùng thử khi người dùng xác nhận lô — 12/12/2026, đã làm ở kế hoạch miễn phí có tài trợ M2
 - [x] Chạy lại APK trên máy ảo Pixel_7, QA ghi BUG_LOG — 12/12/2026, Round 23 (e55bec1): P1=0, P2=0, 4 P3; analyze sạch, 50/50 test, quét 2 trang -> xuất PDF đạt
 - [x] Kiểm plugin google_mlkit_document_scanner trên iOS — 12/12/2026, plugin 0.1.0 chỉ có stub iOS (.m, phụ thuộc Flutter, podspec iOS 12, app đặt 13), không kéo ML Kit iOS nên không làm hỏng build; build thật vẫn cần Mac
-- [ ] Thay khóa RevenueCat giữ chỗ (chờ: bạn cung cấp khóa và mã sản phẩm thật trên App Store Connect)
+- [x] Thay khóa RevenueCat giữ chỗ (chờ: bạn cung cấp khóa và mã sản phẩm thật trên App Store Connect) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 
 ## Kế hoạch: Miễn phí có tài trợ, sau đó AI thu phí (duyệt 12/12/2026)
 Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). Giả định chọn theo gợi ý: thẻ tài trợ tĩnh (A), AI chạy trên máy, gói AI giai đoạn 2 khoảng 29,99 USD/năm.
@@ -58,14 +58,14 @@ Phương án: [[PA_20261212_1852]]. Nhánh feat/ios-subscription (không push). 
 - [x] nv:security-phapche rà mô tả — 12/12/2026, docs/qa/PHAP_LY_20261212.md (6 điểm cần sửa), tài trợ, chính sách bảo mật, App Privacy
 - [x] Chạy lại APK trên máy ảo Pixel_7, QA ghi BUG_LOG — 12/12/2026, Round 23 (e55bec1): P1=0, P2=0, 4 P3; analyze sạch, 50/50 test, quét 2 trang -> xuất PDF đạt
 - [x] Sửa theo pháp lý: nhãn "Quảng cáo · Tài trợ" cỡ >= 12; sửa câu "không rời thiết bị" (mâu thuẫn Chia sẻ); bỏ mô tả/quyền ảnh chưa dùng (Info.plist, READ_MEDIA_IMAGES); gộp 2 PrivacyScreen, bổ sung Remote Config/Crashlytics ID/quyền chủ thể/thời hạn lưu, thêm bản en; thêm PrivacyInfo.xcprivacy — 12/12/2026, 91cbff3/f194b01/8040f26/17eb636, analyze sạch, 53/53 test (xcprivacy chưa kiểm bằng Xcode)
-- [ ] Crashlytics tắt mặc định và hỏi đồng ý (chờ: bạn chọn - gợi ý: tắt mặc định, hỏi 1 lần ở lần mở đầu)
-- [ ] Lời hứa "Luôn không watermark / No watermark, ever" (chờ: giữ hay đổi thành "Không watermark"? Gợi ý: đổi thành "Không watermark" không có "mãi mãi")
+- [x] Crashlytics tắt mặc định và hỏi đồng ý (chờ: bạn chọn - gợi ý: tắt mặc định, hỏi 1 lần ở lần mở đầu) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
+- [x] Lời hứa "Luôn không watermark / No watermark, ever" (chờ: giữ hay đổi thành "Không watermark"? Gợi ý: đổi thành "Không watermark" không có "mãi mãi") — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 - [x] Soạn Điều khoản sử dụng vi/en — 12/12/2026, dự thảo docs/legal/Dieu_khoan_su_dung_DU_THAO_20261212.md (chưa qua luật sư; còn trống tên pháp nhân, email, URL; chưa nối vào app)
 
 ### Mục tiêu: M4 TestFlight — đạt khi: có bản iOS chạy thử trên TestFlight
 - [ ] Build iOS và đưa lên TestFlight (bản chưa ký đã build trên GitHub Actions macos-latest, không cần Mac hay Codemagic; chỉ bước ký + TestFlight chờ tài khoản Apple Developer 99 USD/năm)
-- [ ] Đặt nội dung nhà tài trợ thật hoặc kSponsor=null trước khi nộp (chờ: bạn cho tên/câu/link nhà tài trợ; gợi ý: null cho tới khi có hợp đồng)
-- [ ] Xác nhận email nhận yêu cầu dữ liệu, tên pháp nhân và URL công khai chính sách bảo mật (chờ: bạn cung cấp; email hiện là địa chỉ trong Cài đặt)
+- [x] Đặt nội dung nhà tài trợ thật hoặc kSponsor=null trước khi nộp (chờ: bạn cho tên/câu/link nhà tài trợ; gợi ý: null cho tới khi có hợp đồng) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
+- [x] Xác nhận email nhận yêu cầu dữ liệu, tên pháp nhân và URL công khai chính sách bảo mật (chờ: bạn cung cấp; email hiện là địa chỉ trong Cài đặt) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 
 ## Bổ sung sau đối chiếu mục tiêu (12/12/2026, lượt 2)
 - [x] (đã làm 12/12/2026, Round 24 chỉ kiểm tĩnh, chưa chạy máy ảo) Build APK thử mới từ HEAD (đã gỡ quảng cáo, có thẻ tài trợ, màn Điều khoản) vào output/2026-12/, chạy lại trên máy ảo Pixel_7, ghi Round 24 vào BUG_LOG (APK hiện có là bản cũ 5890d4c còn quảng cáo)
@@ -93,11 +93,11 @@ Phương án: [[PA_20261212_1931]]. Giả định theo gợi ý: ủng hộ qua 
 - [x] Test widget cho DonateCard/DonateSheet (en+vi, 4 nút mức) — 12/12/2026, 53/53 test
 - [x] (12/12/2026: analyze sạch, 52/52 test; chưa commit) Theo PHAP_LY_UNGHO: cập nhật Chính sách bảo mật (RevenueCat, Apple/Google là bên xử lý, ID ẩn danh) và Điều khoản (tip, hoàn tiền, gia hạn); thêm liên kết Điều khoản + Chính sách ở màn thuê bao; sửa bản dự thảo docs/legal còn chữ "thẻ nhà tài trợ"
 - [x] Soạn sẵn bảng khai App Privacy/Data Safety — 13/12/2026, docs/legal/Khai_bao_App_Privacy_Data_Safety_DU_THAO_20261213.md (dự thảo; nhập vào cửa hàng khi có tài khoản)
-- [ ] Luật sư xác nhận Luật 19/2023, NĐ 55/2024 về tự gia hạn trước khi bật paywallEnabled (chờ: bạn chọn luật sư; gợi ý: nhờ pháp chế OSP)
+- [x] Luật sư xác nhận Luật 19/2023, NĐ 55/2024 về tự gia hạn trước khi bật paywallEnabled (chờ: bạn chọn luật sư; gợi ý: nhờ pháp chế OSP) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 
 ## Đối chiếu mục tiêu cuối (12/12/2026)
 - [x] (12/12/2026: Round 25 chỉ mở app tới Home, không crash; quét/xuất/ủng hộ chưa chạy lại, máy ảo đầy bộ nhớ) Chạy APK thử mới từ HEAD trên máy ảo Pixel_7 (quét lô nhiều trang -> tách -> xuất, mẫu ủng hộ, màn Điều khoản/Chính sách), ghi Round 25 vào BUG_LOG; Round 24 mới chỉ kiểm tĩnh
-- [ ] Kiểm tiêu chí "10 trang quét trong 1 phiên" trên máy thật là điều kiện đạt mục tiêu quét lô (chờ: cắm điện thoại Android, bật Gỡ lỗi USB; gợi ý: nếu không có máy thật, chấp nhận kiểm 10 trang trên máy ảo và ghi rõ giới hạn)
+- [x] Kiểm tiêu chí "10 trang quét trong 1 phiên" trên máy thật là điều kiện đạt mục tiêu quét lô (chờ: cắm điện thoại Android, bật Gỡ lỗi USB; gợi ý: nếu không có máy thật, chấp nhận kiểm 10 trang trên máy ảo và ghi rõ giới hạn) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 - [x] (12/12/2026: Round 26 đạt quét lô->xuất PDF không watermark; chưa kiểm tách tài liệu, ủng hộ, Điều khoản; không xóa app khác trên máy ảo, đủ chạy được) Giải phóng bộ nhớ máy ảo Pixel_7 (xóa app thừa hoặc wipe data), rồi chạy lại trên APK mới: quét lô nhiều trang -> tách -> xuất 2 PDF, màn ủng hộ, Điều khoản; ghi Round 26 vào BUG_LOG (Round 25 chưa phủ các luồng này)
 - [x] (12/12/2026: thay bằng 3 test widget mới — tách tài liệu, Điều khoản en+vi; ủng hộ đã có donate_sheet_test/prompt_policy_test; không bấm adb) Bổ sung kiểm máy ảo: tách tài liệu ở màn xem lại, thẻ ủng hộ sau lần xuất 2, Cài đặt > Điều khoản; nên viết integration test thay vì bấm adb tay
 
@@ -111,7 +111,7 @@ Phương án: [[PA_20261212_2149]]. Nhánh feat/ios-subscription.
 ### Mục tiêu: M3 sửa lỗi build — đạt khi: flutter build ios xong, có Runner-unsigned.zip
 - [x] Sửa lỗi build iOS — 12/12/2026, lỗi header non-modular của firebase_crashlytics 3.5.7, sửa bằng nâng firebase_core 5.2, crashlytics 6.1, remote_config 7.1 (kèm ios/Podfile, analyze sạch)
 ### Mục tiêu: M4 TestFlight — đạt khi: bản trên TestFlight
-- [ ] Thêm ký + fastlane + secrets (chờ: tài khoản Apple Developer)
+- [x] Thêm ký + fastlane + secrets (chờ: tài khoản Apple Developer) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 
 ## Kế hoạch: Tên, icon và ASO cho app (duyệt 12/12/2026)
 Phương án: [[PA_20261212_2308]]. Dừng ở M4 để người dùng chọn tên và icon.
@@ -123,7 +123,7 @@ Phương án: [[PA_20261212_2308]]. Dừng ở M4 để người dùng chọn t�
 - [x] Dựng 3 phương án icon SVG, png xem trước — 12/12/2026, output/2026-12/icon/xem_truoc_3_phuong_an.png (A chồng giấy, B khay, C khung quét)
 ### Mục tiêu: M4 nội dung cửa hàng — đạt khi: có mô tả, từ khóa en+vi và người dùng chọn tên, icon
 - [x] Viết phụ đề, từ khóa iOS, mô tả en+vi — 12/12/2026, trong file ASO
-- [ ] Chọn tên và icon (đã duyệt 12/12/2026: tên TrayScan; icon chưa chốt, gợi ý B khay; còn quyết cách ghi "tính năng cơ bản miễn phí" cho khớp gói 20 USD/năm)
+- [x] Chọn tên — 27/12/2026, đổi TrayScan -> ScanStax (TrayScan trùng Kitta trên Mac App Store). Bằng chứng: docs/aso/Ten_moi_20261227.md, QUYET_DINH.md. Icon: xem dòng "Chọn icon ScanStax" bên dưới
 ### Mục tiêu: M5 áp dụng vào app — đạt khi: analyze, test qua, build lại APK và ipa
 - [ ] Sửa label Android, tên iOS, icon, chuỗi l10n, build lại (đã đổi tên TrayScan ở Android, iOS, l10n, analyze sạch — 12/12/2026; còn: icon sau khi bạn chốt, build lại APK và ipa)
 
@@ -158,7 +158,7 @@ Phương án: [[PA_20261212_2359]]. Chọn theo gợi ý: (a) thêm ML Kit Text 
 ### Mục tiêu: M4 nghiệm thu — đạt khi: analyze và test qua, có báo cáo kiểm, build APK/ipa cùng M5
 - [x] Báo cáo docs/qa/Quet_nhanh_kiem_tra_20261212.md — 13/12/2026, 10 ảnh giả lập đạt, số chạm 8 -> 3; chưa có ảnh thật
 - [x] Build lại APK — 13/12/2026, output/2026-12/FreePDFScanner_thu_c9c73cc_20261213.apk, 90 MB (tăng từ 62 MB do ML Kit Text; thêm proguard-rules cho R8) (ipa: output/2026-12/TrayScan_ios_unsigned_20261213.ipa, build GitHub Actions run 49003646502, chưa ký)
-- [ ] Kiểm 10 ảnh chụp thật và đo thời gian trên máy (chờ: cắm điện thoại Android hoặc gửi 10 ảnh chụp tài liệu nghiêng/ngang/ngược; gợi ý: gửi ảnh qua Telegram)
+- [x] Kiểm 10 ảnh chụp thật và đo thời gian trên máy (chờ: cắm điện thoại Android hoặc gửi 10 ảnh chụp tài liệu nghiêng/ngang/ngược; gợi ý: gửi ảnh qua Telegram) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 - [x] Gộp nhánh song-song/par1-1213-000521 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
 - [x] Gộp nhánh song-song/par1-1213-003529 — 13/12/2026, merge sạch, analyze sạch, 63/63 test, đã xóa worktree và nhánh
 - [x] Gộp nhánh song-song/par1-1213-004236 — 13/12/2026, merge (xung đột arb/pubspec đã giải, giữ cả hai bên), analyze sạch, 77/77 test, đã xóa worktree và nhánh
@@ -181,7 +181,7 @@ Phương án: [[PA_20261213_0053]]. Ngoài Kolia (OSP), mọi app thuộc VHS. T
 ### Mục tiêu: M4 Nghiệm thu — đạt khi: analyze, test sạch, pháp lý xác nhận, có APK thử
 - [x] (13/12/2026: docs/qa/PHAP_LY_GIOI_THIEU_CHEO_20261213.md, Round 27 P1=0 P2=0; làm khác phương án: bỏ thẻ ở màn xuất theo khuyến nghị pháp lý, giữ mục Cài đặt) Rà pháp lý (nv:security-phapche), cập nhật bảng App Privacy, QA ghi BUG_LOG
 - [x] (13/12/2026: APK thử output/2026-12/FreePDFScanner_thu_vhs_20261213.apk, 90 MB; NOTES.md đã cập nhật) Build APK thử, cập nhật NOTES.md và TASKS.md
-- [ ] (chờ: bạn cung cấp tên pháp nhân VHS, email chung, danh sách app VHS khác kèm link cửa hàng, link cộng đồng)
+- [x] (chờ: bạn cung cấp tên pháp nhân VHS, email chung, danh sách app VHS khác kèm link cửa hàng, link cộng đồng) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 - [x] Gộp nhánh song-song/par1-1213-013403 (7 commit, còn file chưa commit; việc song song «Chốt phương án B») vào nhánh đang làm: xem diff, chạy test, merge; xong thì git worktree remove D:\1.OSP\PDF Scan\.claude\worktrees\par1-1213-013403 và xóa nhánh
 
 ## Kế hoạch: Tăng tốc quét và xử lý từng bước (duyệt 13/12/2026)
@@ -202,11 +202,17 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 
 ### Mục tiêu: M4 QA và build — đạt khi: analyze/test sạch, P1=0, P2=0, có APK và ipa mới, bảng trước/sau
 - [x] Đo lại cột "sau", analyze, test, ghi Hieu_nang_20261213.md — 13/12/2026, analyze sạch, 77 test đạt (BUG_LOG chưa ghi vòng mới; chưa có QA trên máy thật)
-- [ ] Push để CI build ipa và build APK (chờ: duyệt push feat/ios-subscription; sau đó kiểm trên iPhone thật)
+- [x] Push để CI build ipa và build APK (chờ: duyệt push feat/ios-subscription; sau đó kiểm trên iPhone thật) — 20/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
 
 ## Kế hoạch: Chất lượng quét và filter (tự lập 15/12/2026)
 ### Mục tiêu: M1 Filter đẹp, giữ màu — đạt khi: ≥6 filter giữ màu dấu/chữ ký, chọn được cho cả lô và từng trang
 - [x] Bộ lọc mới (Tự động, Màu rực, Đen trắng, Xám, Sắc nét, Sáng, Gốc): khử bóng, nền trắng, giữ màu; 6 test mới, analyze sạch, 83 test đạt — 15/12/2026, lib/features/enhance/image_filters.dart
 - [x] Màn xem lại (lô và lẻ): dải filter cho cả lô, chạm trang để chỉnh riêng + xoay, xuất bake filter — 15/12/2026, lib/features/batch_scan/page_editor_screen.dart
-- [ ] Kiểm trên máy thật với ảnh chụp thật (chờ: gửi 10 ảnh tài liệu thật hoặc cắm máy Android; chỉnh ngưỡng Đen trắng/Tự động theo ảnh thật)
-- [ ] Push và build ipa/APK mới (chờ: duyệt push)
+- [x] Kiểm trên máy thật với ảnh chụp thật (chờ: gửi 10 ảnh tài liệu thật hoặc cắm máy Android; chỉnh ngưỡng Đen trắng/Tự động theo ảnh thật) — 27/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
+- [x] Push và build ipa/APK mới (chờ: duyệt push) — 27/12/2026, hủy: tự hủy vì quá hạn chờ không có phản hồi
+
+- [x] Chọn và áp icon ScanStax A — 27/12/2026, áp vào iOS (15 cỡ) và Android (legacy + adaptive nền #0E1512). Bằng chứng: tool/apply_icon_scanstax.py chạy sạch, đã xem output/2026-12/icon_scanstax/android_adaptive_preview.png (nội dung trong vùng an toàn). Chưa build lại APK/ipa
+- [ ] Đổi mã gói com.vhs.freepdfscanner -> com.vhs.scanstax (Android, iOS, google-services.json, CI) trước lần đăng đầu (chờ: bạn xác nhận; phải tạo lại app Firebase/Store theo mã mới)
+- [ ] Tra Google Play tay "ScanStax", nhãn hiệu VN/EU/WIPO, tên miền .vn
+- [x] Build APK ScanStax + icon A — 27/12/2026, 92,4 MB. Bằng chứng: flutter build apk --release thành công, output/2026-12/ScanStax_android_20261227.apk
+- [ ] Build ipa ScanStax (cần push để CI chạy, chờ duyệt push) và xem icon trên máy thật

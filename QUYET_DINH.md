@@ -8,3 +8,5 @@
 12/12/2026 — Chọn tên app TrayScan (tên cửa hàng "TrayScan: Batch PDF Scanner", PDF nằm ở phần sau dấu hai chấm) — tên ngắn, ít trùng nhất (17/20), từ khóa PDF/Batch giữ ở phụ đề — người dùng chốt qua Telegram; nhãn hiệu chưa tra đầy đủ
 12/12/2026 — Chọn style thiết kế C (đậm tương phản: nền tối, nhấn lá chanh #C8F169, nút chụp lớn) — khác app quét phổ biến, thao tác một tay — người dùng chốt qua Telegram, theo docs/design/Phuong_an_style_TrayScan_20261212.md
 13/12/2026 — Ngoài Kolia (OSP), mọi app thuộc VHS; app cần có module giới thiệu chéo app VHS và khối cộng đồng — đồng bộ chủ thể, lan tỏa sản phẩm miễn phí — người dùng, PA_20261213_0053
+27/12/2026 — Đổi tên app TrayScan -> ScanStax (TrayScan trùng Trayscan của Kitta trên Mac App Store) — người dùng đồng ý 'ok nhé' — docs/aso/Ten_moi_20261227.md
+27/12/2026 — Chọn icon ScanStax hướng A (xếp bậc) — khớp tên stax, rõ ở 48 px — người dùng 'ok chọn A'

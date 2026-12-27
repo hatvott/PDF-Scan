@@ -76,7 +76,7 @@
     {
       "id": "21500001",
       "localizations": [],
-      "name": "TrayScan Pro",
+      "name": "ScanStax Pro",
       "subscriptions": [
         {
           "adHocOffers": [],
@@ -93,7 +93,7 @@
           "localizations": [
             {
               "description": "Advanced AI scan tools, searchable PDF, PDF password.",
-              "displayName": "TrayScan Pro (yearly)",
+              "displayName": "ScanStax Pro (yearly)",
               "locale": "en_US"
             }
           ],

@@ -3,7 +3,7 @@
   "apps": [
     {
       "id": "freepdfscanner",
-      "name": "TrayScan",
+      "name": "ScanStax",
       "desc_en": "Scan documents into PDF, no watermark",
       "desc_vi": "Quét tài liệu thành PDF, không watermark",
       "play": "",

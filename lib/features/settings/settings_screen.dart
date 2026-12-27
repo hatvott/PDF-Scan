@@ -128,7 +128,7 @@ class SettingsScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           Center(
             child: Text(
-              'TrayScan\n${l10n.settingsVersion('1.0.0')}',
+              'ScanStax\n${l10n.settingsVersion('1.0.0')}',
               textAlign: TextAlign.center,
               style: AppTextStyles.caption,
             ),
