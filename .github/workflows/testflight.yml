@@ -3,6 +3,9 @@ name: TestFlight (ký và tải lên)
 # Chỉ chạy tay. Cần app com.vhs.scanee đã có trên App Store Connect.
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/ios-subscription]
+    paths: ['.github/workflows/testflight.yml']
 
 jobs:
   testflight:
