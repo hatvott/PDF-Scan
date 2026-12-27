@@ -275,4 +275,6 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 - [ ] Tạo nhóm tester TestFlight (hiện 0 nhóm) và thêm bạn làm tester nội bộ (chờ: email Apple ID của bạn trong team VHS; gợi ý: nhắn email, mình tạo nhóm và gắn build 4 qua API)
 - [x] Tạo nhóm tester TestFlight nội bộ — 27/12/2026: nhóm "Nội bộ VHS" (id a4544345-6db5-43af-aa79-1daf63fd97da, truy cập mọi build), thêm chủ tài khoản Apple VHS (lấy từ API users, không cần bạn gửi email) làm tester nội bộ. Bằng chứng: workflow tạm in "NEW True", "MEMBERS 1" (đã xóa workflow)
 - [ ] Mở TestFlight trên iPhone (Apple ID chủ tài khoản VHS), cài build 4 và thử quét, xuất, chia sẻ, ủng hộ (chờ: bạn có iPhone; API chưa liệt kê build trong nhóm, nếu app TestFlight không thấy build thì báo để mình gắn build 4 vào nhóm)
+- [x] Mời hatoptin@gmail.com làm tester nội bộ — 27/12/2026: gửi lời mời người dùng App Store Connect vai Developer, chỉ thấy app Scanee. Bằng chứng: workflow tạm in "INVITE True" (đã xóa)
+- [ ] Thêm hatoptin@gmail.com vào nhóm "Nội bộ VHS" sau khi họ chấp nhận lời mời qua email Apple (chờ: họ bấm chấp nhận; xong nhắn mình để thêm vào nhóm và cài TestFlight)
 
