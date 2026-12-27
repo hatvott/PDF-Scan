@@ -273,4 +273,6 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 - [ ] Đưa bản đầu lên Google Play kênh thử nội bộ (chờ: bạn tạo app com.vhs.scanee trên Play Console, tick 2 tuyên bố; sau đó mình tải AAB lên bằng phiên Chrome hoặc bạn tự kéo file; nhớ sao lưu upload-scanee.jks + mật khẩu trong key.properties)
 - [x] Kiểm bản iOS trên App Store Connect — 27/12/2026: build 4 (1.0.0) đã xử lý xong, trạng thái VALID, chưa hết hạn. Bằng chứng: workflow tạm asc_check (đã xóa) in "BUILD 4 VALID 2026-12-27", API /v1/builds app 6852667122
 - [ ] Tạo nhóm tester TestFlight (hiện 0 nhóm) và thêm bạn làm tester nội bộ (chờ: email Apple ID của bạn trong team VHS; gợi ý: nhắn email, mình tạo nhóm và gắn build 4 qua API)
+- [x] Tạo nhóm tester TestFlight nội bộ — 27/12/2026: nhóm "Nội bộ VHS" (id a4544345-6db5-43af-aa79-1daf63fd97da, truy cập mọi build), thêm chủ tài khoản Apple VHS (lấy từ API users, không cần bạn gửi email) làm tester nội bộ. Bằng chứng: workflow tạm in "NEW True", "MEMBERS 1" (đã xóa workflow)
+- [ ] Mở TestFlight trên iPhone (Apple ID chủ tài khoản VHS), cài build 4 và thử quét, xuất, chia sẻ, ủng hộ (chờ: bạn có iPhone; API chưa liệt kê build trong nhóm, nếu app TestFlight không thấy build thì báo để mình gắn build 4 vào nhóm)
 
