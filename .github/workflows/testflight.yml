@@ -27,28 +27,46 @@ jobs:
         run: |
           mkdir -p ~/.appstoreconnect/private_keys
           echo "${{ secrets.ASC_KEY_P8 }}" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
-      - name: Build ipa ký tự động
+      - name: Chứng chỉ phân phối + profile qua API ASC
+        run: |
+          pip3 install --break-system-packages pyjwt cryptography || pip3 install pyjwt cryptography
+          python3 ci/asc_sign.py setup
+      - name: Build, ký từng framework rồi export
         run: |
           flutter build ios --release --no-codesign --build-number ${{ github.run_number }}
+          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
+            -archivePath build/Runner.xcarchive archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
+          APP=build/Runner.xcarchive/Products/Applications/Runner.app
+          KC=$RUNNER_TEMP/ci.keychain-db
+          # ký lần lượt framework, rồi app kèm profile và entitlements
+          for f in "$APP"/Frameworks/*.framework "$APP"/Frameworks/*.dylib; do
+            [ -e "$f" ] && codesign --force --timestamp --sign "$SIGN_SHA" --keychain "$KC" "$f"
+          done
+          cp "$RUNNER_TEMP/app.mobileprovision" "$APP/embedded.mobileprovision"
+          security cms -D -i "$RUNNER_TEMP/app.mobileprovision" > $RUNNER_TEMP/prof.plist
+          /usr/libexec/PlistBuddy -x -c 'Print :Entitlements' $RUNNER_TEMP/prof.plist > $RUNNER_TEMP/ent.plist
+          codesign --force --timestamp --sign "$SIGN_SHA" --keychain "$KC" \
+            --entitlements $RUNNER_TEMP/ent.plist "$APP"
+          codesign --verify --deep --strict "$APP"
           cat > ExportOptions.plist <<EOF
           <?xml version="1.0" encoding="UTF-8"?>
           <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
           <plist version="1.0"><dict>
             <key>method</key><string>app-store-connect</string>
             <key>teamID</key><string>${TEAM_ID}</string>
-            <key>signingStyle</key><string>automatic</string>
+            <key>signingStyle</key><string>manual</string>
+            <key>signingCertificate</key><string>Apple Distribution</string>
+            <key>provisioningProfiles</key><dict><key>com.vhs.scanee</key><string>${PROFILE_NAME}</string></dict>
             <key>destination</key><string>export</string>
           </dict></plist>
           EOF
-          xcodebuild -workspace ios/Runner.xcworkspace -scheme Runner -configuration Release \
-            -archivePath build/Runner.xcarchive archive \
-            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO
           xcodebuild -exportArchive -archivePath build/Runner.xcarchive \
-            -exportOptionsPlist ExportOptions.plist -exportPath build/ipa \
-            -allowProvisioningUpdates \
-            -authenticationKeyPath ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8 \
-            -authenticationKeyID $ASC_KEY_ID -authenticationKeyIssuerID $ASC_ISSUER_ID
+            -exportOptionsPlist ExportOptions.plist -exportPath build/ipa
       - name: Tải lên TestFlight
         run: |
           xcrun altool --upload-app -f build/ipa/*.ipa -t ios \
             --apiKey $ASC_KEY_ID --apiIssuer $ASC_ISSUER_ID
+      - name: Dọn chứng chỉ và profile trên tài khoản Apple
+        if: always()
+        run: python3 ci/asc_sign.py cleanup
