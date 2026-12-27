@@ -1,7 +1,7 @@
-"""Áp icon ScanStax (hướng A) vào iOS và Android. Chạy: python tool/apply_icon_scanstax.py"""
+"""Áp icon Scanee (hướng A) vào iOS và Android. Chạy: python tool/apply_icon_scanee.py"""
 import json, os
 from PIL import Image
-SRC = 'output/2026-12/icon_scanstax/icon_A_xep_bac_1024.png'
+SRC = 'output/2026-12/icon_scanee/icon_A_xep_bac_1024.png'
 img = Image.open(SRC).convert('RGB')
 # iOS
 ios = 'ios/Runner/Assets.xcassets/AppIcon.appiconset'

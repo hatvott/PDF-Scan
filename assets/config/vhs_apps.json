@@ -1,9 +1,9 @@
 {
-  "currentAppId": "freepdfscanner",
+  "currentAppId": "scanee",
   "apps": [
     {
-      "id": "freepdfscanner",
-      "name": "ScanStax",
+      "id": "scanee",
+      "name": "Scanee",
       "desc_en": "Scan documents into PDF, no watermark",
       "desc_vi": "Quét tài liệu thành PDF, không watermark",
       "play": "",

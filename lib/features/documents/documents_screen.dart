@@ -59,10 +59,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       appBar: AppBar(
         backgroundColor: AppColors.background,
         elevation: 0,
-        title: const Row(children: [
-          Icon(Icons.picture_as_pdf, color: AppColors.primary),
-          SizedBox(width: 8),
-          Text('PDF Scanner', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+        title: Row(children: [
+          Image.asset('assets/images/logo_small.png', width: 28, height: 28),
+          const SizedBox(width: 8),
+          const Text('Scanee', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
         ]),
         actions: [
           // Search & notifications are Phase 2 features — the icons are hidden

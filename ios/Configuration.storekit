@@ -76,7 +76,7 @@
     {
       "id": "21500001",
       "localizations": [],
-      "name": "ScanStax Pro",
+      "name": "Scanee Pro",
       "subscriptions": [
         {
           "adHocOffers": [],
@@ -93,7 +93,7 @@
           "localizations": [
             {
               "description": "Advanced AI scan tools, searchable PDF, PDF password.",
-              "displayName": "ScanStax Pro (yearly)",
+              "displayName": "Scanee Pro (yearly)",
               "locale": "en_US"
             }
           ],

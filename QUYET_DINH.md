@@ -10,3 +10,5 @@
 13/12/2026 — Ngoài Kolia (OSP), mọi app thuộc VHS; app cần có module giới thiệu chéo app VHS và khối cộng đồng — đồng bộ chủ thể, lan tỏa sản phẩm miễn phí — người dùng, PA_20261213_0053
 27/12/2026 — Đổi tên app TrayScan -> ScanStax (TrayScan trùng Trayscan của Kitta trên Mac App Store) — người dùng đồng ý 'ok nhé' — docs/aso/Ten_moi_20261227.md
 27/12/2026 — Chọn icon ScanStax hướng A (xếp bậc) — khớp tên stax, rõ ở 48 px — người dùng 'ok chọn A'
+27/12/2026 — đổi tên app ScanStax → Scanee, mã gói com.vhs.scanee — tên ngắn dễ nhớ; App Store Mỹ và Google Play chưa trùng; scanee.com đã có người giữ — người dùng chọn qua Telegram
+27/12/2026 — tên cửa hàng iOS: 'Scanee: PDF Scanner' (tên 'Scanee' đã bị dùng); Firebase dùng project pdf-scan-9c9d0 của tk harrytran.magic — nguồn: thực hiện qua Chrome 9222

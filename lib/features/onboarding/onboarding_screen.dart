@@ -130,7 +130,9 @@ class _SlidePage extends StatelessWidget {
       color: data.dark ? AppColors.primaryDark : AppColors.background,
       padding: const EdgeInsets.symmetric(horizontal: 32),
       child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-        Icon(data.icon, size: 80, color: AppColors.primary),
+        data.icon == Icons.document_scanner_rounded
+            ? Image.asset('assets/images/logo.png', width: 96, height: 96)
+            : Icon(data.icon, size: 80, color: AppColors.primary),
         const SizedBox(height: 32),
         Text(data.title,
           style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w800,

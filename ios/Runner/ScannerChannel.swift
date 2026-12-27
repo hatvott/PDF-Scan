@@ -4,14 +4,14 @@ import VisionKit
 
 /// Bridges Flutter to VisionKit's document camera (iOS 13+).
 ///
-/// Channel `com.vhs.freepdfscanner/scanner`, method `startScan`:
+/// Channel `com.vhs.scanee/scanner`, method `startScan`:
 /// - success: list of JPEG file paths, one per page, in scan order
 /// - user cancelled: empty list
 /// - failure: FlutterError (`unsupported`, `busy`, `no_view_controller`, `scan_failed`)
 ///
 /// NOTE: written on Windows, not yet compiled or run on a Mac/iPhone.
 final class ScannerChannel: NSObject, VNDocumentCameraViewControllerDelegate {
-  static let channelName = "com.vhs.freepdfscanner/scanner"
+  static let channelName = "com.vhs.scanee/scanner"
   private static let jpegQuality: CGFloat = 0.9
 
   private var pendingResult: FlutterResult?

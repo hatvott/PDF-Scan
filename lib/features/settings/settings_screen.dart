@@ -126,9 +126,11 @@ class SettingsScreen extends ConsumerWidget {
             },
           ),
           const SizedBox(height: 32),
+          Center(child: Image.asset('assets/images/logo.png', width: 64, height: 64)),
+          const SizedBox(height: 8),
           Center(
             child: Text(
-              'ScanStax\n${l10n.settingsVersion('1.0.0')}',
+              'Scanee\n${l10n.settingsVersion('1.0.0')}',
               textAlign: TextAlign.center,
               style: AppTextStyles.caption,
             ),

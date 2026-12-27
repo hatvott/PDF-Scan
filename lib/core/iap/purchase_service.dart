@@ -13,9 +13,9 @@ const kProEntitlementId = 'pro';
 
 /// Wraps RevenueCat for the yearly subscription.
 class PurchaseService extends ChangeNotifier {
-  // TODO: Replace with production RevenueCat API keys
-  static const _androidKey = 'REPLACE_REVENUECAT_ANDROID_KEY';
-  static const _iosKey = 'REPLACE_REVENUECAT_IOS_KEY';
+  // Khóa công khai RevenueCat (SDK), project Scanee, đặt 27/12/2026
+  static const _androidKey = 'goog_JEiBprecajDGqAqWtlwjdJtsiTg';
+  static const _iosKey = 'appl_ylherMXHjVssUsuxoByZOPIEYqT';
 
   bool _isPro = false;
 

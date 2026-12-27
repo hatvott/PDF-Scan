@@ -1,4 +1,4 @@
-package com.vhs.freepdfscanner
+package com.vhs.scanee
 
 import io.flutter.embedding.android.FlutterActivity
 

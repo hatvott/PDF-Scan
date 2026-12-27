@@ -14,11 +14,7 @@ class EmptyState extends StatelessWidget {
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            const Icon(
-              Icons.document_scanner_outlined,
-              size: 72,
-              color: AppColors.primary,
-            ),
+            Image.asset('assets/images/logo.png', width: 88, height: 88),
             const SizedBox(height: 20),
             const Text(
               'Scan your first document',

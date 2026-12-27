@@ -41,7 +41,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
       builder: (ctx) => AlertDialog(
         title: const Text('Camera access needed'),
         content: const Text(
-          'To scan documents, ScanStax needs access to your camera. '
+          'To scan documents, Scanee needs access to your camera. '
           'Please allow camera access in your device settings.',
         ),
         actions: [

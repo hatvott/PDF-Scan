@@ -362,7 +362,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get settingsAboutText =>
-      'ScanStax is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first. Developer: VHS.';
+      'Scanee is free for the basics: every PDF is exported without a watermark, and your documents stay on your device. If the app helps you, you can support the author with an optional tip. An advanced plan with on-device AI tools may be offered later; we will tell you in the app first. Developer: VHS.';
 
   @override
   String get privacyTitle => 'Privacy Policy';
@@ -484,7 +484,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get termsSec1Body =>
-      'ScanStax scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip (2, 5, 10 or 20 USD); it is a voluntary gift to the author, not a charity donation, unlocks nothing, and is non-refundable except as the App Store or Google Play rules provide. An advanced plan (20 USD per year, 7-day free trial) may be added later. If offered, it renews automatically each year unless you cancel at least 24 hours before the period ends in your App Store or Google Play subscription settings; refunds follow the store\'s policy. We will notify you in the app before it starts.';
+      'Scanee scans documents with your camera and creates PDFs stored on your device. The basic features are free. You may leave an optional tip (2, 5, 10 or 20 USD); it is a voluntary gift to the author, not a charity donation, unlocks nothing, and is non-refundable except as the App Store or Google Play rules provide. An advanced plan (20 USD per year, 7-day free trial) may be added later. If offered, it renews automatically each year unless you cancel at least 24 hours before the period ends in your App Store or Google Play subscription settings; refunds follow the store\'s policy. We will notify you in the app before it starts.';
 
   @override
   String get termsSec2Title => 'Your documents';
@@ -532,11 +532,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get donateBody =>
-      'ScanStax is made by one person. If it helps you, you can leave a tip. It is a tip to the developer, not a charitable donation, and it unlocks nothing.';
+      'Scanee is made by one person. If it helps you, you can leave a tip. It is a tip to the developer, not a charitable donation, and it unlocks nothing.';
 
   @override
   String get donateCardText =>
-      'ScanStax is made by one person. If the app helps you, you can tip the author \$2, \$5, \$10 or \$20. Optional, not a charitable donation, unlocks nothing.';
+      'Scanee is made by one person. If the app helps you, you can tip the author \$2, \$5, \$10 or \$20. Optional, not a charitable donation, unlocks nothing.';
 
   @override
   String get donateCardButton => 'Tip the author';
@@ -589,7 +589,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get moreAppsIntro =>
-      'ScanStax is made by VHS. Here are the other VHS apps.';
+      'Scanee is made by VHS. Here are the other VHS apps.';
 
   @override
   String get moreAppsEmpty => 'More apps are coming soon.';
@@ -605,10 +605,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get communityBody =>
-      'Share ScanStax with a friend or leave a rating to help others find it.';
+      'Share Scanee with a friend or leave a rating to help others find it.';
 
   @override
-  String get communityShare => 'Share ScanStax';
+  String get communityShare => 'Share Scanee';
 
   @override
   String get communityRate => 'Rate the app';
@@ -618,7 +618,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get communityShareText =>
-      'ScanStax: free PDF scanner by VHS, no watermark.';
+      'Scanee: free PDF scanner by VHS, no watermark.';
 
   @override
   String get exportAdvancedSection => 'Advanced (runs on your device)';

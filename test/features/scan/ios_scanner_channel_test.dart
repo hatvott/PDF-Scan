@@ -4,7 +4,7 @@ import 'package:free_pdf_scanner/features/scan/platform/ios_scanner_channel.dart
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  const channel = MethodChannel('com.vhs.freepdfscanner/scanner');
+  const channel = MethodChannel('com.vhs.scanee/scanner');
   final messenger =
       TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
 

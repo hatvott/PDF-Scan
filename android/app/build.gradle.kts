@@ -14,7 +14,7 @@ val hasReleaseKey = keystorePropsFile.exists()
 if (hasReleaseKey) keystorePropsFile.inputStream().use { keystoreProps.load(it) }
 
 android {
-    namespace = "com.vhs.freepdfscanner"
+    namespace = "com.vhs.scanee"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -25,7 +25,7 @@ android {
 
     defaultConfig {
         // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.vhs.freepdfscanner"
+        applicationId = "com.vhs.scanee"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

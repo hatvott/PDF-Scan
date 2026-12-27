@@ -1,9 +1,9 @@
-"""Dựng 3 hướng icon ScanStax: SVG, PNG 1024/96/48, ảnh ghép xem trước. Chạy: python tool/make_icons_scanstax.py"""
+"""Dựng 3 hướng icon Scanee: SVG, PNG 1024/96/48, ảnh ghép xem trước. Chạy: python tool/make_icons_scanee.py"""
 import os, sys
 from PIL import Image, ImageDraw, ImageFont
 from playwright.sync_api import sync_playwright
 
-OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "output", "2026-12", "icon_scanstax")
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "output", "2026-12", "icon_scanee")
 BG, S1, S2, S3, ACC = "#0E1512", "#2E4038", "#5E7568", "#F2F7F4", "#C8F169"
 
 def svg(body, cx=512):

@@ -2,7 +2,7 @@ name: free_pdf_scanner
 description: Free PDF Scanner
 version: 1.0.0+1
 publish_to: none
-# Bundle ID: com.evotek.freepdfscanner
+# Bundle ID: com.evotek.scanee
 # Set applicationId in android/app/build.gradle and PRODUCT_BUNDLE_IDENTIFIER in ios/Runner.xcodeproj
 
 environment:
