@@ -1,6 +1,9 @@
 name: ASC check (chỉ đọc)
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/ios-subscription]
+    paths: ['.github/workflows/asc-check.yml']
 jobs:
   check:
     runs-on: ubuntu-latest
