@@ -33,7 +33,7 @@ def setup():
         "certificateType": "DISTRIBUTION", "csrContent": csr}}})["data"]
     open(f"{W}/d.cer", "wb").write(base64.b64decode(c["attributes"]["certificateContent"]))
     sh("openssl", "x509", "-inform", "der", "-in", f"{W}/d.cer", "-out", f"{W}/d.pem")
-    sh("openssl", "pkcs12", "-export", "-inkey", f"{W}/d.key", "-in", f"{W}/d.pem",
+    sh("openssl", "pkcs12", "-export", "-legacy", "-inkey", f"{W}/d.key", "-in", f"{W}/d.pem",
        "-out", f"{W}/d.p12", "-passout", "pass:ci")
     kc = f"{W}/ci.keychain-db"
     sh("security", "create-keychain", "-p", "ci", kc)
