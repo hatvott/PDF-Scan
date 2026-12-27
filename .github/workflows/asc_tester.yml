@@ -26,16 +26,9 @@ jobs:
                   x=urllib.request.urlopen(q).read(); return json.loads(x) if x else {}
               except urllib.error.HTTPError as e:
                   print("LOI",e.code,e.read().decode()[:400]); return None
-          us=r("GET","/v1/users?limit=50")
-          for u in (us or {}).get("data",[]):
-              a=u["attributes"]; print("USER",u["id"],a["roles"],a["username"][:3]+"***")
-          APP="6852667122"
-          g=r("POST","/v1/betaGroups",{"data":{"type":"betaGroups","attributes":{"name":"Nội bộ VHS","isInternalGroup":True,"hasAccessToAllBuilds":True},"relationships":{"app":{"data":{"type":"apps","id":APP}}}}})
-          print("GROUP",g and g["data"]["id"])
-          if g and us:
-              gid=g["data"]["id"]
-              ids=[u["id"] for u in us["data"] if "ADMIN" in u["attributes"]["roles"] or "ACCOUNT_HOLDER" in u["attributes"]["roles"]]
-              for uid in ids:
-                  bt=r("POST","/v1/betaTesters",{"data":{"type":"betaTesters","attributes":{},"relationships":{"betaGroups":{"data":[{"type":"betaGroups","id":gid}]},"users":{"data":[{"type":"users","id":uid}]}}}})
-                  print("TESTER",uid,bool(bt))
+          gid="a4544345-6db5-43af-aa79-1daf63fd97da"
+          x=r("GET",f"/v1/betaGroups/{gid}/betaTesters")
+          print("MEMBERS",[(m["attributes"]["email"][:3]+"***",m["attributes"]["state"]) for m in (x or {}).get("data",[])])
+          x=r("GET",f"/v1/betaGroups/{gid}/builds")
+          print("BUILDS",[b["attributes"]["version"] for b in (x or {}).get("data",[])])
           PY
