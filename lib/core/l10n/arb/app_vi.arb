@@ -22,7 +22,7 @@
   "onboardingSlide1Body": "Camera tự nhận dạng tài liệu, chụp 1 chạm là xong.",
   "onboardingSlide2Title": "Làm đẹp ngay lập tức",
   "onboardingSlide2Body": "AI tự động làm sắc nét, lọc màu, cho ra PDF hoàn hảo.",
-  "onboardingSlide3Title": "Luôn không watermark",
+  "onboardingSlide3Title": "Không watermark",
   "onboardingSlide3Body": "Miễn phí. Không watermark trên mọi file. Tài liệu luôn nằm trên máy bạn.",
   "getStarted": "Bắt đầu",
   "skip": "Bỏ qua",
@@ -62,7 +62,7 @@
     }
   },
   "paywallFeatureUnlimited": "Công cụ AI nâng cao ngay trên máy",
-  "paywallFeatureNoWatermark": "Luôn không watermark",
+  "paywallFeatureNoWatermark": "Không watermark",
   "paywallFeatureOnDevice": "Tài liệu luôn nằm trên máy bạn",
   "paywallPriceYear": "{price} mỗi năm",
   "@paywallPriceYear": {
@@ -233,6 +233,8 @@
   "launchPrefsCameraDesc": "Vào thẳng camera, bỏ qua màn chính.",
   "launchPrefsBatchTitle": "Tự mở quét lô khi mở app",
   "launchPrefsBatchDesc": "Quét nhiều trang liên tiếp. Ưu tiên hơn camera nếu bật cả hai.",
+  "crashReportsTitle": "Gửi báo cáo lỗi",
+  "crashReportsDesc": "Mặc định tắt. Khi bật, dữ liệu lỗi gửi về Firebase Crashlytics để sửa lỗi. Không gửi nội dung tài liệu.",
   "launchPrefsHint": "Bạn có thể đổi sau trong Cài đặt.",
   "launchPrefsDone": "Xong",
   "settingsLaunchSection": "Khi mở app",

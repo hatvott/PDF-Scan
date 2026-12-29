@@ -39,7 +39,7 @@
   "onboardingSlide1Body": "Camera auto-detects documents, one tap and done.",
   "onboardingSlide2Title": "Instant enhancement",
   "onboardingSlide2Body": "AI auto-sharpens, filters colors, produces the perfect PDF.",
-  "onboardingSlide3Title": "No watermark, ever",
+  "onboardingSlide3Title": "No watermark",
   "onboardingSlide3Body": "Free to use. No watermark on any file. Documents always stay on your device.",
   "getStarted": "Get Started",
   "skip": "Skip",
@@ -79,7 +79,7 @@
     }
   },
   "paywallFeatureUnlimited": "Advanced AI tools on your device",
-  "paywallFeatureNoWatermark": "No watermark, ever",
+  "paywallFeatureNoWatermark": "No watermark",
   "paywallFeatureOnDevice": "Documents stay on your device",
   "paywallPriceYear": "{price} per year",
   "@paywallPriceYear": {
@@ -285,6 +285,8 @@
   "launchPrefsCameraDesc": "Go straight to the camera, skipping the home screen.",
   "launchPrefsBatchTitle": "Open batch scan when the app starts",
   "launchPrefsBatchDesc": "Scan many pages in a row. Takes priority over the camera if both are on.",
+  "crashReportsTitle": "Send crash reports",
+  "crashReportsDesc": "Off by default. When on, crash traces go to Firebase Crashlytics to help fix bugs. No document content is sent.",
   "launchPrefsHint": "You can change this later in Settings.",
   "launchPrefsDone": "Done",
   "settingsLaunchSection": "When the app opens",

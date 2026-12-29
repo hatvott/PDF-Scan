@@ -81,7 +81,7 @@ class AppLocalizationsVi extends AppLocalizations {
       'AI tự động làm sắc nét, lọc màu, cho ra PDF hoàn hảo.';
 
   @override
-  String get onboardingSlide3Title => 'Luôn không watermark';
+  String get onboardingSlide3Title => 'Không watermark';
 
   @override
   String get onboardingSlide3Body =>
@@ -155,7 +155,7 @@ class AppLocalizationsVi extends AppLocalizations {
   String get paywallFeatureUnlimited => 'Công cụ AI nâng cao ngay trên máy';
 
   @override
-  String get paywallFeatureNoWatermark => 'Luôn không watermark';
+  String get paywallFeatureNoWatermark => 'Không watermark';
 
   @override
   String get paywallFeatureOnDevice => 'Tài liệu luôn nằm trên máy bạn';
@@ -586,6 +586,13 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get launchPrefsBatchDesc =>
       'Quét nhiều trang liên tiếp. Ưu tiên hơn camera nếu bật cả hai.';
+
+  @override
+  String get crashReportsTitle => 'Gửi báo cáo lỗi';
+
+  @override
+  String get crashReportsDesc =>
+      'Mặc định tắt. Khi bật, dữ liệu lỗi gửi về Firebase Crashlytics để sửa lỗi. Không gửi nội dung tài liệu.';
 
   @override
   String get launchPrefsHint => 'Bạn có thể đổi sau trong Cài đặt.';

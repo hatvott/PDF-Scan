@@ -25,6 +25,11 @@ Future<List<Override>> initializeApp() async {
     }
     await Firebase.initializeApp(
         options: DefaultFirebaseOptions.currentPlatform);
+    final crashOn = (await SharedPreferences.getInstance())
+            .getBool('crash_reports_enabled') ??
+        false;
+    await FirebaseCrashlytics.instance
+        .setCrashlyticsCollectionEnabled(crashOn);
     FlutterError.onError =
         FirebaseCrashlytics.instance.recordFlutterFatalError;
     firebaseReady = true;

@@ -263,7 +263,7 @@ abstract class AppLocalizations {
   /// No description provided for @onboardingSlide3Title.
   ///
   /// In en, this message translates to:
-  /// **'No watermark, ever'**
+  /// **'No watermark'**
   String get onboardingSlide3Title;
 
   /// No description provided for @onboardingSlide3Body.
@@ -401,7 +401,7 @@ abstract class AppLocalizations {
   /// No description provided for @paywallFeatureNoWatermark.
   ///
   /// In en, this message translates to:
-  /// **'No watermark, ever'**
+  /// **'No watermark'**
   String get paywallFeatureNoWatermark;
 
   /// No description provided for @paywallFeatureOnDevice.
@@ -1129,6 +1129,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Scan many pages in a row. Takes priority over the camera if both are on.'**
   String get launchPrefsBatchDesc;
+
+  /// No description provided for @crashReportsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Send crash reports'**
+  String get crashReportsTitle;
+
+  /// No description provided for @crashReportsDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Off by default. When on, crash traces go to Firebase Crashlytics to help fix bugs. No document content is sent.'**
+  String get crashReportsDesc;
 
   /// No description provided for @launchPrefsHint.
   ///

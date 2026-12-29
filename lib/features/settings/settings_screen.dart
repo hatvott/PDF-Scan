@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../support/donate_sheet.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -195,6 +197,18 @@ class _LaunchSwitches extends ConsumerStatefulWidget {
 }
 
 class _LaunchSwitchesState extends ConsumerState<_LaunchSwitches> {
+  bool _crashOn = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SharedPreferences.getInstance().then((sp) {
+      if (mounted) {
+        setState(() => _crashOn = sp.getBool('crash_reports_enabled') ?? false);
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -218,6 +232,21 @@ class _LaunchSwitchesState extends ConsumerState<_LaunchSwitches> {
         onChanged: (v) async {
           await p.setAutoBatch(v);
           setState(() {});
+        },
+      ),
+      SwitchListTile(
+        secondary: const Icon(Icons.bug_report_outlined),
+        title: Text(l10n.crashReportsTitle),
+        subtitle: Text(l10n.crashReportsDesc),
+        value: _crashOn,
+        onChanged: (v) async {
+          final sp = await SharedPreferences.getInstance();
+          await sp.setBool('crash_reports_enabled', v);
+          try {
+            await FirebaseCrashlytics.instance
+                .setCrashlyticsCollectionEnabled(v);
+          } catch (_) {}
+          setState(() => _crashOn = v);
         },
       ),
     ]);

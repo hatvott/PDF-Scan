@@ -79,7 +79,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingSlide2Body => 'AIが自動でシャープ化、色フィルター、完璧なPDFを生成。';
 
   @override
-  String get onboardingSlide3Title => 'No watermark, ever';
+  String get onboardingSlide3Title => 'No watermark';
 
   @override
   String get onboardingSlide3Body =>
@@ -153,7 +153,7 @@ class AppLocalizationsJa extends AppLocalizations {
   String get paywallFeatureUnlimited => 'Advanced AI tools on your device';
 
   @override
-  String get paywallFeatureNoWatermark => 'No watermark, ever';
+  String get paywallFeatureNoWatermark => 'No watermark';
 
   @override
   String get paywallFeatureOnDevice => 'Documents stay on your device';
@@ -577,6 +577,13 @@ class AppLocalizationsJa extends AppLocalizations {
   @override
   String get launchPrefsBatchDesc =>
       'Scan many pages in a row. Takes priority over the camera if both are on.';
+
+  @override
+  String get crashReportsTitle => 'Send crash reports';
+
+  @override
+  String get crashReportsDesc =>
+      'Off by default. When on, crash traces go to Firebase Crashlytics to help fix bugs. No document content is sent.';
 
   @override
   String get launchPrefsHint => 'You can change this later in Settings.';
