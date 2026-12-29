@@ -21,6 +21,12 @@ class AppLocalizationsZh extends AppLocalizations {
   String get scanBatch => '批量扫描';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => '最近文件';
 
   @override

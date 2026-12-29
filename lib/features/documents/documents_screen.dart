@@ -151,9 +151,9 @@ class _ActionGrid extends ConsumerWidget {
       if (rc.enableBatchScan)
         _ActionCard(label: l10n.scanBatch, icon: Icons.burst_mode_rounded,
           color: AppColors.brand, onTap: () => startBatchScan(context, ref)),
-      _ActionCard(label: 'Gallery', icon: Icons.folder_rounded,
+      _ActionCard(label: l10n.importGallery, icon: Icons.folder_rounded,
         color: AppColors.brand, onTap: () => importFromGallery(context, ref)),
-      _ActionCard(label: 'AI Clean', icon: Icons.auto_fix_high_rounded,
+      _ActionCard(label: l10n.aiClean, icon: Icons.auto_fix_high_rounded,
         color: const Color(0xFFF59E0B),
         onTap: () => importFromGallery(context, ref, autoClean: true)),
     ];

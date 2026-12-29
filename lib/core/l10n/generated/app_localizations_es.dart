@@ -21,6 +21,12 @@ class AppLocalizationsEs extends AppLocalizations {
   String get scanBatch => 'Escaneo por lotes';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'Documentos recientes';
 
   @override

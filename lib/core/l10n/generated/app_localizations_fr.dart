@@ -21,6 +21,12 @@ class AppLocalizationsFr extends AppLocalizations {
   String get scanBatch => 'Scan en lot';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'Documents récents';
 
   @override

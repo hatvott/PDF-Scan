@@ -21,6 +21,12 @@ class AppLocalizationsKo extends AppLocalizations {
   String get scanBatch => '일괄 스캔';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => '최근 문서';
 
   @override

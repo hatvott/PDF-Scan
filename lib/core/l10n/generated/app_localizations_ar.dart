@@ -21,6 +21,12 @@ class AppLocalizationsAr extends AppLocalizations {
   String get scanBatch => 'مسح دفعي';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'المستندات الأخيرة';
 
   @override

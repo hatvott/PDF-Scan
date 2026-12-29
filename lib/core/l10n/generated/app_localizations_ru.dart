@@ -21,6 +21,12 @@ class AppLocalizationsRu extends AppLocalizations {
   String get scanBatch => 'Пакетный скан';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'Недавние документы';
 
   @override

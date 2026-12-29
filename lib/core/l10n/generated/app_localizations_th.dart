@@ -21,6 +21,12 @@ class AppLocalizationsTh extends AppLocalizations {
   String get scanBatch => 'สแกนชุด';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'เอกสารล่าสุด';
 
   @override

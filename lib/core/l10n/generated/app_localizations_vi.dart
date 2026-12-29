@@ -21,6 +21,12 @@ class AppLocalizationsVi extends AppLocalizations {
   String get scanBatch => 'Scan lô';
 
   @override
+  String get importGallery => 'Nhập từ thư viện';
+
+  @override
+  String get aiClean => 'AI làm sạch';
+
+  @override
   String get recentDocs => 'Tài liệu gần đây';
 
   @override

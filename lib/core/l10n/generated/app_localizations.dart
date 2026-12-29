@@ -152,6 +152,18 @@ abstract class AppLocalizations {
   /// **'Batch Scan'**
   String get scanBatch;
 
+  /// No description provided for @importGallery.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from gallery'**
+  String get importGallery;
+
+  /// No description provided for @aiClean.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Clean'**
+  String get aiClean;
+
   /// No description provided for @recentDocs.
   ///
   /// In en, this message translates to:

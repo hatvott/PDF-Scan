@@ -21,6 +21,12 @@ class AppLocalizationsId extends AppLocalizations {
   String get scanBatch => 'Pindai massal';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'Dokumen terbaru';
 
   @override

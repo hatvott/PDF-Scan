@@ -4,6 +4,8 @@
   "scan": "Scan",
   "scanSingle": "Scan đơn",
   "scanBatch": "Scan lô",
+  "importGallery": "Nhập từ thư viện",
+  "aiClean": "AI làm sạch",
   "recentDocs": "Tài liệu gần đây",
   "noDocuments": "Scan tài liệu đầu tiên của bạn",
   "exportSuccess": "PDF xuất thành công!",

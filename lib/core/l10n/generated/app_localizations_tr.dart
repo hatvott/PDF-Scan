@@ -21,6 +21,12 @@ class AppLocalizationsTr extends AppLocalizations {
   String get scanBatch => 'Toplu Tarama';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'Son Belgeler';
 
   @override

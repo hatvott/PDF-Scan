@@ -21,6 +21,12 @@ class AppLocalizationsPt extends AppLocalizations {
   String get scanBatch => 'Digitalização em lote';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'Documentos recentes';
 
   @override

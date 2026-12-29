@@ -4,6 +4,8 @@
   "scan": "Scan",
   "scanSingle": "Single Scan",
   "scanBatch": "Batch Scan",
+  "importGallery": "Import from gallery",
+  "aiClean": "AI Clean",
   "recentDocs": "Recent Documents",
   "noDocuments": "Scan your first document",
   "exportSuccess": "PDF exported successfully!",

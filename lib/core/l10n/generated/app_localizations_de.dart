@@ -21,6 +21,12 @@ class AppLocalizationsDe extends AppLocalizations {
   String get scanBatch => 'Stapelscan';
 
   @override
+  String get importGallery => 'Import from gallery';
+
+  @override
+  String get aiClean => 'AI Clean';
+
+  @override
   String get recentDocs => 'Letzte Dokumente';
 
   @override
