@@ -14,8 +14,9 @@ import '../enhance/image_filters.dart';
 import 'page_editor_screen.dart';
 
 class BatchReviewScreen extends StatefulWidget {
-  const BatchReviewScreen({super.key, required this.pages});
+  const BatchReviewScreen({super.key, required this.pages, this.initialFilter});
   final List<String> pages;
+  final ImageFilter? initialFilter;
   @override
   State<BatchReviewScreen> createState() => _BatchReviewScreenState();
 }
@@ -81,6 +82,12 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
   void initState() {
     super.initState();
     _pages = List.from(widget.pages);
+    final f = widget.initialFilter;
+    if (f != null && f != ImageFilter.original) {
+      for (final p in widget.pages) {
+        _filters[p] = f;
+      }
+    }
     _straightenAll();
   }
 

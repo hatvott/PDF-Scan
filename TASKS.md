@@ -278,3 +278,6 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 - [x] Mời hatoptin@gmail.com làm tester nội bộ — 27/12/2026: gửi lời mời người dùng App Store Connect vai Developer, chỉ thấy app Scanee. Bằng chứng: workflow tạm in "INVITE True" (đã xóa)
 - [ ] Thêm hatoptin@gmail.com vào nhóm "Nội bộ VHS" sau khi họ chấp nhận lời mời qua email Apple (chờ: họ bấm chấp nhận; xong nhắn mình để thêm vào nhóm và cài TestFlight)
 
+
+- [x] Gallery + AI Clean trên màn chính hết "coming soon" — 29/12/2026: image_picker chọn nhiều ảnh -> màn xem lô; AI Clean áp sẵn filter Tự động. Bằng chứng: flutter analyze sạch, 83 test đạt; chưa thử trên máy thật.
+- [x] Build APK release có Gallery + AI Clean chạy — 29/12/2026: output/2026-12/Scanee_android_gallery_20261229.apk (92,7 MB). Bằng chứng: flutter build apk --release báo Built, đã ls file 97153375 byte. Còn: chụp lại ảnh store và thử trên máy thật (- [ ] bên trên).

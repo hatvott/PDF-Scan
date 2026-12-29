@@ -8,6 +8,7 @@ import '../../features/crop/crop_screen.dart';
 import '../../features/enhance/enhance_screen.dart';
 import '../../features/review/review_pages_screen.dart';
 import '../../features/review/batch_review_screen.dart';
+import '../../features/enhance/image_filters.dart';
 import '../../features/export/export_screen.dart';
 import '../../features/settings/settings_screen.dart';
 import '../../features/premium/paywall_screen.dart';
@@ -112,7 +113,13 @@ GoRouter router(RouterRef ref) {
       GoRoute(
         path: Routes.batchReview,
         name: 'batchReview',
-        builder: (_, state) => BatchReviewScreen(pages: state.extra as List<String>),
+        builder: (_, state) {
+          final e = state.extra;
+          if (e is (List<String>, ImageFilter)) {
+            return BatchReviewScreen(pages: e.$1, initialFilter: e.$2);
+          }
+          return BatchReviewScreen(pages: e as List<String>);
+        },
       ),
       GoRoute(
         path: Routes.export_,

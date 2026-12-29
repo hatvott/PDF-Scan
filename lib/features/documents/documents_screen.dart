@@ -3,6 +3,8 @@ import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
+import '../enhance/image_filters.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/providers/core_providers.dart';
 import '../../core/router/app_router.dart';
@@ -119,6 +121,25 @@ Future<void> startBatchScan(BuildContext context, WidgetRef ref) async {
 }
 
 
+/// Chọn ảnh từ thư viện (nhiều ảnh) rồi mở màn xem lô; [autoClean] áp sẵn
+/// filter Tự động (khử bóng, trắng nền) cho cả lô.
+Future<void> importFromGallery(BuildContext context, WidgetRef ref,
+    {bool autoClean = false}) async {
+  final budget = requestScanBudget(context, ref);
+  if (budget == 0) return;
+  final messenger = ScaffoldMessenger.of(context);
+  final failed = AppLocalizations.of(context).scanFailed;
+  try {
+    final picked = await ImagePicker().pickMultiImage(requestFullMetadata: false);
+    if (picked.isEmpty || !context.mounted) return;
+    final paths = picked.take(budget).map((x) => x.path).toList();
+    context.push(Routes.batchReview,
+        extra: autoClean ? (paths, ImageFilter.clean) : paths);
+  } catch (_) {
+    messenger.showSnackBar(SnackBar(content: Text(failed)));
+  }
+}
+
 class _ActionGrid extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -131,17 +152,10 @@ class _ActionGrid extends ConsumerWidget {
         _ActionCard(label: l10n.scanBatch, icon: Icons.burst_mode_rounded,
           color: AppColors.brand, onTap: () => startBatchScan(context, ref)),
       _ActionCard(label: 'Gallery', icon: Icons.folder_rounded,
-        color: AppColors.brand, onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('Gallery coming soon')),
-          );
-        }),
+        color: AppColors.brand, onTap: () => importFromGallery(context, ref)),
       _ActionCard(label: 'AI Clean', icon: Icons.auto_fix_high_rounded,
-        color: const Color(0xFFF59E0B), onTap: () {
-          ScaffoldMessenger.of(context).showSnackBar(
-            const SnackBar(content: Text('AI Clean coming soon')),
-          );
-        }),
+        color: const Color(0xFFF59E0B),
+        onTap: () => importFromGallery(context, ref, autoClean: true)),
     ];
     if (children.length.isOdd) children.add(const SizedBox.shrink());
     return GridView.count(

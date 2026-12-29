@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../documents/documents_screen.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -99,11 +100,7 @@ class _ScanScreenState extends ConsumerState<ScanScreen> {
   // ---------------------------------------------------------------------------
 
   Future<void> _onImportTapped() async {
-    // TODO: Re-add image_picker when added to pubspec (Plan 2 gallery import).
-    if (!mounted) return;
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Gallery import coming soon')),
-    );
+    await importFromGallery(context, ref);
   }
 
   // ---------------------------------------------------------------------------
