@@ -27,12 +27,9 @@ jobs:
                   print("LOI",e.code,e.read().decode().replace("\n"," ")[:500]); return None
           G="a4544345-6db5-43af-aa79-1daf63fd97da"
           A="6852667122"
-          for i in (r("GET",f"/v1/betaGroups/{G}/betaTesters") or {}).get("data",[]):
-              if i["attributes"]["email"]=="hatoptin@gmail.com":
-                  print("INV",r("POST","/v1/betaTesterInvitations",{"data":{"type":"betaTesterInvitations","relationships":{"app":{"data":{"type":"apps","id":A}},"betaTester":{"data":{"type":"betaTesters","id":i["id"]}}}}}) is not None)
-          b=r("GET","/v1/builds?filter[app]="+A+"&sort=-uploadedDate&limit=3")
-          for i in (b or {}).get("data",[]):
-              a=i["attributes"]; print("BUILD",a["version"],a["processingState"],a.get("usesNonExemptEncryption"))
-              d=r("GET",f"/v1/builds/{i['id']}/buildBetaDetail"); print("BETA",d["data"]["attributes"] if d else None)
-          print("TESTERS",[(i["attributes"]["email"],i["attributes"]["state"]) for i in (r("GET",f"/v1/betaGroups/{G}/betaTesters") or {}).get("data",[])])
+          bid=r("GET","/v1/builds?filter[app]="+A+"&sort=-uploadedDate&limit=1")["data"][0]["id"]
+          ts=[i["id"] for i in (r("GET",f"/v1/betaGroups/{G}/betaTesters") or {}).get("data",[])]
+          print("IND",r("POST",f"/v1/builds/{bid}/relationships/individualTesters",{"data":[{"type":"betaTesters","id":x} for x in ts]}) is not None)
+          print("IT",[x["id"] for x in (r("GET",f"/v1/builds/{bid}/individualTesters") or {}).get("data",[])],ts)
+          for x in ts: print("INV",r("POST","/v1/betaTesterInvitations",{"data":{"type":"betaTesterInvitations","relationships":{"app":{"data":{"type":"apps","id":A}},"betaTester":{"data":{"type":"betaTesters","id":x}}}}}) is not None)
           PY
