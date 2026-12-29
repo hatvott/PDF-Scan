@@ -26,16 +26,13 @@ jobs:
               except urllib.error.HTTPError as e:
                   print("LOI",e.code,e.read().decode().replace("\n"," ")[:500]); return None
           G="a4544345-6db5-43af-aa79-1daf63fd97da"
-          g=r("GET",f"/v1/betaGroups/{G}")
-          print("GROUP",json.dumps(g["data"]["attributes"]) if g else None)
-          b=r("GET","/v1/builds?filter[app]=6852667122&sort=-uploadedDate&limit=10")
+          A="6852667122"
+          for i in (r("GET",f"/v1/betaGroups/{G}/betaTesters") or {}).get("data",[]):
+              if i["attributes"]["email"]=="hatoptin@gmail.com":
+                  print("INV",r("POST","/v1/betaTesterInvitations",{"data":{"type":"betaTesterInvitations","relationships":{"app":{"data":{"type":"apps","id":A}},"betaTester":{"data":{"type":"betaTesters","id":i["id"]}}}}}) is not None)
+          b=r("GET","/v1/builds?filter[app]="+A+"&sort=-uploadedDate&limit=3")
           for i in (b or {}).get("data",[]):
-              a=i["attributes"]; print("BUILD",i["id"],a["version"],a["processingState"],a["expired"],a.get("usesNonExemptEncryption"))
-          bl=[i["id"] for i in (b or {}).get("data",[]) if i["attributes"]["processingState"]=="VALID" and not i["attributes"]["expired"]]
-          if bl:
-              print("ATTACH",r("POST",f"/v1/betaGroups/{G}/relationships/builds",{"data":[{"type":"builds","id":bl[0]}]}) is not None)
-              print("ENC",r("PATCH",f"/v1/builds/{bl[0]}",{"data":{"type":"builds","id":bl[0],"attributes":{"usesNonExemptEncryption":False}}}) is not None)
-          print("GB",[(i["id"],i["attributes"]["version"]) for i in (r("GET",f"/v1/betaGroups/{G}/builds") or {}).get("data",[])])
-          bd=r("GET",f"/v1/betaGroups/{G}/betaTesters")
-          print("TESTERS",[(i["attributes"]["email"],i["attributes"]["state"]) for i in (bd or {}).get("data",[])])
+              a=i["attributes"]; print("BUILD",a["version"],a["processingState"],a.get("usesNonExemptEncryption"))
+              d=r("GET",f"/v1/builds/{i['id']}/buildBetaDetail"); print("BETA",d["data"]["attributes"] if d else None)
+          print("TESTERS",[(i["attributes"]["email"],i["attributes"]["state"]) for i in (r("GET",f"/v1/betaGroups/{G}/betaTesters") or {}).get("data",[])])
           PY
