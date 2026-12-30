@@ -34,19 +34,13 @@
 	<string>Used to save scanned documents to your photo library.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
 		<key>UIApplicationSupportsMultipleScenes</key>
 		<false/>
 		<key>UISceneConfigurations</key>
 		<dict>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
 			<key>UIWindowSceneSessionRoleApplication</key>
 			<array>
 				<dict>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
 					<key>UISceneClassName</key>
 					<string>UIWindowScene</string>
 					<key>UISceneConfigurationName</key>
