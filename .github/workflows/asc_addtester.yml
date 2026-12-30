@@ -28,6 +28,10 @@ jobs:
           G="a4544345-6db5-43af-aa79-1daf63fd97da"
           A="6852667122"
           bid=r("GET","/v1/builds?filter[app]="+A+"&sort=-uploadedDate&limit=1")["data"][0]["id"]
+          bd=r("GET","/v1/builds/"+bid)["data"]["attributes"]
+          print("BUILD",bd.get("version"),bd.get("processingState"),bd.get("usesNonExemptEncryption"),bd.get("expired"))
+          if bd.get("usesNonExemptEncryption") is None:
+              print("ENC",r("PATCH","/v1/builds/"+bid,{"data":{"type":"builds","id":bid,"attributes":{"usesNonExemptEncryption":False}}}) is not None)
           ts=[i["id"] for i in (r("GET",f"/v1/betaGroups/{G}/betaTesters") or {}).get("data",[])]
           print("IND",r("POST",f"/v1/builds/{bid}/relationships/individualTesters",{"data":[{"type":"betaTesters","id":x} for x in ts]}) is not None)
           print("IT",[x["id"] for x in (r("GET",f"/v1/builds/{bid}/individualTesters") or {}).get("data",[])],ts)
