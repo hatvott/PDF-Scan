@@ -1,0 +1,34 @@
+name: ASC lấy báo cáo crash (tạm)
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/ios-subscription]
+    paths: ['.github/workflows/asc_crash.yml']
+jobs:
+  t:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+    steps:
+      - run: |
+          mkdir -p ~/.appstoreconnect/private_keys
+          echo "${{ secrets.ASC_KEY_P8 }}" > ~/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8
+          pip install pyjwt cryptography
+          python3 - <<'PY'
+          import os,time,json,urllib.request,jwt
+          k=os.environ["ASC_KEY_ID"]
+          t=jwt.encode({"iss":os.environ["ASC_ISSUER_ID"],"exp":int(time.time())+600,"aud":"appstoreconnect-v1"},open(os.path.expanduser(f"~/.appstoreconnect/private_keys/AuthKey_{k}.p8")).read(),algorithm="ES256",headers={"kid":k})
+          def r(p):
+              q=urllib.request.Request("https://api.appstoreconnect.apple.com"+p,headers={"Authorization":"Bearer "+t})
+              try: return json.loads(urllib.request.urlopen(q).read())
+              except urllib.error.HTTPError as e:
+                  print("LOI",p,e.code,e.read().decode()[:300]); return None
+          A="6852667122"
+          for b in (r("/v1/builds?filter[app]="+A+"&sort=-uploadedDate&limit=4") or {}).get("data",[]): print("BUILD",b["attributes"]["version"],b["attributes"]["uploadedDate"])
+          d=r("/v1/apps/"+A+"/betaFeedbackCrashSubmissions?limit=10&sort=-createdDate")
+          print(json.dumps(d,ensure_ascii=False)[:1500] if d else None)
+          for s in (d or {}).get("data",[])[:3]:
+              lg=r("/v1/betaFeedbackCrashSubmissions/"+s["id"]+"/crashLog")
+              print("LOG",(lg or {}).get("data",{}).get("attributes",{}).get("logText","")[:6000])
+          PY
