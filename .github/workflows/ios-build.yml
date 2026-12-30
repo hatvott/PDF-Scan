@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
   push:
     branches: [feat/ios-subscription]
-    paths: ['ios/**', 'lib/**', 'pubspec.yaml', '.github/workflows/ios-build.yml']
+    paths: ['ios/**', 'tools/**', 'lib/**', 'pubspec.yaml', '.github/workflows/ios-build.yml']
   pull_request:
     paths: ['lib/**', 'ios/**', 'pubspec.yaml', '.github/workflows/ios-build.yml']
 
@@ -18,6 +18,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Kiểm Info.plist
+        run: python3 tools/check_ios_plist.py
       - run: flutter pub get
       - run: flutter gen-l10n
       - run: flutter analyze

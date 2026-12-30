@@ -21,6 +21,8 @@ jobs:
         with:
           channel: stable
           cache: true
+      - name: Kiểm Info.plist
+        run: python3 tools/check_ios_plist.py
       - run: flutter pub get
       - run: flutter gen-l10n
       - name: Đặt khóa API App Store Connect
