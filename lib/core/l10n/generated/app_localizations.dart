@@ -1381,6 +1381,144 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preparing pages…'**
   String get processingPages;
+
+  /// No description provided for @tipGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get tipGotIt;
+
+  /// No description provided for @tipReplay.
+  ///
+  /// In en, this message translates to:
+  /// **'Show tips again'**
+  String get tipReplay;
+
+  /// No description provided for @tipReplayDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Tips will show again on first use'**
+  String get tipReplayDone;
+
+  /// No description provided for @tipBatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan many pages in one go'**
+  String get tipBatchTitle;
+
+  /// No description provided for @tipBatchBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep shooting page after page. The scanner finds the edges and straightens each one for you.'**
+  String get tipBatchBody;
+
+  /// No description provided for @tipBatchStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Point at the page. It captures edges automatically'**
+  String get tipBatchStep1;
+
+  /// No description provided for @tipBatchStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Add as many pages as you need'**
+  String get tipBatchStep2;
+
+  /// No description provided for @tipBatchStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Done to review, filter and export'**
+  String get tipBatchStep3;
+
+  /// No description provided for @tipGalleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use photos you already have'**
+  String get tipGalleryTitle;
+
+  /// No description provided for @tipGalleryBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick several photos at once. They become pages of one PDF, with the same filters and export.'**
+  String get tipGalleryBody;
+
+  /// No description provided for @tipAiCleanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Clean: tidy in one tap'**
+  String get tipAiCleanTitle;
+
+  /// No description provided for @tipAiCleanBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick photos and Scanee removes shadows and whitens the background. Colored stamps and signatures stay.'**
+  String get tipAiCleanBody;
+
+  /// No description provided for @tipReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your batch, your way'**
+  String get tipReviewTitle;
+
+  /// No description provided for @tipReviewBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything here happens on your device.'**
+  String get tipReviewBody;
+
+  /// No description provided for @tipReviewStep1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a filter at the top for all pages'**
+  String get tipReviewStep1;
+
+  /// No description provided for @tipReviewStep2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a page to crop, rotate or filter it alone'**
+  String get tipReviewStep2;
+
+  /// No description provided for @tipReviewStep3.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the handle to reorder. Tap the scissors line to start a new file'**
+  String get tipReviewStep3;
+
+  /// No description provided for @tipReviewStep4.
+  ///
+  /// In en, this message translates to:
+  /// **'Export PDF: no watermark, one tap'**
+  String get tipReviewStep4;
+
+  /// No description provided for @tipEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Fine-tune this page'**
+  String get tipEditorTitle;
+
+  /// No description provided for @tipEditorBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate the page or try a filter. Use \"Apply to all\" to give every page the same look.'**
+  String get tipEditorBody;
+
+  /// No description provided for @onboardingWowTag.
+  ///
+  /// In en, this message translates to:
+  /// **'Free · No watermark · On your device'**
+  String get onboardingWowTag;
+
+  /// No description provided for @onboardingScanning.
+  ///
+  /// In en, this message translates to:
+  /// **'Scanning'**
+  String get onboardingScanning;
+
+  /// No description provided for @onboardingPdfReady.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF ready'**
+  String get onboardingPdfReady;
 }
 
 class _AppLocalizationsDelegate

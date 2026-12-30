@@ -11,6 +11,7 @@ import '../../core/router/app_router.dart';
 import '../../core/settings/launch_prefs.dart';
 import '../premium/scan_gate.dart';
 import '../settings/launch_prefs_sheet.dart';
+import '../../core/tips/first_use_tip.dart';
 import '../scan/document_detector.dart';
 import 'documents_provider.dart';
 import 'widgets/document_card.dart';
@@ -106,6 +107,11 @@ Future<void> startBatchScan(BuildContext context, WidgetRef ref) async {
   final budget = requestScanBudget(context, ref);
   if (budget == 0) return;
   _batchScanning = true;
+  await showFirstUseTip(context, TipId.batch);
+  if (!context.mounted) {
+    _batchScanning = false;
+    return;
+  }
   final messenger = ScaffoldMessenger.of(context);
   final failed = AppLocalizations.of(context).scanFailed;
   try {
@@ -127,6 +133,8 @@ Future<void> importFromGallery(BuildContext context, WidgetRef ref,
     {bool autoClean = false}) async {
   final budget = requestScanBudget(context, ref);
   if (budget == 0) return;
+  await showFirstUseTip(context, autoClean ? TipId.aiClean : TipId.gallery);
+  if (!context.mounted) return;
   final messenger = ScaffoldMessenger.of(context);
   final failed = AppLocalizations.of(context).scanFailed;
   try {

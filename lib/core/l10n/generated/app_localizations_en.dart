@@ -726,4 +726,79 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get processingPages => 'Preparing pages…';
+
+  @override
+  String get tipGotIt => 'Got it';
+
+  @override
+  String get tipReplay => 'Show tips again';
+
+  @override
+  String get tipReplayDone => 'Tips will show again on first use';
+
+  @override
+  String get tipBatchTitle => 'Scan many pages in one go';
+
+  @override
+  String get tipBatchBody =>
+      'Keep shooting page after page. The scanner finds the edges and straightens each one for you.';
+
+  @override
+  String get tipBatchStep1 =>
+      'Point at the page. It captures edges automatically';
+
+  @override
+  String get tipBatchStep2 => 'Add as many pages as you need';
+
+  @override
+  String get tipBatchStep3 => 'Tap Done to review, filter and export';
+
+  @override
+  String get tipGalleryTitle => 'Use photos you already have';
+
+  @override
+  String get tipGalleryBody =>
+      'Pick several photos at once. They become pages of one PDF, with the same filters and export.';
+
+  @override
+  String get tipAiCleanTitle => 'AI Clean: tidy in one tap';
+
+  @override
+  String get tipAiCleanBody =>
+      'Pick photos and Scanee removes shadows and whitens the background. Colored stamps and signatures stay.';
+
+  @override
+  String get tipReviewTitle => 'Your batch, your way';
+
+  @override
+  String get tipReviewBody => 'Everything here happens on your device.';
+
+  @override
+  String get tipReviewStep1 => 'Pick a filter at the top for all pages';
+
+  @override
+  String get tipReviewStep2 => 'Tap a page to crop, rotate or filter it alone';
+
+  @override
+  String get tipReviewStep3 =>
+      'Drag the handle to reorder. Tap the scissors line to start a new file';
+
+  @override
+  String get tipReviewStep4 => 'Export PDF: no watermark, one tap';
+
+  @override
+  String get tipEditorTitle => 'Fine-tune this page';
+
+  @override
+  String get tipEditorBody =>
+      'Rotate the page or try a filter. Use \"Apply to all\" to give every page the same look.';
+
+  @override
+  String get onboardingWowTag => 'Free · No watermark · On your device';
+
+  @override
+  String get onboardingScanning => 'Scanning';
+
+  @override
+  String get onboardingPdfReady => 'PDF ready';
 }
