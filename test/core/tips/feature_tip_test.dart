@@ -22,14 +22,14 @@ void main() {
       }),
     ));
     await tester.runAsync(() async {
-      unawaited(AppTips.batch(ctx));
+      unawaited(AppTips.single(ctx));
       await Future<void>.delayed(const Duration(milliseconds: 200));
     });
     await tester.pumpAndSettle();
     expect(find.text('Got it'), findsOneWidget);
     await tester.tap(find.text('Got it'));
     await tester.pumpAndSettle();
-    await tester.runAsync(() => AppTips.batch(ctx));
+    await tester.runAsync(() => AppTips.single(ctx));
     await tester.pumpAndSettle();
     expect(find.text('Got it'), findsNothing);
   });

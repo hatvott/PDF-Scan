@@ -724,6 +724,79 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tipGotIt => 'Đã hiểu';
 
   @override
+  String get tipReplay => 'Xem lại hướng dẫn';
+
+  @override
+  String get tipReplayDone =>
+      'Hướng dẫn sẽ hiện lại khi bạn dùng từng tính năng';
+
+  @override
+  String get tipBatchTitle => 'Quét nhiều trang một lượt';
+
+  @override
+  String get tipBatchBody =>
+      'Cứ chụp hết trang này đến trang khác. Bộ quét tự tìm mép giấy và làm thẳng từng trang cho bạn.';
+
+  @override
+  String get tipBatchStep1 => 'Đưa camera vào trang giấy, app tự bắt mép';
+
+  @override
+  String get tipBatchStep2 => 'Thêm bao nhiêu trang tùy ý';
+
+  @override
+  String get tipBatchStep3 => 'Bấm Xong để xem lại, chọn bộ lọc và xuất file';
+
+  @override
+  String get tipGalleryTitle => 'Dùng ảnh có sẵn';
+
+  @override
+  String get tipGalleryBody =>
+      'Chọn nhiều ảnh một lúc. Các ảnh thành các trang của một file PDF, dùng chung bộ lọc và cách xuất.';
+
+  @override
+  String get tipAiCleanTitle => 'AI Clean: làm sạch một chạm';
+
+  @override
+  String get tipAiCleanBody =>
+      'Chọn ảnh, Scanee xóa bóng và làm trắng nền. Con dấu và chữ ký màu vẫn được giữ.';
+
+  @override
+  String get tipReviewTitle => 'Lô trang của bạn, chỉnh theo ý';
+
+  @override
+  String get tipReviewBody => 'Mọi thao tác ở đây chạy ngay trên máy bạn.';
+
+  @override
+  String get tipReviewStep1 => 'Chọn bộ lọc ở trên cùng cho tất cả trang';
+
+  @override
+  String get tipReviewStep2 =>
+      'Chạm vào một trang để cắt, xoay hoặc đổi bộ lọc riêng';
+
+  @override
+  String get tipReviewStep3 =>
+      'Kéo biểu tượng ba gạch để đổi thứ tự. Chạm đường cái kéo để tách sang file mới';
+
+  @override
+  String get tipReviewStep4 => 'Xuất PDF: không watermark, một chạm';
+
+  @override
+  String get tipEditorTitle => 'Chỉnh riêng từng trang';
+
+  @override
+  String get tipEditorBody =>
+      'Xoay trang hoặc thử bộ lọc. Chọn \"Áp dụng cho tất cả\" để mọi trang có cùng kiểu.';
+
+  @override
+  String get onboardingWowTag => 'Miễn phí · Không watermark · Ngay trên máy';
+
+  @override
+  String get onboardingScanning => 'Đang quét';
+
+  @override
+  String get onboardingPdfReady => 'PDF đã sẵn sàng';
+
+  @override
   String get tipSingleTitle => 'Quét một tài liệu';
 
   @override
@@ -736,9 +809,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tipSingle3 => 'Chọn filter rồi xuất PDF không watermark';
 
   @override
-  String get tipBatchTitle => 'Quét lô';
-
-  @override
   String get tipBatch1 => 'Quét liên tiếp nhiều trang, không phải thoát camera';
 
   @override
@@ -748,9 +818,6 @@ class AppLocalizationsVi extends AppLocalizations {
   String get tipBatch3 => 'Một chạm là xuất PDF không watermark';
 
   @override
-  String get tipGalleryTitle => 'Nhập từ thư viện';
-
-  @override
   String get tipGallery1 => 'Chọn một hoặc nhiều ảnh tài liệu';
 
   @override
@@ -758,9 +825,6 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tipGallery3 => 'Xuất thành PDF';
-
-  @override
-  String get tipAiCleanTitle => 'AI Clean';
 
   @override
   String get tipAiClean1 => 'Chọn ảnh tài liệu';
@@ -773,9 +837,6 @@ class AppLocalizationsVi extends AppLocalizations {
       'Xử lý ngay trên điện thoại, không tải ảnh lên đâu cả';
 
   @override
-  String get tipReviewTitle => 'Sắp xếp các trang';
-
-  @override
   String get tipReview1 => 'Giữ biểu tượng kéo rồi kéo để đổi thứ tự trang';
 
   @override
@@ -785,9 +846,6 @@ class AppLocalizationsVi extends AppLocalizations {
   @override
   String get tipReview3 =>
       'Bấm đường cắt giữa 2 trang để tách thành các file riêng';
-
-  @override
-  String get tipEditorTitle => 'Chỉnh một trang';
 
   @override
   String get tipEditor1 => 'Chọn filter ở phía dưới';

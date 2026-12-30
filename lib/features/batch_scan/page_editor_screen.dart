@@ -2,10 +2,10 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
-import '../../core/tips/feature_tip.dart';
 import 'package:image/image.dart' as img;
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/tips/first_use_tip.dart';
 import '../enhance/filter_strip.dart';
 import '../enhance/image_filters.dart';
 
@@ -45,7 +45,7 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
     super.initState();
     _reload();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (mounted) AppTips.editor(context);
+      if (mounted) showFirstUseTip(context, TipId.editor);
     });
   }
 

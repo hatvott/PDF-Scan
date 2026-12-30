@@ -13,6 +13,7 @@ import '../../core/router/app_router.dart';
 import '../../core/settings/launch_prefs.dart';
 import '../../core/storage/models/app_settings.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/tips/first_use_tip.dart';
 import '../../core/theme/app_text_styles.dart';
 
 class SettingsScreen extends ConsumerWidget {
@@ -69,6 +70,17 @@ class SettingsScreen extends ConsumerWidget {
           const Divider(height: 1),
           _SectionHeader(l10n.settingsLaunchSection),
           const _LaunchSwitches(),
+          ListTile(
+            leading: const Icon(Icons.lightbulb_outline),
+            title: Text(l10n.tipReplay),
+            onTap: () async {
+              await FirstUseTips.reset(ref.read(sharedPrefsProvider));
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).showSnackBar(
+                    SnackBar(content: Text(l10n.tipReplayDone)));
+              }
+            },
+          ),
 
           if (ref.watch(paywallEnabledProvider)) ...[
             const Divider(height: 1),
