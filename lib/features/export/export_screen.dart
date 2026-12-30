@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../core/tips/feature_tip.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/utils/share_files.dart';
@@ -40,6 +41,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
       ref.read(exportSessionProvider.notifier).init(widget.groups);
+      if (!widget.autoStart) AppTips.export(context);
       if (widget.autoStart) _onSaveAndShare();
     });
   }

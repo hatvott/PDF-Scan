@@ -719,4 +719,119 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get processingPages => 'Đang chuẩn bị các trang…';
+
+  @override
+  String get tipGotIt => 'Đã hiểu';
+
+  @override
+  String get tipSingleTitle => 'Quét một tài liệu';
+
+  @override
+  String get tipSingle1 => 'Đặt giấy phẳng, đủ sáng';
+
+  @override
+  String get tipSingle2 => 'Bấm chụp; kéo các góc nếu viền chưa khớp';
+
+  @override
+  String get tipSingle3 => 'Chọn filter rồi xuất PDF không watermark';
+
+  @override
+  String get tipBatchTitle => 'Quét lô';
+
+  @override
+  String get tipBatch1 => 'Quét liên tiếp nhiều trang, không phải thoát camera';
+
+  @override
+  String get tipBatch2 => 'Ở màn kế tiếp, kéo các trang để đổi thứ tự';
+
+  @override
+  String get tipBatch3 => 'Một chạm là xuất PDF không watermark';
+
+  @override
+  String get tipGalleryTitle => 'Nhập từ thư viện';
+
+  @override
+  String get tipGallery1 => 'Chọn một hoặc nhiều ảnh tài liệu';
+
+  @override
+  String get tipGallery2 => 'Chọn filter và chỉnh từng trang';
+
+  @override
+  String get tipGallery3 => 'Xuất thành PDF';
+
+  @override
+  String get tipAiCleanTitle => 'AI Clean';
+
+  @override
+  String get tipAiClean1 => 'Chọn ảnh tài liệu';
+
+  @override
+  String get tipAiClean2 => 'Xóa bóng đổ, nền chuyển sang trắng';
+
+  @override
+  String get tipAiClean3 =>
+      'Xử lý ngay trên điện thoại, không tải ảnh lên đâu cả';
+
+  @override
+  String get tipReviewTitle => 'Sắp xếp các trang';
+
+  @override
+  String get tipReview1 => 'Giữ biểu tượng kéo rồi kéo để đổi thứ tự trang';
+
+  @override
+  String get tipReview2 =>
+      'Bấm vào trang hoặc biểu tượng chỉnh để sửa riêng trang đó';
+
+  @override
+  String get tipReview3 =>
+      'Bấm đường cắt giữa 2 trang để tách thành các file riêng';
+
+  @override
+  String get tipEditorTitle => 'Chỉnh một trang';
+
+  @override
+  String get tipEditor1 => 'Chọn filter ở phía dưới';
+
+  @override
+  String get tipEditor2 => 'Xoay nếu trang bị nghiêng';
+
+  @override
+  String get tipEditor3 => 'Lưu để quay lại danh sách';
+
+  @override
+  String get tipCropTitle => 'Cắt viền trang';
+
+  @override
+  String get tipCrop1 => 'Kéo 4 góc về đúng mép giấy';
+
+  @override
+  String get tipCrop2 => 'Kính lúp hiện ra để đặt góc chính xác';
+
+  @override
+  String get tipCrop3 => 'Bấm xong khi khung vừa khít trang';
+
+  @override
+  String get tipEnhanceTitle => 'Chọn filter';
+
+  @override
+  String get tipEnhance1 => 'Vuốt hàng filter để xem từng kiểu';
+
+  @override
+  String get tipEnhance2 => 'Clean phù hợp nhất với chữ in';
+
+  @override
+  String get tipEnhance3 => 'Giữ Gốc nếu trang có con dấu hoặc chữ ký';
+
+  @override
+  String get tipExportTitle => 'Xuất PDF';
+
+  @override
+  String get tipExport1 =>
+      'Chọn chất lượng, hoặc giới hạn dung lượng để gửi email';
+
+  @override
+  String get tipExport2 => 'Dung lượng ước tính hiện ở bên dưới';
+
+  @override
+  String get tipExport3 => 'Bấm Lưu và chia sẻ để hoàn tất';
 }

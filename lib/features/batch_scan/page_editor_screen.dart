@@ -2,6 +2,7 @@
 import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../../core/tips/feature_tip.dart';
 import 'package:image/image.dart' as img;
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/theme/app_colors.dart';
@@ -43,6 +44,9 @@ class _PageEditorScreenState extends State<PageEditorScreen> {
   void initState() {
     super.initState();
     _reload();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppTips.editor(context);
+    });
   }
 
   void _reload() => _preview = ImageFilters.previewBytes(_path, _filter);

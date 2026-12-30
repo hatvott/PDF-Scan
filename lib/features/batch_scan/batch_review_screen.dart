@@ -3,6 +3,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import '../../core/theme/app_colors.dart';
 import 'package:flutter/material.dart';
+import '../../core/tips/feature_tip.dart';
 import 'package:go_router/go_router.dart';
 import '../../core/l10n/generated/app_localizations.dart';
 import '../../core/image/auto_straighten.dart';
@@ -89,6 +90,9 @@ class _BatchReviewScreenState extends State<BatchReviewScreen> {
       }
     }
     _straightenAll();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) AppTips.review(context);
+    });
   }
 
   /// Straightens pages in the background; a page replaced meanwhile by a

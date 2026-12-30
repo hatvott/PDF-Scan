@@ -1,6 +1,7 @@
 // lib/features/documents/documents_screen.dart
 import 'package:flutter/material.dart';
 import '../../core/theme/app_colors.dart';
+import '../../core/tips/feature_tip.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:image_picker/image_picker.dart';
@@ -106,6 +107,8 @@ Future<void> startBatchScan(BuildContext context, WidgetRef ref) async {
   final budget = requestScanBudget(context, ref);
   if (budget == 0) return;
   _batchScanning = true;
+  await AppTips.batch(context);
+  if (!context.mounted) { _batchScanning = false; return; }
   final messenger = ScaffoldMessenger.of(context);
   final failed = AppLocalizations.of(context).scanFailed;
   try {
@@ -127,6 +130,8 @@ Future<void> importFromGallery(BuildContext context, WidgetRef ref,
     {bool autoClean = false}) async {
   final budget = requestScanBudget(context, ref);
   if (budget == 0) return;
+  await (autoClean ? AppTips.aiClean(context) : AppTips.gallery(context));
+  if (!context.mounted) return;
   final messenger = ScaffoldMessenger.of(context);
   final failed = AppLocalizations.of(context).scanFailed;
   try {
@@ -147,7 +152,10 @@ class _ActionGrid extends ConsumerWidget {
     final l10n = AppLocalizations.of(context);
     final children = <Widget>[
       _ActionCard(label: l10n.scanSingle, icon: Icons.camera_alt_rounded,
-        color: AppColors.primary, onTap: () => context.push(Routes.scan)),
+        color: AppColors.primary, onTap: () async {
+          await AppTips.single(context);
+          if (context.mounted) context.push(Routes.scan);
+        }),
       if (rc.enableBatchScan)
         _ActionCard(label: l10n.scanBatch, icon: Icons.burst_mode_rounded,
           color: AppColors.brand, onTap: () => startBatchScan(context, ref)),

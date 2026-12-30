@@ -715,4 +715,119 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get processingPages => 'Preparing pages…';
+
+  @override
+  String get tipGotIt => 'Got it';
+
+  @override
+  String get tipSingleTitle => 'Scan one document';
+
+  @override
+  String get tipSingle1 => 'Lay the page flat in good light';
+
+  @override
+  String get tipSingle2 => 'Tap capture; drag the corners if the edges are off';
+
+  @override
+  String get tipSingle3 => 'Pick a filter, then export a PDF with no watermark';
+
+  @override
+  String get tipBatchTitle => 'Batch scan';
+
+  @override
+  String get tipBatch1 => 'Scan many pages in a row without leaving the camera';
+
+  @override
+  String get tipBatch2 => 'On the next screen, drag pages to reorder them';
+
+  @override
+  String get tipBatch3 => 'One tap exports a PDF with no watermark';
+
+  @override
+  String get tipGalleryTitle => 'Import from gallery';
+
+  @override
+  String get tipGallery1 => 'Pick one or more photos of documents';
+
+  @override
+  String get tipGallery2 => 'Choose a filter and fix pages one by one';
+
+  @override
+  String get tipGallery3 => 'Export them as a PDF';
+
+  @override
+  String get tipAiCleanTitle => 'AI Clean';
+
+  @override
+  String get tipAiClean1 => 'Pick photos of documents';
+
+  @override
+  String get tipAiClean2 =>
+      'Shadows are removed and the background turns white';
+
+  @override
+  String get tipAiClean3 =>
+      'Everything runs on your phone, nothing is uploaded';
+
+  @override
+  String get tipReviewTitle => 'Arrange your pages';
+
+  @override
+  String get tipReview1 => 'Hold the handle and drag to reorder pages';
+
+  @override
+  String get tipReview2 => 'Tap a page or the tune icon to edit just that page';
+
+  @override
+  String get tipReview3 =>
+      'Tap the cut line between two pages to split into separate files';
+
+  @override
+  String get tipEditorTitle => 'Edit one page';
+
+  @override
+  String get tipEditor1 => 'Pick a filter at the bottom';
+
+  @override
+  String get tipEditor2 => 'Rotate the page if it is sideways';
+
+  @override
+  String get tipEditor3 => 'Save to go back to the list';
+
+  @override
+  String get tipCropTitle => 'Crop the page';
+
+  @override
+  String get tipCrop1 => 'Drag the four corners onto the page edges';
+
+  @override
+  String get tipCrop2 => 'A magnifier appears so you can place them precisely';
+
+  @override
+  String get tipCrop3 => 'Tap done when the frame fits the page';
+
+  @override
+  String get tipEnhanceTitle => 'Choose a filter';
+
+  @override
+  String get tipEnhance1 => 'Swipe the row to see each filter';
+
+  @override
+  String get tipEnhance2 => 'Clean works best for printed text';
+
+  @override
+  String get tipEnhance3 =>
+      'Keep Original if the page has stamps or signatures';
+
+  @override
+  String get tipExportTitle => 'Export a PDF';
+
+  @override
+  String get tipExport1 => 'Pick a quality, or a size limit for email';
+
+  @override
+  String get tipExport2 => 'The estimated size updates below';
+
+  @override
+  String get tipExport3 => 'Tap Save and share to finish';
 }

@@ -1381,6 +1381,228 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Preparing pages…'**
   String get processingPages;
+
+  /// No description provided for @tipGotIt.
+  ///
+  /// In en, this message translates to:
+  /// **'Got it'**
+  String get tipGotIt;
+
+  /// No description provided for @tipSingleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan one document'**
+  String get tipSingleTitle;
+
+  /// No description provided for @tipSingle1.
+  ///
+  /// In en, this message translates to:
+  /// **'Lay the page flat in good light'**
+  String get tipSingle1;
+
+  /// No description provided for @tipSingle2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap capture; drag the corners if the edges are off'**
+  String get tipSingle2;
+
+  /// No description provided for @tipSingle3.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a filter, then export a PDF with no watermark'**
+  String get tipSingle3;
+
+  /// No description provided for @tipBatchTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Batch scan'**
+  String get tipBatchTitle;
+
+  /// No description provided for @tipBatch1.
+  ///
+  /// In en, this message translates to:
+  /// **'Scan many pages in a row without leaving the camera'**
+  String get tipBatch1;
+
+  /// No description provided for @tipBatch2.
+  ///
+  /// In en, this message translates to:
+  /// **'On the next screen, drag pages to reorder them'**
+  String get tipBatch2;
+
+  /// No description provided for @tipBatch3.
+  ///
+  /// In en, this message translates to:
+  /// **'One tap exports a PDF with no watermark'**
+  String get tipBatch3;
+
+  /// No description provided for @tipGalleryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import from gallery'**
+  String get tipGalleryTitle;
+
+  /// No description provided for @tipGallery1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick one or more photos of documents'**
+  String get tipGallery1;
+
+  /// No description provided for @tipGallery2.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a filter and fix pages one by one'**
+  String get tipGallery2;
+
+  /// No description provided for @tipGallery3.
+  ///
+  /// In en, this message translates to:
+  /// **'Export them as a PDF'**
+  String get tipGallery3;
+
+  /// No description provided for @tipAiCleanTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'AI Clean'**
+  String get tipAiCleanTitle;
+
+  /// No description provided for @tipAiClean1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick photos of documents'**
+  String get tipAiClean1;
+
+  /// No description provided for @tipAiClean2.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadows are removed and the background turns white'**
+  String get tipAiClean2;
+
+  /// No description provided for @tipAiClean3.
+  ///
+  /// In en, this message translates to:
+  /// **'Everything runs on your phone, nothing is uploaded'**
+  String get tipAiClean3;
+
+  /// No description provided for @tipReviewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Arrange your pages'**
+  String get tipReviewTitle;
+
+  /// No description provided for @tipReview1.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the handle and drag to reorder pages'**
+  String get tipReview1;
+
+  /// No description provided for @tipReview2.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a page or the tune icon to edit just that page'**
+  String get tipReview2;
+
+  /// No description provided for @tipReview3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the cut line between two pages to split into separate files'**
+  String get tipReview3;
+
+  /// No description provided for @tipEditorTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit one page'**
+  String get tipEditorTitle;
+
+  /// No description provided for @tipEditor1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a filter at the bottom'**
+  String get tipEditor1;
+
+  /// No description provided for @tipEditor2.
+  ///
+  /// In en, this message translates to:
+  /// **'Rotate the page if it is sideways'**
+  String get tipEditor2;
+
+  /// No description provided for @tipEditor3.
+  ///
+  /// In en, this message translates to:
+  /// **'Save to go back to the list'**
+  String get tipEditor3;
+
+  /// No description provided for @tipCropTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Crop the page'**
+  String get tipCropTitle;
+
+  /// No description provided for @tipCrop1.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag the four corners onto the page edges'**
+  String get tipCrop1;
+
+  /// No description provided for @tipCrop2.
+  ///
+  /// In en, this message translates to:
+  /// **'A magnifier appears so you can place them precisely'**
+  String get tipCrop2;
+
+  /// No description provided for @tipCrop3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap done when the frame fits the page'**
+  String get tipCrop3;
+
+  /// No description provided for @tipEnhanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a filter'**
+  String get tipEnhanceTitle;
+
+  /// No description provided for @tipEnhance1.
+  ///
+  /// In en, this message translates to:
+  /// **'Swipe the row to see each filter'**
+  String get tipEnhance1;
+
+  /// No description provided for @tipEnhance2.
+  ///
+  /// In en, this message translates to:
+  /// **'Clean works best for printed text'**
+  String get tipEnhance2;
+
+  /// No description provided for @tipEnhance3.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep Original if the page has stamps or signatures'**
+  String get tipEnhance3;
+
+  /// No description provided for @tipExportTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export a PDF'**
+  String get tipExportTitle;
+
+  /// No description provided for @tipExport1.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick a quality, or a size limit for email'**
+  String get tipExport1;
+
+  /// No description provided for @tipExport2.
+  ///
+  /// In en, this message translates to:
+  /// **'The estimated size updates below'**
+  String get tipExport2;
+
+  /// No description provided for @tipExport3.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap Save and share to finish'**
+  String get tipExport3;
 }
 
 class _AppLocalizationsDelegate
