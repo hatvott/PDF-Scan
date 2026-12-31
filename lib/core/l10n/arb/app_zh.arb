@@ -39,5 +39,6 @@
   "exportSave": "保存到设备",
   "minOnePage": "必须至少有1页",
   "rateAsk": "喜欢 Scanee 吗？点按星星即可评分",
-  "rateThanks": "感谢您的反馈！"
+  "rateThanks": "感谢您的反馈！",
+  "noRecentDocs": "暂无文件"
 }

@@ -39,5 +39,6 @@
   "exportSave": "Enregistrer sur l'appareil",
   "minOnePage": "Doit avoir au moins 1 page",
   "rateAsk": "Vous aimez Scanee ? Touchez une étoile pour noter",
-  "rateThanks": "Merci pour votre avis !"
+  "rateThanks": "Merci pour votre avis !",
+  "noRecentDocs": "Aucun document pour le moment"
 }

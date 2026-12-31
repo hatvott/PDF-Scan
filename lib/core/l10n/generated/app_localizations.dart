@@ -1717,6 +1717,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Thanks for your feedback!'**
   String get rateThanks;
+
+  /// No description provided for @noRecentDocs.
+  ///
+  /// In en, this message translates to:
+  /// **'No documents yet'**
+  String get noRecentDocs;
 }
 
 class _AppLocalizationsDelegate

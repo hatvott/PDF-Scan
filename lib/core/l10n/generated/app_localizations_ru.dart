@@ -892,4 +892,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get rateThanks => 'Спасибо за отзыв!';
+
+  @override
+  String get noRecentDocs => 'Документов пока нет';
 }

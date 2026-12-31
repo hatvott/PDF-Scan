@@ -39,5 +39,6 @@
   "exportSave": "Opslaan op apparaat",
   "minOnePage": "Moet minimaal 1 pagina hebben",
   "rateAsk": "Bevalt Scanee? Tik op een ster om te beoordelen",
-  "rateThanks": "Bedankt voor je feedback!"
+  "rateThanks": "Bedankt voor je feedback!",
+  "noRecentDocs": "Nog geen documenten"
 }

@@ -39,5 +39,6 @@
   "exportSave": "Cihaza kaydet",
   "minOnePage": "En az 1 sayfa olmalı",
   "rateAsk": "Scanee'yi beğendin mi? Puanlamak için bir yıldıza dokun",
-  "rateThanks": "Geri bildirimin için teşekkürler!"
+  "rateThanks": "Geri bildirimin için teşekkürler!",
+  "noRecentDocs": "Henüz belge yok"
 }

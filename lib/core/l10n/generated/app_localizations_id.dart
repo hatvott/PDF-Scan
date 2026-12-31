@@ -893,4 +893,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get rateThanks => 'Terima kasih atas masukan Anda!';
+
+  @override
+  String get noRecentDocs => 'Belum ada dokumen';
 }

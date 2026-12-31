@@ -85,7 +85,23 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         Text(AppLocalizations.of(context).recentDocs,
           style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w700, color: AppColors.textPrimary)),
         const SizedBox(height: 12),
-        ...docs.map((doc) => DocumentCard(document: doc)),
+        if (docsAsync.isLoading && !docsAsync.hasValue)
+          const Padding(
+            padding: EdgeInsets.symmetric(vertical: 32),
+            child: Center(child: CircularProgressIndicator()),
+          )
+        else if (docs.isEmpty)
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 32),
+            child: Column(children: [
+              const Icon(Icons.description_outlined, size: 40, color: AppColors.textSecondary),
+              const SizedBox(height: 8),
+              Text(AppLocalizations.of(context).noRecentDocs,
+                  style: const TextStyle(fontSize: 14, color: AppColors.textSecondary)),
+            ]),
+          )
+        else
+          ...docs.map((doc) => DocumentCard(document: doc)),
       ]),
       floatingActionButton: FloatingActionButton.extended(
         // Nút quét chính mặc định là quét lô; tắt cờ enableBatchScan thì quay về quét đơn.

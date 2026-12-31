@@ -39,5 +39,6 @@
   "exportSave": "Guardar en dispositivo",
   "minOnePage": "Debe tener al menos 1 página",
   "rateAsk": "¿Te gusta Scanee? Toca una estrella para valorar",
-  "rateThanks": "¡Gracias por tus comentarios!"
+  "rateThanks": "¡Gracias por tus comentarios!",
+  "noRecentDocs": "Aún no hay documentos"
 }

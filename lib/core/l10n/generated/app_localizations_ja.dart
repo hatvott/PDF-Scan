@@ -890,4 +890,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get rateThanks => 'フィードバックありがとうございます！';
+
+  @override
+  String get noRecentDocs => 'ドキュメントはまだありません';
 }

@@ -892,4 +892,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get rateThanks => 'ขอบคุณสำหรับความคิดเห็น!';
+
+  @override
+  String get noRecentDocs => 'ยังไม่มีเอกสาร';
 }

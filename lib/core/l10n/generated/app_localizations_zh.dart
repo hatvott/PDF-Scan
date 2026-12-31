@@ -890,4 +890,7 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get rateThanks => '感谢您的反馈！';
+
+  @override
+  String get noRecentDocs => '暂无文件';
 }

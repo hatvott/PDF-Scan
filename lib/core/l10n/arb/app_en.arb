@@ -382,5 +382,6 @@
   "tipExport2": "The estimated size updates below",
   "tipExport3": "Tap Save and share to finish",
   "rateAsk": "Enjoying Scanee? Tap a star to rate",
-  "rateThanks": "Thanks for your feedback!"
+  "rateThanks": "Thanks for your feedback!",
+  "noRecentDocs": "No documents yet"
 }

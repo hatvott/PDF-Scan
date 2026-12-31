@@ -39,5 +39,6 @@
   "exportSave": "デバイスに保存",
   "minOnePage": "少なくとも1ページ必要です",
   "rateAsk": "Scaneeはいかがですか？星をタップして評価",
-  "rateThanks": "フィードバックありがとうございます！"
+  "rateThanks": "フィードバックありがとうございます！",
+  "noRecentDocs": "ドキュメントはまだありません"
 }

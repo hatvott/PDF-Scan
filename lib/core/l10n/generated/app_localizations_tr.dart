@@ -894,4 +894,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rateThanks => 'Geri bildirimin için teşekkürler!';
+
+  @override
+  String get noRecentDocs => 'Henüz belge yok';
 }

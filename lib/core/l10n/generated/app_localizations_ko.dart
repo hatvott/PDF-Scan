@@ -890,4 +890,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get rateThanks => '의견 주셔서 감사합니다!';
+
+  @override
+  String get noRecentDocs => '아직 문서가 없습니다';
 }

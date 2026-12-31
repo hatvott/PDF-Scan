@@ -39,5 +39,6 @@
   "exportSave": "Simpan ke perangkat",
   "minOnePage": "Harus memiliki setidaknya 1 halaman",
   "rateAsk": "Suka Scanee? Ketuk bintang untuk menilai",
-  "rateThanks": "Terima kasih atas masukan Anda!"
+  "rateThanks": "Terima kasih atas masukan Anda!",
+  "noRecentDocs": "Belum ada dokumen"
 }

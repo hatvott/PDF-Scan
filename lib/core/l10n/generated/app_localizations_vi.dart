@@ -898,4 +898,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get rateThanks => 'Cảm ơn góp ý của bạn!';
+
+  @override
+  String get noRecentDocs => 'Chưa có tài liệu';
 }

@@ -894,4 +894,7 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get rateThanks => 'Danke für dein Feedback!';
+
+  @override
+  String get noRecentDocs => 'Noch keine Dokumente';
 }
