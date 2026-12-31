@@ -889,8 +889,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get tipExport3 => 'Tap Save and share to finish';
 
   @override
-  String get rateAsk => 'Scanee पसंद आया? रेटिंग के लिए तारा छुएं';
+  String get rateAsk => 'Scanee पसंद आया? रेटिंग के लिए सितारे पर टैप करें';
 
   @override
-  String get rateThanks => 'आपकी प्रतिक्रिया के लिए धन्यवाद!';
+  String get rateThanks => 'आपके फ़ीडबैक के लिए धन्यवाद!';
 }

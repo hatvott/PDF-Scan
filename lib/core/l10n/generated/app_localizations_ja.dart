@@ -889,5 +889,5 @@ class AppLocalizationsJa extends AppLocalizations {
   String get rateAsk => 'Scaneeはいかがですか？星をタップして評価';
 
   @override
-  String get rateThanks => 'ご意見ありがとうございます！';
+  String get rateThanks => 'フィードバックありがとうございます！';
 }

@@ -892,5 +892,5 @@ class AppLocalizationsEs extends AppLocalizations {
   String get rateAsk => '¿Te gusta Scanee? Toca una estrella para valorar';
 
   @override
-  String get rateThanks => '¡Gracias por tu opinión!';
+  String get rateThanks => '¡Gracias por tus comentarios!';
 }

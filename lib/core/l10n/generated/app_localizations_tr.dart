@@ -890,8 +890,8 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get rateAsk =>
-      'Scanee\'yi beğendiniz mi? Puanlamak için yıldıza dokunun';
+      'Scanee\'yi beğendin mi? Puanlamak için bir yıldıza dokun';
 
   @override
-  String get rateThanks => 'Geri bildiriminiz için teşekkürler!';
+  String get rateThanks => 'Geri bildirimin için teşekkürler!';
 }

@@ -886,8 +886,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get tipExport3 => 'Tap Save and share to finish';
 
   @override
-  String get rateAsk => '喜欢 Scanee 吗？点按星星评分';
+  String get rateAsk => '喜欢 Scanee 吗？点按星星即可评分';
 
   @override
-  String get rateThanks => '感谢你的反馈！';
+  String get rateThanks => '感谢您的反馈！';
 }

@@ -889,5 +889,5 @@ class AppLocalizationsKo extends AppLocalizations {
   String get rateAsk => 'Scanee가 마음에 드시나요? 별을 눌러 평가하세요';
 
   @override
-  String get rateThanks => '의견 감사합니다!';
+  String get rateThanks => '의견 주셔서 감사합니다!';
 }

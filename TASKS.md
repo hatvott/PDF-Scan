@@ -312,8 +312,10 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 - [ ] Chạy Round 28 trên máy thật: quét 10 trang, Gallery, AI Clean, hàng sao (chờ: cắm điện thoại Android; gợi ý: kiểm cùng lần quét 10 trang)
 - [ ] Quét 10 trang trên máy thật, đo trang đầu dưới 2 giây (chờ: cần điện thoại Android cắm USB; gợi ý: cắm máy, mình chạy bản debug)
 - [ ] Gỡ TODO(legal) ở lib/core/config/legal_config.dart:3 (chờ: tên pháp nhân VHS và email chính thức; gợi ý: bạn gửi 2 thông tin này)
-- [ ] Commit phần chưa commit (export_screen, pdf_builder, .arb) rồi bổ sung log TestFlight build 8 cho dòng [x] ở 205/212 (đạt khi: git log có commit, có file log build)
-- [ ] Dịch 2 câu hàng sao cho 15 ngôn ngữ còn lại và kiểm trên máy (đạt khi: arb đủ 17 ngôn ngữ, analyze sạch)
+- [x] Commit phần chưa commit (export_screen, pdf_builder, .arb) — 31/12/2026, chưa push. Bằng chứng: git log -1; analyze 0 issue, 86 test đạt
+- [ ] Bổ sung log TestFlight build 8 cho dòng [x] ở 205/212 (chờ: cần đăng nhập App Store Connect; gợi ý: tắt chặn quảng cáo và nhắn /run)
+- [x] Dịch 2 câu hàng sao cho 15 ngôn ngữ còn lại — 31/12/2026. Bằng chứng: git diff chỉ đổi rateAsk/rateThanks ở 15 file arb; gen-l10n, analyze 0 issue, 86 test đạt
+- [ ] Xem hàng sao trên máy thật (chờ: cắm điện thoại Android; gợi ý: kiểm cùng Round 28)
 - [x] Sửa docs/phuong_an/Chien_luoc_mien_phi_tai_tro_20261212.md — 31/12/2026: đã ghi ĐÃ THAY THẾ ở đầu file. Bằng chứng: mở lại file thấy dòng '> ĐÃ THAY THẾ'
 - [x] Thêm mục Nguồn và trạng thái số cuối docs/aso/Tra_nhan_hieu_Scanee_20261231.md — 31/12/2026. Bằng chứng: mở file thấy mục cuối
 - [x] Ghi quyết định bỏ tên TrayScan/ScanStax vào QUYET_DINH.md — 31/12/2026. Bằng chứng: dòng cuối QUYET_DINH.md
