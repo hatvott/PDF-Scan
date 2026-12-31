@@ -339,9 +339,9 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 Mục tiêu cuối: app có trạng thái "Waiting for Review" trên App Store và bản Kiểm thử nội bộ cài được trên Google Play. Người dùng đã duyệt tải lên và nộp duyệt (31/12/2026).
 
 ### Mục tiêu: M-A Mã và build sạch — đạt khi: HEAD đã push, build iOS + AAB từ đúng HEAD, analyze 0 lỗi, test đạt
-- [ ] Gỡ TODO(legal) ở lib/core/config/legal_config.dart:3: dùng tên "VHS" và email hỗ trợ có sẵn trong repo, ghi giả định vào NOTES.md
+- [x] Gỡ TODO(legal) ở legal_config.dart — 31/12/2026: tên "VHS", email evotek.ai@gmail.com (có sẵn trong repo), giả định ghi trong comment và NOTES.md. Bằng chứng: grep TODO(legal) không còn
 - [ ] Chạy flutter analyze + flutter test, push, chạy workflow testflight.yml cho HEAD, lấy build VALID
-- [ ] Build AAB ký từ HEAD (hoặc dùng c449246 nếu không đổi gì ảnh hưởng)
+- [x] Build AAB ký từ HEAD 5494c55 — 31/12/2026. Bằng chứng: output/2026-12/Scanee_android_v1.0.0+1_5494c55_20261231.aab, 75,5 MB, flutter build appbundle báo Built
 
 ### Mục tiêu: M-B IAP iOS đủ điều kiện — đạt khi: 4 tip và pro_yearly hết MISSING_METADATA, có trong RevenueCat offering default
 - [ ] Dựng ảnh review (màn ủng hộ, màn Pro) từ máy ảo/ipa, tải lên qua API ASC
@@ -354,3 +354,4 @@ Mục tiêu cuối: app có trạng thái "Waiting for Review" trên App Store v
 ### Mục tiêu: M-D Nộp — đạt khi: App Store "Waiting for Review"; Play có bản Kiểm thử nội bộ
 - [ ] Gắn build VALID, điền App Review info, Submit for Review
 - [ ] Tạo app com.vhs.scanee trên Play Console (tắt chặn quảng cáo hoặc dùng cửa sổ ẩn danh), tải AAB vào Kiểm thử nội bộ
+- (31/12/2026 tiến độ Play) Đối tượng mục tiêu = 18+ đã lưu. An toàn dữ liệu đang dở ở bước 4/5: đã chọn Có thu thập, mã hóa khi truyền, không có tài khoản, không có đường xóa dữ liệu (không có URL xóa nên chọn Không); loại dữ liệu: Nhật ký mua hàng, Nhật nhật ký sự cố, Thông tin chẩn đoán, Mã thiết bị. Còn: khai mục đích từng loại, Xem trước, Lưu. Còn lại chưa làm: phân loại nội dung, tư cách người bán, danh mục + liên hệ, store listing, tải AAB. Script thao tác ở thư mục tạm Windows pwwork (không giữ trong repo).
