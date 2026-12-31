@@ -37,5 +37,7 @@
   "exportPdf": "Exportar PDF",
   "exportShare": "Compartilhar",
   "exportSave": "Salvar no dispositivo",
-  "minOnePage": "Deve ter pelo menos 1 página"
+  "minOnePage": "Deve ter pelo menos 1 página",
+  "rateAsk": "Gostando do Scanee? Toque numa estrela para avaliar",
+  "rateThanks": "Obrigado pelo seu feedback!"
 }

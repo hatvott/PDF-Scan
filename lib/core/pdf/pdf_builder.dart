@@ -57,6 +57,9 @@ const _ladder = [
   (600, 30),
 ];
 
+/// Pages compressed at once: one per CPU core, 3 to 8.
+final int _parallelPages = Platform.numberOfProcessors.clamp(3, 8);
+
 /// PDF structure overhead, generous so a capped file stays under its cap.
 const _fileOverhead = 8 * 1024;
 const _pageOverhead = 2 * 1024;
@@ -128,7 +131,7 @@ abstract final class PdfBuilder {
     final cap = preset.maxBytes;
     var remaining = cap == null ? 0 : cap - _fileOverhead;
 
-    // Pages compress 4 at a time in parallel isolates. Size-capped presets
+    // Pages compress several at a time in parallel isolates. Size-capped presets
     // work in waves: each wave gets an equal share of what is left, and bytes
     // saved by small pages flow to the next wave.
     final prepared = <int, Uint8List>{};
@@ -139,9 +142,8 @@ abstract final class PdfBuilder {
       return Future.wait([
         for (var k = from; k < to; k++)
           Isolate.run(() async => compressPage(
-                  await File(imagePaths[k]).readAsBytes(), preset,
-                  budget: budget))
-              .then((b) => prepared[k] = b),
+              await File(imagePaths[k]).readAsBytes(), preset,
+              budget: budget)).then((b) => prepared[k] = b),
       ]).then((_) {
         for (var k = from; k < to; k++) {
           remaining -= prepared[k]!.length + _pageOverhead;
@@ -151,7 +153,7 @@ abstract final class PdfBuilder {
 
     for (var i = 0; i < imagePaths.length; i++) {
       if (!prepared.containsKey(i)) {
-        await prepare(i, min(i + 4, imagePaths.length));
+        await prepare(i, min(i + _parallelPages, imagePaths.length));
       }
       final bytes = prepared.remove(i)!;
 
@@ -176,8 +178,8 @@ abstract final class PdfBuilder {
   static pw.Font? _font;
 
   // Roboto covers Vietnamese; the built-in PDF fonts do not.
-  static Future<pw.Font> _textFont() async => _font ??= pw.Font.ttf(
-      await rootBundle.load('assets/fonts/Roboto-Regular.ttf'));
+  static Future<pw.Font> _textFont() async => _font ??=
+      pw.Font.ttf(await rootBundle.load('assets/fonts/Roboto-Regular.ttf'));
 
   /// Invisible text placed over each recognized line, so the PDF can be
   /// searched and copied. [page] is laid over an image drawn with
@@ -215,8 +217,8 @@ abstract final class PdfBuilder {
     List<OcrPage?>? ocr,
     String? fileName,
   }) async {
-    final bytes = await buildBytes(
-        imagePaths: imagePaths, preset: preset, ocr: ocr);
+    final bytes =
+        await buildBytes(imagePaths: imagePaths, preset: preset, ocr: ocr);
     final docsDir = await getApplicationDocumentsDirectory();
     final outPath =
         freePath(docsDir.path, fileName ?? FilenameGenerator.forScan());

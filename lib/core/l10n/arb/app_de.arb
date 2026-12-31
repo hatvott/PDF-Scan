@@ -37,5 +37,7 @@
   "exportPdf": "PDF exportieren",
   "exportShare": "Teilen",
   "exportSave": "Auf Gerät speichern",
-  "minOnePage": "Muss mindestens 1 Seite haben"
+  "minOnePage": "Muss mindestens 1 Seite haben",
+  "rateAsk": "Gefällt dir Scanee? Tippe auf einen Stern",
+  "rateThanks": "Danke für dein Feedback!"
 }

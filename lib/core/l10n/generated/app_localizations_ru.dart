@@ -886,4 +886,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk => 'Нравится Scanee? Нажмите на звезду, чтобы оценить';
+
+  @override
+  String get rateThanks => 'Спасибо за отзыв!';
 }

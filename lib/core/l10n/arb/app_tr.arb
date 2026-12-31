@@ -37,5 +37,7 @@
   "exportPdf": "PDF'yi dışa aktar",
   "exportShare": "Paylaş",
   "exportSave": "Cihaza kaydet",
-  "minOnePage": "En az 1 sayfa olmalı"
+  "minOnePage": "En az 1 sayfa olmalı",
+  "rateAsk": "Scanee'yi beğendiniz mi? Puanlamak için yıldıza dokunun",
+  "rateThanks": "Geri bildiriminiz için teşekkürler!"
 }

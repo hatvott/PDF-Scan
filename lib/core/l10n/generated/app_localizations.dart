@@ -1705,6 +1705,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tap Save and share to finish'**
   String get tipExport3;
+
+  /// No description provided for @rateAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Enjoying Scanee? Tap a star to rate'**
+  String get rateAsk;
+
+  /// No description provided for @rateThanks.
+  ///
+  /// In en, this message translates to:
+  /// **'Thanks for your feedback!'**
+  String get rateThanks;
 }
 
 class _AppLocalizationsDelegate

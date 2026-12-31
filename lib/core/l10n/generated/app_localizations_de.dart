@@ -887,4 +887,10 @@ class AppLocalizationsDe extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk => 'Gefällt dir Scanee? Tippe auf einen Stern';
+
+  @override
+  String get rateThanks => 'Danke für dein Feedback!';
 }

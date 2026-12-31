@@ -380,5 +380,7 @@
   "tipExportTitle": "Export a PDF",
   "tipExport1": "Pick a quality, or a size limit for email",
   "tipExport2": "The estimated size updates below",
-  "tipExport3": "Tap Save and share to finish"
+  "tipExport3": "Tap Save and share to finish",
+  "rateAsk": "Enjoying Scanee? Tap a star to rate",
+  "rateThanks": "Thanks for your feedback!"
 }

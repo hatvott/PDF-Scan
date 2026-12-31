@@ -37,5 +37,7 @@
   "exportPdf": "PDF 내보내기",
   "exportShare": "공유",
   "exportSave": "기기에 저장",
-  "minOnePage": "최소 1페이지 필요"
+  "minOnePage": "최소 1페이지 필요",
+  "rateAsk": "Scanee가 마음에 드시나요? 별을 눌러 평가하세요",
+  "rateThanks": "의견 감사합니다!"
 }

@@ -892,4 +892,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Bấm Lưu và chia sẻ để hoàn tất';
+
+  @override
+  String get rateAsk => 'Scanee dùng ổn không? Chạm sao để đánh giá';
+
+  @override
+  String get rateThanks => 'Cảm ơn góp ý của bạn!';
 }

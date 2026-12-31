@@ -1802,3 +1802,9 @@ Tổng mở Round 23: P1 0, P2 0, P3 4 (cộng P3 cũ R20P3-06..12, R21P3-03).
 - analyze sạch, 69/69 test (thêm 6 test: phân tích cấu hình, màn Ứng dụng khác en+vi, khối cộng đồng ẩn/hiện nút tham gia). Chưa chạy trên máy ảo.
 - Pháp lý (docs/qa/PHAP_LY_GIOI_THIEU_CHEO_20261213.md): không đổi khai App Privacy/Data Safety. Theo khuyến nghị: bỏ thẻ giới thiệu ở màn xuất (tránh nhãn "Contains ads"), giữ mục trong Cài đặt; đổi chữ "miễn phí" thành "khác"; sửa câu "Nhà phát triển: VHS" bị lặp (app_vi.arb).
 - P1 0, P2 0. P3 mới: R27P3-01 tên "Free PDF Scanner" trong Điều khoản dự thảo chưa khớp TrayScan; R27P3-02 15 ngôn ngữ phụ rơi về bản en ở màn Ứng dụng khác và khối cộng đồng.
+
+## Round 28 — 31/12/2026 (QA tĩnh: bản Scanee, filter, Gallery, AI Clean, đánh giá sao, gói com.vhs.scanee)
+- flutter analyze 0 issue; flutter test 86 đạt (1 bỏ qua). Không còn tên cũ (Free PDF Scanner, TrayScan, ScanStax) trong lib/*.dart và *.arb. Hàng sao đánh giá có chuỗi en+vi và 15 ngôn ngữ phụ.
+- Còn TODO(legal) ở lib/core/config/legal_config.dart:3 (chờ tên pháp nhân VHS, email) — P2 trước khi phát hành.
+- Chưa chạy trên máy: quét 10 trang, Gallery, AI Clean, hàng sao ở màn xuất (chờ điện thoại thật).
+- P1 0, P2 1 (TODO pháp lý), P3 mới 0.

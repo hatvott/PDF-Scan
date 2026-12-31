@@ -328,5 +328,7 @@
   "tipExportTitle": "Xuất PDF",
   "tipExport1": "Chọn chất lượng, hoặc giới hạn dung lượng để gửi email",
   "tipExport2": "Dung lượng ước tính hiện ở bên dưới",
-  "tipExport3": "Bấm Lưu và chia sẻ để hoàn tất"
+  "tipExport3": "Bấm Lưu và chia sẻ để hoàn tất",
+  "rateAsk": "Scanee dùng ổn không? Chạm sao để đánh giá",
+  "rateThanks": "Cảm ơn góp ý của bạn!"
 }

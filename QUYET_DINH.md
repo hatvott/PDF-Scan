@@ -12,3 +12,5 @@
 27/12/2026 — Chọn icon ScanStax hướng A (xếp bậc) — khớp tên stax, rõ ở 48 px — người dùng 'ok chọn A'
 27/12/2026 — đổi tên app ScanStax → Scanee, mã gói com.vhs.scanee — tên ngắn dễ nhớ; App Store Mỹ và Google Play chưa trùng; scanee.com đã có người giữ — người dùng chọn qua Telegram
 27/12/2026 — tên cửa hàng iOS: 'Scanee: PDF Scanner' (tên 'Scanee' đã bị dùng); Firebase dùng project pdf-scan-9c9d0 của tk harrytran.magic — nguồn: thực hiện qua Chrome 9222
+
+31/12/2026 — bỏ tên TrayScan/ScanStax, dùng Scanee; dòng cũ nhắc tên đó là lỗi thời — đã đổi tên 27/12/2026 — kiểm duyệt 31/12/2026

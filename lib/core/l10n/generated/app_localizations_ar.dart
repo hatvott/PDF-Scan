@@ -886,4 +886,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk => 'هل يعجبك Scanee؟ المس نجمة للتقييم';
+
+  @override
+  String get rateThanks => 'شكرًا على ملاحظاتك!';
 }

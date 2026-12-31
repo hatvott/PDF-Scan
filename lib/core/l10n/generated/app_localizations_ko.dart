@@ -884,4 +884,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk => 'Scanee가 마음에 드시나요? 별을 눌러 평가하세요';
+
+  @override
+  String get rateThanks => '의견 감사합니다!';
 }

@@ -887,4 +887,11 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk =>
+      'Scanee\'yi beğendiniz mi? Puanlamak için yıldıza dokunun';
+
+  @override
+  String get rateThanks => 'Geri bildiriminiz için teşekkürler!';
 }

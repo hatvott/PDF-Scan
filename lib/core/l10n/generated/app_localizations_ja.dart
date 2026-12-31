@@ -884,4 +884,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk => 'Scaneeはいかがですか？星をタップして評価';
+
+  @override
+  String get rateThanks => 'ご意見ありがとうございます！';
 }

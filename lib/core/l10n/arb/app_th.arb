@@ -37,5 +37,7 @@
   "exportPdf": "ส่งออก PDF",
   "exportShare": "แชร์",
   "exportSave": "บันทึกลงอุปกรณ์",
-  "minOnePage": "ต้องมีอย่างน้อย 1 หน้า"
+  "minOnePage": "ต้องมีอย่างน้อย 1 หน้า",
+  "rateAsk": "ชอบ Scanee ไหม แตะดาวเพื่อให้คะแนน",
+  "rateThanks": "ขอบคุณสำหรับความคิดเห็น!"
 }

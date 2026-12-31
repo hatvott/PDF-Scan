@@ -69,16 +69,6 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
     final prompt =
         await PromptPolicy(ref.read(sharedPrefsProvider)).onExportSuccess();
     if (!mounted) return;
-    if (prompt == SupportPrompt.rate) {
-      try {
-        final review = InAppReview.instance;
-        if (await review.isAvailable()) await review.requestReview();
-      } catch (_) {
-        // Review dialog is optional; never block the export.
-      }
-      if (!mounted) return;
-    }
-
     final done = await showModalBottomSheet<bool>(
       context: context,
       isScrollControlled: true,
@@ -90,6 +80,7 @@ class _ExportScreenState extends ConsumerState<ExportScreen> {
         pdfPaths: pdfPaths,
         overLimit: ref.read(exportSessionProvider).overLimit,
         showDonate: prompt == SupportPrompt.donate,
+        showRate: prompt == SupportPrompt.rate,
       ),
     );
     // "Done" closes the export screen too; a dismissed sheet leaves it open
@@ -451,11 +442,13 @@ class _ExportSuccessSheet extends StatefulWidget {
     required this.pdfPaths,
     required this.overLimit,
     this.showDonate = false,
+    this.showRate = false,
   });
 
   final List<String> pdfPaths;
   final bool overLimit;
   final bool showDonate;
+  final bool showRate;
 
   @override
   State<_ExportSuccessSheet> createState() => _ExportSuccessSheetState();
@@ -467,6 +460,21 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
   }
 
   void _onDone() => Navigator.of(context).pop(true);
+
+  int _stars = 0;
+
+  /// Subtle rating: the store dialog only opens for 4-5 stars; lower ratings
+  /// just get a thank-you and never leave the device.
+  Future<void> _onRate(int stars) async {
+    setState(() => _stars = stars);
+    if (stars < 4) return;
+    try {
+      final review = InAppReview.instance;
+      if (await review.isAvailable()) await review.requestReview();
+    } catch (_) {
+      // Optional; never block the export.
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -539,6 +547,28 @@ class _ExportSuccessSheetState extends State<_ExportSuccessSheet> {
             ],
             const SizedBox(height: 12),
 
+            if (widget.showRate) ...[
+              Text(_stars == 0 ? l10n.rateAsk : l10n.rateThanks,
+                  style: const TextStyle(
+                      fontSize: 13, color: AppColors.textSecondary)),
+              const SizedBox(height: 4),
+              Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  for (var i = 1; i <= 5; i++)
+                    IconButton(
+                      visualDensity: VisualDensity.compact,
+                      onPressed: _stars == 0 ? () => _onRate(i) : null,
+                      icon: Icon(
+                        i <= _stars ? Icons.star_rounded : Icons.star_outline_rounded,
+                        color: AppColors.warning,
+                        size: 30,
+                      ),
+                    ),
+                ],
+              ),
+              const SizedBox(height: 8),
+            ],
             if (widget.showDonate) ...[
               const DonateCard(),
               const SizedBox(height: 12),

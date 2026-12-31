@@ -37,5 +37,7 @@
   "exportPdf": "Ekspor PDF",
   "exportShare": "Bagikan",
   "exportSave": "Simpan ke perangkat",
-  "minOnePage": "Harus memiliki setidaknya 1 halaman"
+  "minOnePage": "Harus memiliki setidaknya 1 halaman",
+  "rateAsk": "Suka Scanee? Ketuk bintang untuk menilai",
+  "rateThanks": "Terima kasih atas masukan Anda!"
 }

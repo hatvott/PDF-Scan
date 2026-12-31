@@ -67,3 +67,4 @@ key.properties
 **/key.properties
 *.jks
 *.keystore
+store_shots_raw/

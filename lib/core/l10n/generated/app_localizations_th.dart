@@ -886,4 +886,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk => 'ชอบ Scanee ไหม แตะดาวเพื่อให้คะแนน';
+
+  @override
+  String get rateThanks => 'ขอบคุณสำหรับความคิดเห็น!';
 }

@@ -37,5 +37,7 @@
   "exportPdf": "PDFをエクスポート",
   "exportShare": "共有",
   "exportSave": "デバイスに保存",
-  "minOnePage": "少なくとも1ページ必要です"
+  "minOnePage": "少なくとも1ページ必要です",
+  "rateAsk": "Scaneeはいかがですか？星をタップして評価",
+  "rateThanks": "ご意見ありがとうございます！"
 }

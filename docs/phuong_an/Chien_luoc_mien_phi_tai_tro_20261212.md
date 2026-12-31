@@ -1,3 +1,5 @@
+> ĐÃ THAY THẾ (31/12/2026): thẻ nhà tài trợ đổi thành ủng hộ tác giả 2/5/10/20 USD, gói nâng cao 20 USD/năm dùng thử 7 ngày (PA_20261212_1931; CLAUDE.md project). Giá 29,99 USD và thẻ tài trợ dưới đây là bản cũ, chỉ để tham khảo.
+
 # Chiến lược: miễn phí có tài trợ, sau đó AI thu phí (dự thảo 12/12/2026)
 
 Trạng thái: đề xuất đã duyệt hướng (PA_20261212_1852); giá và gói AI là giả định, chưa chốt.

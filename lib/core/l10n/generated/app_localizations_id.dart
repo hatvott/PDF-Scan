@@ -887,4 +887,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get tipExport3 => 'Tap Save and share to finish';
+
+  @override
+  String get rateAsk => 'Suka Scanee? Ketuk bintang untuk menilai';
+
+  @override
+  String get rateThanks => 'Terima kasih atas masukan Anda!';
 }
