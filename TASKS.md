@@ -361,3 +361,8 @@ Mục tiêu cuối: app có trạng thái "Waiting for Review" trên App Store v
 - [ ] Kiểm 10 trang quét lô, hiệu năng, filter trên máy thật (chờ: cắm điện thoại Android hoặc iPhone ; gợi ý: dùng bản AAB/TestFlight mới nhất, báo số đo)
 - [x] Tên pháp nhân VHS và email hỗ trợ chính thức — 01/01/2027, giữ "VHS" + evotek.ai@gmail.com theo duyệt; khi có tên pháp nhân đầy đủ thì thay lại. Bằng chứng: lib/core/config/legal_config.dart:6-7 đúng giá trị này
 - [x] Đổi email hỗ trợ chính thức sang Hatvott@gmail.com — 01/01/2027. Bằng chứng: legal_config.dart:5, curl privacy-vi.html ra Hatvott@gmail.com; cần build mới để app mang email này
+
+## Bổ sung 02/01/2027 (lấy từ kho tri thức và project 22, 27)
+- [x] Kho: 00_Kho_tri_thuc/Ky_thuat/Bai_hoc_phat_hanh_iOS_app_store.md (quy trình CI, App Privacy, chỉ hỏi người dùng ở bước nộp), 00_Nhan_vien/cong_cu/asc_submit.py, asc_create_iap.py. Project 22: tên pháp nhân "VHS" đã chốt 27/12/2026; liên hệ review hatvott@gmail.com; nhà phát triển Play là "VHSolutions". Project 27 dùng cùng giả định. Bằng chứng: đã đọc 22/TASKS.md dòng 241, 27/NOTES.md dòng 21.
+- [x] Đọc trạng thái App Store Connect bằng API (không cần đăng nhập trình duyệt) qua workflow .github/workflows/asc_status.yml — 02/01/2027. Bằng chứng: run 53192091062: build 11 (HEAD aa2f7da, email mới) VALID; phiên bản 1.0 PREPARE_FOR_SUBMISSION; 4 tip + pro_yearly đều MISSING_METADATA.
+- [ ] Nộp duyệt 1.0: chạy asc_submit.py với BUNDLE_ID=com.vhs.scanee qua workflow, sau khi xử lý IAP (gỡ hoặc ẩn tip/pro khỏi bản 1.0 bằng cờ, hoặc làm đủ ảnh review IAP) và App Privacy/giá Miễn phí (gợi ý: ẩn tip/pro ở 1.0 theo bài học Picgon, nộp bản free trước)
