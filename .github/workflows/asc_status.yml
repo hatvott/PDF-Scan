@@ -1,0 +1,33 @@
+name: ASC trạng thái (chỉ đọc)
+on:
+  workflow_dispatch:
+jobs:
+  s:
+    runs-on: ubuntu-latest
+    env:
+      ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+    steps:
+      - run: pip install pyjwt cryptography
+      - run: |
+          python3 - <<'PY'
+          import os,time,json,urllib.request,urllib.error,jwt
+          t=jwt.encode({"iss":os.environ["ASC_ISSUER_ID"],"exp":int(time.time())+600,"aud":"appstoreconnect-v1"},os.environ["ASC_KEY_P8"],algorithm="ES256",headers={"kid":os.environ["ASC_KEY_ID"]})
+          def r(p):
+              q=urllib.request.Request("https://api.appstoreconnect.apple.com"+p,headers={"Authorization":"Bearer "+t})
+              try: return json.loads(urllib.request.urlopen(q).read())
+              except urllib.error.HTTPError as e: print("LOI",p,e.code,e.read().decode()[:300]); return {"data":[]}
+          A="6852667122"
+          for b in r(f"/v1/builds?filter[app]={A}&sort=-uploadedDate&limit=5")["data"]:
+              a=b["attributes"]; print("BUILD",a["version"],a["processingState"],a["uploadedDate"])
+          for v in r(f"/v1/apps/{A}/appStoreVersions?limit=5")["data"]:
+              print("VERSION",v["attributes"]["versionString"],v["attributes"]["appStoreState"])
+          for i in r(f"/v1/apps/{A}/inAppPurchasesV2?limit=20")["data"]:
+              print("IAP",i["attributes"]["productId"],i["attributes"]["state"])
+          for g in r(f"/v1/apps/{A}/subscriptionGroups")["data"]:
+              for s in r(f"/v1/subscriptionGroups/{g['id']}/subscriptions")["data"]:
+                  print("SUB",s["attributes"]["productId"],s["attributes"]["state"])
+          for i in r(f"/v1/apps/{A}/appInfos")["data"]: print("APPINFO",i["attributes"].get("state"))
+          print("PRICE",json.dumps(r(f"/v1/apps/{A}/appPriceSchedule").get("data"))[:200])
+          PY
