@@ -8,7 +8,7 @@ Nhánh feat/ios-subscription, HEAD 704f93b (2 commit chưa push: 615c8d0, 704f93
 - Giả định: ngưỡng filter Đen trắng (<168) và floor bóng 50% chưa chỉnh trên ảnh thật. Không chạy dart format cả lib/test.
 - Review 29/12/2026: nv:kiem-duyet CHƯA ĐẠT (2/8), việc cần làm đã vào TASKS.md.
 
-- Giả định 31/12/2026: chủ thể "VHS" + email evotek.ai@gmail.com cho chính sách quyền riêng tư (https://hatvott.github.io/PDF-Scan/privacy-en.html, -vi.html, nhánh gh-pages); chờ tên pháp nhân đầy đủ. Play: app com.vhs.scanee đã tạo (id 4974143677434511588), đang điền Nội dung ứng dụng. Cách vào Play: xem TASKS mục "Phát hành store 31/12/2026".
+- Giả định 31/12/2026: chủ thể "VHS" + email Hatvott@gmail.com cho chính sách quyền riêng tư (https://hatvott.github.io/PDF-Scan/privacy-en.html, -vi.html, nhánh gh-pages); chờ tên pháp nhân đầy đủ. Play: app com.vhs.scanee đã tạo (id 4974143677434511588), đang điền Nội dung ứng dụng. Cách vào Play: xem TASKS mục "Phát hành store 31/12/2026".
 
 ## 13/12/2026 — Chủ thể VHS, giới thiệu chéo
 - App thuộc VHS (ngoài Kolia thuộc OSP). Tên pháp nhân đầy đủ, email chung chưa có: `kLegalEntityName='VHS'` tạm.
@@ -16,3 +16,5 @@ Nhánh feat/ios-subscription, HEAD 704f93b (2 commit chưa push: 615c8d0, 704f93
 29/12/2026 — Đã review: nv:kiem-duyet — CHƯA ĐẠT (2/8 tiêu chí; lint 0 issue, 86 test đạt; lần 5, đã mở lại các dòng [x] hủy thành [ ] chờ bạn quyết)
 
 31/12/2026 — Đã review: nv:kiem-duyet — CHƯA ĐẠT (3/10 tiêu chí; analyze 0 issue, 86 test đạt; thiếu máy thật, pháp lý, IAP, store)
+
+31/12/2026 — Đã review: nv:kiem-duyet — CHƯA ĐẠT (3/10 tiêu chí): thiếu kiểm máy thật, IAP, hồ sơ store, nộp duyệt

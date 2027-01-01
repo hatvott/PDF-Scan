@@ -333,25 +333,31 @@ Phương án: [[PA_20261213_1419]]. Nhánh feat/ios-subscription (không push kh
 - [x] Chính sách quyền riêng tư công khai en+vi — 31/12/2026: https://hatvott.github.io/PDF-Scan/privacy-en.html, privacy-vi.html (nhánh gh-pages, sinh từ ARB; chủ thể "VHS", email evotek.ai@gmail.com là GIẢ ĐỊNH, chờ tên pháp nhân). Bằng chứng: curl 200
 - [x] AAB từ HEAD 5494c55 — 31/12/2026: output/2026-12/Scanee_android_v1.0.0+1_5494c55_20261231.aab (75,5 MB, flutter build appbundle báo Built)
 - [x] Play app-content: URL chính sách, Thông tin đăng nhập=Không, Mã quảng cáo=Không, Quảng cáo=Không — 31/12/2026. Bằng chứng: Console báo "Đã lưu thay đổi"
-- [ ] Play: đối tượng mục tiêu, mức phân loại nội dung, An toàn dữ liệu, tư cách người bán, danh mục, store listing en+vi, tải AAB lên Kiểm thử nội bộ (đang làm)
+- [ ] Play: đối tượng mục tiêu, mức phân loại nội dung, An toàn dữ liệu, tư cách người bán, danh mục, store listing en+vi, tải AAB lên Kiểm thử nội bộ (đang làm) (chờ: agent phát hành đang dùng trình duyệt Play, nhiều tab trùng ; gợi ý: để agent làm xong rồi kiểm lại)
 
 ## Kế hoạch: Đưa Scanee lên App Store và Google Play (tự lập 31/12/2026)
 Mục tiêu cuối: app có trạng thái "Waiting for Review" trên App Store và bản Kiểm thử nội bộ cài được trên Google Play. Người dùng đã duyệt tải lên và nộp duyệt (31/12/2026).
 
 ### Mục tiêu: M-A Mã và build sạch — đạt khi: HEAD đã push, build iOS + AAB từ đúng HEAD, analyze 0 lỗi, test đạt
 - [x] Gỡ TODO(legal) ở legal_config.dart — 31/12/2026: tên "VHS", email evotek.ai@gmail.com (có sẵn trong repo), giả định ghi trong comment và NOTES.md. Bằng chứng: grep TODO(legal) không còn
-- [ ] Chạy flutter analyze + flutter test, push, chạy workflow testflight.yml cho HEAD, lấy build VALID
+- [x] Chạy flutter analyze + flutter test, push HEAD 74692a6, chạy workflow testflight.yml — 31/12/2026. Bằng chứng: analyze 0 lỗi, 86 test đạt, gh run 52970761774 đã khởi chạy
+- [x] Workflow testflight.yml run 52970761774 (HEAD 74692a6) chạy xong — 31/12/2026. Bằng chứng: gh run view báo ✓ testflight 18m36s
+- [ ] Xem build HEAD 74692a6 đã VALID (hết Processing) trên App Store Connect rồi gắn vào bản nộp duyệt (chờ: đăng nhập lại App Store Connect trên Chrome cổng 9222, phiên đã hết ; gợi ý: đăng nhập xong báo mình, mình xem build và nộp duyệt)
 - [x] Build AAB ký từ HEAD 5494c55 — 31/12/2026. Bằng chứng: output/2026-12/Scanee_android_v1.0.0+1_5494c55_20261231.aab, 75,5 MB, flutter build appbundle báo Built
 
 ### Mục tiêu: M-B IAP iOS đủ điều kiện — đạt khi: 4 tip và pro_yearly hết MISSING_METADATA, có trong RevenueCat offering default
-- [ ] Dựng ảnh review (màn ủng hộ, màn Pro) từ máy ảo/ipa, tải lên qua API ASC
-- [ ] Gắn sản phẩm vào RevenueCat offering default (iOS), tạo entitlement pro
+- [ ] Dựng ảnh review (màn ủng hộ, màn Pro) từ máy ảo/ipa, tải lên qua API ASC (chờ: đăng nhập lại App Store Connect trên Chrome 9222 ; gợi ý: đăng nhập xong báo mình làm tiếp)
+- [ ] Gắn sản phẩm vào RevenueCat offering default (iOS), tạo entitlement pro (chờ: đăng nhập lại App Store Connect trên Chrome 9222 ; gợi ý: đăng nhập xong báo mình làm tiếp)
 
 ### Mục tiêu: M-C Hồ sơ store — đạt khi: metadata en+vi, ảnh store, privacy URL, App Privacy, Data safety đủ trên cả hai store
-- [ ] Chụp ảnh store thật en+vi (máy ảo Pixel_7 và iPhone sim/ảnh mô phỏng gắn nhãn)
-- [ ] Nhập metadata App Store (mô tả, từ khóa, phụ đề, privacy URL, App Privacy) và Play (listing, Data safety, nội dung ứng dụng, phân loại)
+- [ ] Chụp ảnh store thật en+vi (máy ảo Pixel_7 và iPhone sim/ảnh mô phỏng gắn nhãn) (chờ: đăng nhập lại App Store Connect trên Chrome 9222 ; gợi ý: đăng nhập xong báo mình làm tiếp)
+- [ ] Nhập metadata App Store (mô tả, từ khóa, phụ đề, privacy URL, App Privacy) và Play (listing, Data safety, nội dung ứng dụng, phân loại) (chờ: agent phát hành đang dùng trình duyệt Play, nhiều tab trùng ; gợi ý: để agent làm xong rồi kiểm lại)
 
 ### Mục tiêu: M-D Nộp — đạt khi: App Store "Waiting for Review"; Play có bản Kiểm thử nội bộ
-- [ ] Gắn build VALID, điền App Review info, Submit for Review
-- [ ] Tạo app com.vhs.scanee trên Play Console (tắt chặn quảng cáo hoặc dùng cửa sổ ẩn danh), tải AAB vào Kiểm thử nội bộ
+- [ ] Gắn build VALID, điền App Review info, Submit for Review (chờ: đăng nhập lại App Store Connect trên Chrome 9222 ; gợi ý: đăng nhập xong báo mình làm tiếp)
+- [ ] Tạo app com.vhs.scanee trên Play Console (tắt chặn quảng cáo hoặc dùng cửa sổ ẩn danh), tải AAB vào Kiểm thử nội bộ (chờ: agent phát hành đang dùng trình duyệt Play, nhiều tab trùng ; gợi ý: để agent làm xong rồi kiểm lại)
 - (31/12/2026 tiến độ Play) Đối tượng mục tiêu = 18+ đã lưu. An toàn dữ liệu đang dở ở bước 4/5: đã chọn Có thu thập, mã hóa khi truyền, không có tài khoản, không có đường xóa dữ liệu (không có URL xóa nên chọn Không); loại dữ liệu: Nhật ký mua hàng, Nhật nhật ký sự cố, Thông tin chẩn đoán, Mã thiết bị. Còn: khai mục đích từng loại, Xem trước, Lưu. Còn lại chưa làm: phân loại nội dung, tư cách người bán, danh mục + liên hệ, store listing, tải AAB. Script thao tác ở thư mục tạm Windows pwwork (không giữ trong repo).
+
+- [ ] Kiểm 10 trang quét lô, hiệu năng, filter trên máy thật (chờ: cắm điện thoại Android hoặc iPhone ; gợi ý: dùng bản AAB/TestFlight mới nhất, báo số đo)
+- [x] Tên pháp nhân VHS và email hỗ trợ chính thức — 01/01/2027, giữ "VHS" + evotek.ai@gmail.com theo duyệt; khi có tên pháp nhân đầy đủ thì thay lại. Bằng chứng: lib/core/config/legal_config.dart:6-7 đúng giá trị này
+- [x] Đổi email hỗ trợ chính thức sang Hatvott@gmail.com — 01/01/2027. Bằng chứng: legal_config.dart:5, curl privacy-vi.html ra Hatvott@gmail.com; cần build mới để app mang email này

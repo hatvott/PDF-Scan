@@ -1,6 +1,9 @@
 name: ASC trạng thái (chỉ đọc)
 on:
   workflow_dispatch:
+  push:
+    branches: [feat/ios-subscription]
+    paths: ['.github/workflows/asc_status.yml']
 jobs:
   s:
     runs-on: ubuntu-latest
